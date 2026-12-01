@@ -1,0 +1,95 @@
+/* Home Content Stylesheet (#home-content) */
+
+#home-content .home-content-gold-text {
+    background: linear-gradient(135deg, #F6E3B4 0%, #D4A359 50%, #9A6D2C 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+#home-content .home-content-gold-dark-text {
+    background: linear-gradient(135deg, #B8860B 0%, #9A6D2C 70%, #5C4012 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+#home-content .home-content-gold-btn {
+    background: linear-gradient(135deg, #ECC880 0%, #D4A359 60%, #9A6D2C 100%);
+}
+
+#home-content .home-content-gold-btn:hover {
+    background: linear-gradient(135deg, #F6E3B4 0%, #ECC880 60%, #D4A359 100%);
+}
+
+/* Hero Slider Block */
+#home-content .home-content-hero-block .home-content-slide {
+    transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+}
+
+#home-content .home-content-hero-block .home-content-slide-inactive {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(1.03);
+    position: absolute;
+    inset: 0;
+}
+
+#home-content .home-content-hero-block .home-content-slide-active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+    position: relative;
+}
+
+/* Expertise Services Block */
+#home-content .home-content-expertise-block .home-content-expertise-card {
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+/* Portfolio Masonry Block */
+#home-content .home-content-portfolio-block .home-content-masonry-grid {
+    column-count: 2;
+    column-gap: 0.75rem;
+}
+
+#home-content .home-content-portfolio-block .home-content-masonry-card {
+    break-inside: avoid;
+    margin-bottom: 0.75rem;
+}
+
+/* Privilege Offer Block */
+#home-content .home-content-privilege-block .home-content-offer-badge {
+    transform: rotate(12deg);
+}
+
+/* Featured Films Block */
+#home-content .home-content-films-block .home-content-film-card {
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+/* Client Reviews Block */
+#home-content .home-content-reviews-block .home-content-reviews-track {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+#home-content .home-content-reviews-block .home-content-reviews-track::-webkit-scrollbar {
+    display: none;
+}
+
+/* Media Queries */
+@media (min-width: 640px) {
+    #home-content .home-content-portfolio-block .home-content-masonry-grid {
+        column-gap: 1.25rem;
+    }
+
+    #home-content .home-content-portfolio-block .home-content-masonry-card {
+        margin-bottom: 1.25rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    #home-content .home-content-portfolio-block .home-content-masonry-grid {
+        column-count: 3;
+        column-gap: 1.5rem;
+    }
+}
