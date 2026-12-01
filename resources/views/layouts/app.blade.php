@@ -92,7 +92,7 @@
             </div>
             <div class="flex items-center space-x-2 sm:space-x-3 text-neutral-400">
                 <span class="text-brand-goldLight font-medium">Flat 20% OFF + 5% Referral Reward</span>
-                <a href="about.html" class="underline text-brand-gold hover:text-white transition">Details</a>
+                <a href="{{ route('about') }}" class="underline text-brand-gold hover:text-white transition">Details</a>
             </div>
         </div>
     </div>
@@ -103,8 +103,8 @@
         <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-20 sm:h-28 md:h-32 flex items-center justify-between">
 
             <!-- Brand Logo -->
-            <a href="index.html" class="flex items-center space-x-2.5 sm:space-x-4 group py-1">
-                <img src="logo/logo infinity studio lush.png" alt="logo infinity studio lush"
+            <a href="{{ route('home') }}" class="flex items-center space-x-2.5 sm:space-x-4 group py-1">
+                <img src="{{ asset('logo/logo infinity studio lush.png') }}" alt="logo infinity studio lush"
                     class="h-14 sm:h-20 md:h-24 w-auto object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-[0_4px_16px_rgba(212,163,89,0.35)]">
                 <div class="flex flex-col justify-center">
                     <span
@@ -118,14 +118,15 @@
             <!-- Desktop Navigation Links with Dropdown for Services -->
             <nav id="layout-desktop-nav"
                 class="hidden lg:flex items-center space-x-7 text-xs uppercase tracking-widest font-medium">
-                <a href="index.html"
-                    class="text-brand-gold hover:text-brand-goldLight transition border-b-2 border-brand-gold pb-1">Home</a>
-                <a href="about.html" class="text-neutral-300 hover:text-brand-gold transition pb-1">About</a>
+                <a href="{{ route('home') }}"
+                    class="{{ request()->routeIs('home') ? 'text-brand-gold border-b-2 border-brand-gold' : 'text-neutral-300 hover:text-brand-gold' }} transition pb-1">Home</a>
+                <a href="{{ route('about') }}"
+                    class="{{ request()->routeIs('about') ? 'text-brand-gold border-b-2 border-brand-gold' : 'text-neutral-300 hover:text-brand-gold' }} transition pb-1">About</a>
 
                 <!-- Services Dropdown Item -->
                 <div class="relative group py-6">
-                    <a href="services.html"
-                        class="text-neutral-300 hover:text-brand-gold transition pb-1 flex items-center gap-1.5 focus:outline-none">
+                    <a href="{{ route('services') }}"
+                        class="{{ request()->routeIs('services') ? 'text-brand-gold border-b-2 border-brand-gold' : 'text-neutral-300 hover:text-brand-gold' }} transition pb-1 flex items-center gap-1.5 focus:outline-none">
                         <span>Services</span>
                         <i
                             class="fa-solid fa-chevron-down text-[9px] group-hover:rotate-180 transition-transform duration-300 text-brand-gold"></i>
@@ -133,54 +134,54 @@
                     <!-- Dropdown Card -->
                     <div
                         class="absolute top-full left-0 w-72 bg-brand-cardDeep/95 backdrop-blur-md border border-brand-gold/30 rounded-2xl shadow-2xl py-3 px-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
-                        <a href="services.html#wedding-films"
+                        <a href="{{ route('services') }}#wedding-films"
                             class="flex items-center space-x-3 px-3 py-2 rounded-xl text-neutral-300 hover:text-black hover:bg-brand-gold transition group/item">
                             <i class="fa-solid fa-film text-brand-gold group-hover/item:text-black text-xs w-4"></i>
                             <span class="text-[11px] font-semibold tracking-wider uppercase">01. Wedding
                                 Cinematography</span>
                         </a>
-                        <a href="services.html#candid-photography"
+                        <a href="{{ route('services') }}#candid-photography"
                             class="flex items-center space-x-3 px-3 py-2 rounded-xl text-neutral-300 hover:text-black hover:bg-brand-gold transition group/item">
                             <i
                                 class="fa-solid fa-camera-retro text-brand-gold group-hover/item:text-black text-xs w-4"></i>
                             <span class="text-[11px] font-semibold tracking-wider uppercase">02. Candid
                                 Photography</span>
                         </a>
-                        <a href="services.html#pre-wedding"
+                        <a href="{{ route('services') }}#pre-wedding"
                             class="flex items-center space-x-3 px-3 py-2 rounded-xl text-neutral-300 hover:text-black hover:bg-brand-gold transition group/item">
                             <i class="fa-solid fa-heart text-brand-gold group-hover/item:text-black text-xs w-4"></i>
                             <span class="text-[11px] font-semibold tracking-wider uppercase">03. Pre-Wedding
                                 Stories</span>
                         </a>
-                        <a href="services.html#parties-galas"
+                        <a href="{{ route('services') }}#parties-galas"
                             class="flex items-center space-x-3 px-3 py-2 rounded-xl text-neutral-300 hover:text-black hover:bg-brand-gold transition group/item">
                             <i
                                 class="fa-solid fa-champagne-glasses text-brand-gold group-hover/item:text-black text-xs w-4"></i>
                             <span class="text-[11px] font-semibold tracking-wider uppercase">04. Engagement &
                                 Celebrations</span>
                         </a>
-                        <a href="services.html#birthdays-events"
+                        <a href="{{ route('services') }}#birthdays-events"
                             class="flex items-center space-x-3 px-3 py-2 rounded-xl text-neutral-300 hover:text-black hover:bg-brand-gold transition group/item">
                             <i
                                 class="fa-solid fa-cake-candles text-brand-gold group-hover/item:text-black text-xs w-4"></i>
                             <span class="text-[11px] font-semibold tracking-wider uppercase">05. Birthdays & Special
                                 Events</span>
                         </a>
-                        <a href="services.html#maternity-baby"
+                        <a href="{{ route('services') }}#maternity-baby"
                             class="flex items-center space-x-3 px-3 py-2 rounded-xl text-neutral-300 hover:text-black hover:bg-brand-gold transition group/item">
                             <i
                                 class="fa-solid fa-baby-carriage text-brand-gold group-hover/item:text-black text-xs w-4"></i>
                             <span class="text-[11px] font-semibold tracking-wider uppercase">06. Maternity & Baby
                                 Shoots</span>
                         </a>
-                        <a href="services.html#heritage-albums"
+                        <a href="{{ route('services') }}#heritage-albums"
                             class="flex items-center space-x-3 px-3 py-2 rounded-xl text-neutral-300 hover:text-black hover:bg-brand-gold transition group/item">
                             <i
                                 class="fa-solid fa-book-open text-brand-gold group-hover/item:text-black text-xs w-4"></i>
                             <span class="text-[11px] font-semibold tracking-wider uppercase">07. Premium Wedding
                                 Albums</span>
                         </a>
-                        <a href="services.html#drone-aerial"
+                        <a href="{{ route('services') }}#drone-aerial"
                             class="flex items-center space-x-3 px-3 py-2 rounded-xl text-neutral-300 hover:text-black hover:bg-brand-gold transition group/item">
                             <i
                                 class="fa-solid fa-helicopter text-brand-gold group-hover/item:text-black text-xs w-4"></i>
@@ -188,15 +189,17 @@
                                 Coverage</span>
                         </a>
                         <div class="border-t border-white/10 mt-1 pt-1.5 px-3">
-                            <a href="services.html"
+                            <a href="{{ route('services') }}"
                                 class="text-[10px] text-brand-gold hover:text-white font-bold tracking-widest uppercase block text-center py-1">View
                                 All Services →</a>
                         </div>
                     </div>
                 </div>
 
-                <a href="gallery.html" class="text-neutral-300 hover:text-brand-gold transition pb-1">Gallery</a>
-                <a href="films.html" class="text-neutral-300 hover:text-brand-gold transition pb-1">Films</a>
+                <a href="{{ route('gallery') }}"
+                    class="{{ request()->routeIs('gallery') ? 'text-brand-gold border-b-2 border-brand-gold' : 'text-neutral-300 hover:text-brand-gold' }} transition pb-1">Gallery</a>
+                <a href="{{ route('films') }}"
+                    class="{{ request()->routeIs('films') ? 'text-brand-gold border-b-2 border-brand-gold' : 'text-neutral-300 hover:text-brand-gold' }} transition pb-1">Films</a>
             </nav>
 
             <!-- Direct Contact Action -->
@@ -218,8 +221,10 @@
         <div id="mobileMenu"
             class="hidden lg:hidden bg-brand-cardDark border-b border-brand-gold/20 px-6 py-6 transition-all duration-300">
             <div class="flex flex-col space-y-4 text-sm font-medium tracking-wider uppercase">
-                <a href="index.html" class="text-brand-gold border-l-2 border-brand-gold pl-3">Home</a>
-                <a href="about.html" class="text-neutral-300 hover:text-brand-gold pl-3">About Us</a>
+                <a href="{{ route('home') }}"
+                    class="{{ request()->routeIs('home') ? 'text-brand-gold border-l-2 border-brand-gold' : 'text-neutral-300 hover:text-brand-gold' }} pl-3">Home</a>
+                <a href="{{ route('about') }}"
+                    class="{{ request()->routeIs('about') ? 'text-brand-gold border-l-2 border-brand-gold' : 'text-neutral-300 hover:text-brand-gold' }} pl-3">About Us</a>
 
                 <!-- Mobile Services Accordion/Submenu -->
                 <div class="pl-3 border-l-2 border-white/10">
@@ -230,28 +235,30 @@
                             id="mobileServicesChevron"></i>
                     </div>
                     <div id="mobileServicesSubmenu" class="hidden pl-3 pt-2 space-y-2.5 text-xs text-neutral-400">
-                        <a href="services.html#wedding-films" class="block hover:text-brand-gold">01. Wedding
+                        <a href="{{ route('services') }}#wedding-films" class="block hover:text-brand-gold">01. Wedding
                             Cinematography</a>
-                        <a href="services.html#candid-photography" class="block hover:text-brand-gold">02. Candid
+                        <a href="{{ route('services') }}#candid-photography" class="block hover:text-brand-gold">02. Candid
                             Photography</a>
-                        <a href="services.html#pre-wedding" class="block hover:text-brand-gold">03. Pre-Wedding
+                        <a href="{{ route('services') }}#pre-wedding" class="block hover:text-brand-gold">03. Pre-Wedding
                             Stories</a>
-                        <a href="services.html#parties-galas" class="block hover:text-brand-gold">04. Engagement &
+                        <a href="{{ route('services') }}#parties-galas" class="block hover:text-brand-gold">04. Engagement &
                             Celebrations</a>
-                        <a href="services.html#birthdays-events" class="block hover:text-brand-gold">05. Birthdays &
+                        <a href="{{ route('services') }}#birthdays-events" class="block hover:text-brand-gold">05. Birthdays &
                             Special Events</a>
-                        <a href="services.html#maternity-baby" class="block hover:text-brand-gold">06. Maternity & Baby
+                        <a href="{{ route('services') }}#maternity-baby" class="block hover:text-brand-gold">06. Maternity & Baby
                             Shoots</a>
-                        <a href="services.html#heritage-albums" class="block hover:text-brand-gold">07. Premium Wedding
+                        <a href="{{ route('services') }}#heritage-albums" class="block hover:text-brand-gold">07. Premium Wedding
                             Albums</a>
-                        <a href="services.html#drone-aerial" class="block hover:text-brand-gold">08. Drone 4K Aerial
+                        <a href="{{ route('services') }}#drone-aerial" class="block hover:text-brand-gold">08. Drone 4K Aerial
                             Coverage</a>
-                        <a href="services.html" class="block text-brand-gold font-bold pt-1">All Services →</a>
+                        <a href="{{ route('services') }}" class="block text-brand-gold font-bold pt-1">All Services →</a>
                     </div>
                 </div>
 
-                <a href="gallery.html" class="text-neutral-300 hover:text-brand-gold pl-3">Gallery</a>
-                <a href="films.html" class="text-neutral-300 hover:text-brand-gold pl-3">Wedding Films</a>
+                <a href="{{ route('gallery') }}"
+                    class="{{ request()->routeIs('gallery') ? 'text-brand-gold border-l-2 border-brand-gold' : 'text-neutral-300 hover:text-brand-gold' }} pl-3">Gallery</a>
+                <a href="{{ route('films') }}"
+                    class="{{ request()->routeIs('films') ? 'text-brand-gold border-l-2 border-brand-gold' : 'text-neutral-300 hover:text-brand-gold' }} pl-3">Wedding Films</a>
                 <button onclick="toggleModal(true); toggleMobileNav();"
                     class="layout-gold-btn-gradient text-black font-bold py-3 rounded-full text-center mt-2 shadow-md">
                     Connect With Us
@@ -274,7 +281,7 @@
                 <!-- Column 1: Brand Info -->
                 <div class="space-y-3 sm:space-y-4">
                     <div class="flex items-center space-x-3">
-                        <img src="logo/logo infinity studio lush.png" alt="logo infinity studio lush"
+                        <img src="{{ asset('logo/logo infinity studio lush.png') }}" alt="logo infinity studio lush"
                             class="h-14 sm:h-20 w-auto object-contain">
                         <div>
                             <span
@@ -309,11 +316,11 @@
                     <h4 class="text-white font-serif text-sm sm:text-base font-semibold mb-3 sm:mb-4 tracking-wider">
                         Quick Navigation</h4>
                     <ul class="space-y-1.5 sm:space-y-2 text-xs uppercase tracking-wider text-neutral-400">
-                        <li><a href="index.html" class="hover:text-brand-gold transition">Home</a></li>
-                        <li><a href="about.html" class="hover:text-brand-gold transition">About Us</a></li>
-                        <li><a href="services.html" class="hover:text-brand-gold transition">Our Services</a></li>
-                        <li><a href="gallery.html" class="hover:text-brand-gold transition">Photo Gallery</a></li>
-                        <li><a href="films.html" class="hover:text-brand-gold transition">Cinematic Films</a></li>
+                        <li><a href="{{ route('home') }}" class="hover:text-brand-gold transition">Home</a></li>
+                        <li><a href="{{ route('about') }}" class="hover:text-brand-gold transition">About Us</a></li>
+                        <li><a href="{{ route('services') }}" class="hover:text-brand-gold transition">Our Services</a></li>
+                        <li><a href="{{ route('gallery') }}" class="hover:text-brand-gold transition">Photo Gallery</a></li>
+                        <li><a href="{{ route('films') }}" class="hover:text-brand-gold transition">Cinematic Films</a></li>
                     </ul>
                 </div>
 
