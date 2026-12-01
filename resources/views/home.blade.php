@@ -120,8 +120,7 @@
             <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
 
                 <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-16">
-                    <span
-                        class="text-brand-goldDark text-[10px] sm:text-xs uppercase tracking-[0.25em] font-bold block">THE
+                    <span class="text-brand-goldDark text-[10px] sm:text-xs uppercase tracking-[0.25em] font-bold block">THE
                         ART
                         OF CELEBRATION</span>
                     <h2 class="font-serif text-2xl sm:text-5xl text-neutral-900 font-bold mt-1 sm:mt-2">OUR EXPERTISE</h2>

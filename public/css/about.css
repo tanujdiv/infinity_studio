@@ -1,0 +1,57 @@
+/* About Page Stylesheet (#about-content) */
+
+#about-content .about-content-gold-text {
+    background: linear-gradient(135deg, #F6E3B4 0%, #D4A359 50%, #9A6D2C 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+#about-content .about-content-gold-dark-text {
+    background: linear-gradient(135deg, #B8860B 0%, #9A6D2C 70%, #5C4012 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+#about-content .about-content-gold-btn {
+    background: linear-gradient(135deg, #ECC880 0%, #D4A359 60%, #9A6D2C 100%);
+}
+
+#about-content .about-content-gold-btn:hover {
+    background: linear-gradient(135deg, #F6E3B4 0%, #ECC880 60%, #D4A359 100%);
+}
+
+/* Hero Banner Block */
+#about-content .about-content-banner-block {
+    position: relative;
+}
+
+/* Genesis & Philosophy Block */
+#about-content .about-content-genesis-block .about-content-photo-frame {
+    overflow: hidden;
+}
+
+#about-content .about-content-genesis-block .about-content-photo-offset {
+    padding-top: 1rem;
+}
+
+/* Pillars / Why Choose Us Block */
+#about-content .about-content-pillars-block .about-content-pillar-card {
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+/* Workflow Process Block */
+#about-content .about-content-process-block .about-content-step-card {
+    transition: border-color 0.3s ease;
+}
+
+/* Privilege & Referral Block */
+#about-content .about-content-privilege-block .about-content-offer-badge {
+    transform: rotate(12deg);
+}
+
+/* Media Queries */
+@media (min-width: 640px) {
+    #about-content .about-content-genesis-block .about-content-photo-offset {
+        padding-top: 2rem;
+    }
+}
