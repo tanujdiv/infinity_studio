@@ -1,0 +1,54 @@
+/* Films Page Stylesheet (#films-content) */
+
+#films-content .films-content-gold-text {
+    background: linear-gradient(135deg, #F6E3B4 0%, #D4A359 50%, #9A6D2C 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+#films-content .films-content-gold-dark-text {
+    background: linear-gradient(135deg, #B8860B 0%, #9A6D2C 70%, #5C4012 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+#films-content .films-content-gold-btn {
+    background: linear-gradient(135deg, #ECC880 0%, #D4A359 60%, #9A6D2C 100%);
+}
+
+#films-content .films-content-gold-btn:hover {
+    background: linear-gradient(135deg, #F6E3B4 0%, #ECC880 60%, #D4A359 100%);
+}
+
+/* Header Banner Block */
+#films-content .films-content-banner-block {
+    position: relative;
+}
+
+/* Featured Premiere Block */
+#films-content .films-content-premiere-block .films-content-premiere-card {
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Selected Highlights Block */
+#films-content .films-content-showcase-block .films-content-film-card {
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+/* Spotlight Callout Block */
+#films-content .films-content-callout-block {
+    position: relative;
+}
+
+/* Media Queries */
+@media (min-width: 640px) {
+    #films-content .films-content-showcase-block .films-content-films-grid {
+        gap: 1.5rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    #films-content .films-content-showcase-block .films-content-films-grid {
+        gap: 2rem;
+    }
+}
