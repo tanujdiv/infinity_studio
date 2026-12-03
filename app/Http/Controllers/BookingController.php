@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Booking;
+use Illuminate\Http\Request;
+
+class BookingController extends Controller
+{
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'client_name' => ['required', 'string', 'max:120'],
+            'phone' => ['required', 'string', 'max:30'],
+            'email' => ['nullable', 'email', 'max:120'],
+            'event_type' => ['nullable', 'string', 'max:100'],
+            'event_date' => ['nullable', 'date'],
+            'location' => ['nullable', 'string', 'max:150'],
+            'referral_code' => ['nullable', 'string', 'max:50'],
+            'message' => ['nullable', 'string', 'max:1000'],
+        ]);
+
+        Booking::create($validated);
+
+        return back()->with('booking_success', 'Thank you! Your booking inquiry has been received. Our team will connect with you shortly.');
+    }
+}
