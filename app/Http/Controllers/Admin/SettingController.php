@@ -56,8 +56,10 @@ class SettingController extends Controller
         $logoPath = $setting->logo ?? 'logo/logo infinity studio lush.png';
 
         if ($request->hasFile('logo_file')) {
-            $stored = $request->file('logo_file')->store('settings', 'public');
-            $logoPath = 'storage/' . $stored;
+            $file = $request->file('logo_file');
+            $filename = 'logo_' . time() . '.' . $file->getClientOriginalExtension();
+            $file->move(public_path('uploads/settings'), $filename);
+            $logoPath = 'uploads/settings/' . $filename;
         } elseif (!empty($validated['logo_path'])) {
             $logoPath = ltrim($validated['logo_path'], '/');
         }
@@ -72,7 +74,7 @@ class SettingController extends Controller
             'location_text' => $validated['location_text'] ?? null,
             'offer_badge_text' => $validated['offer_badge_text'] ?? null,
             'discount_percent' => $validated['discount_percent'] ?? '20%',
-            'referral_percent' => $validated['referral_percent'] ?? '5\%',
+            'referral_percent' => $validated['referral_percent'] ?? '5%',
             'instagram_url' => $validated['instagram_url'] ?? null,
             'youtube_url' => $validated['youtube_url'] ?? null,
             'facebook_url' => $validated['facebook_url'] ?? null,

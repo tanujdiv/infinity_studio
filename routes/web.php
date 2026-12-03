@@ -1,7 +1,14 @@
 <?php
 
 use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\BookingController as AdminBookingController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\FilmController;
+use App\Http\Controllers\Admin\GalleryController;
+use App\Http\Controllers\Admin\ReviewController;
+use App\Http\Controllers\Admin\ServiceController;
+use App\Http\Controllers\Admin\SettingController;
+use App\Http\Controllers\Admin\SliderController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\PageController;
 use Illuminate\Support\Facades\Route;
@@ -22,5 +29,44 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware(['auth', 'admin'])->group(function () {
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+        // Logo & Site Settings
+        Route::get('/settings', [SettingController::class, 'edit'])->name('settings.edit');
+        Route::put('/settings', [SettingController::class, 'update'])->name('settings.update');
+
+        // Hero Sliders
+        Route::get('/sliders', [SliderController::class, 'index'])->name('sliders.index');
+        Route::post('/sliders', [SliderController::class, 'store'])->name('sliders.store');
+        Route::put('/sliders/{slider}', [SliderController::class, 'update'])->name('sliders.update');
+        Route::delete('/sliders/{slider}', [SliderController::class, 'destroy'])->name('sliders.destroy');
+
+        // Services
+        Route::get('/services', [ServiceController::class, 'index'])->name('services.index');
+        Route::post('/services', [ServiceController::class, 'store'])->name('services.store');
+        Route::put('/services/{service}', [ServiceController::class, 'update'])->name('services.update');
+        Route::delete('/services/{service}', [ServiceController::class, 'destroy'])->name('services.destroy');
+
+        // Photo Gallery
+        Route::get('/galleries', [GalleryController::class, 'index'])->name('galleries.index');
+        Route::post('/galleries', [GalleryController::class, 'store'])->name('galleries.store');
+        Route::put('/galleries/{gallery}', [GalleryController::class, 'update'])->name('galleries.update');
+        Route::delete('/galleries/{gallery}', [GalleryController::class, 'destroy'])->name('galleries.destroy');
+
+        // Cinematic Films
+        Route::get('/films', [FilmController::class, 'index'])->name('films.index');
+        Route::post('/films', [FilmController::class, 'store'])->name('films.store');
+        Route::put('/films/{film}', [FilmController::class, 'update'])->name('films.update');
+        Route::delete('/films/{film}', [FilmController::class, 'destroy'])->name('films.destroy');
+
+        // Client Reviews
+        Route::get('/reviews', [ReviewController::class, 'index'])->name('reviews.index');
+        Route::post('/reviews', [ReviewController::class, 'store'])->name('reviews.store');
+        Route::put('/reviews/{review}', [ReviewController::class, 'update'])->name('reviews.update');
+        Route::delete('/reviews/{review}', [ReviewController::class, 'destroy'])->name('reviews.destroy');
+
+        // Booking Inquiries
+        Route::get('/bookings', [AdminBookingController::class, 'index'])->name('bookings.index');
+        Route::patch('/bookings/{booking}/status', [AdminBookingController::class, 'updateStatus'])->name('bookings.status');
+        Route::delete('/bookings/{booking}', [AdminBookingController::class, 'destroy'])->name('bookings.destroy');
     });
 });
