@@ -1,14 +1,17 @@
 <?php
 
 use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\BookingController;
+use App\Http\Controllers\PageController;
 use Illuminate\Support\Facades\Route;
 
 // Public Routes (No login required)
-Route::view('/', 'home')->name('home');
-Route::view('/about', 'about')->name('about');
-Route::view('/services', 'services')->name('services');
-Route::view('/gallery', 'gallery')->name('gallery');
-Route::view('/films', 'films')->name('films');
+Route::get('/', [PageController::class, 'home'])->name('home');
+Route::get('/about', [PageController::class, 'about'])->name('about');
+Route::get('/services', [PageController::class, 'services'])->name('services');
+Route::get('/gallery', [PageController::class, 'gallery'])->name('gallery');
+Route::get('/films', [PageController::class, 'films'])->name('films');
+Route::post('/bookings', [BookingController::class, 'store'])->name('bookings.store');
 
 // Admin Authentication Routes
 Route::prefix('admin')->name('admin.')->group(function () {
