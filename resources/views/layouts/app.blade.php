@@ -5,8 +5,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Infinity Studios Lush | Luxury Wedding & Event Photography')</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,31 +14,8 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            gold: '#D4A359',
-                            goldLight: '#ECC880',
-                            goldLighter: '#F6E3B4',
-                            goldDark: '#9A6D2C',
-                            dark: '#080808',
-                            cardDark: '#121212',
-                            cardDeep: '#161616',
-                            cream: '#FAF7F2',
-                            borderDark: '#262626'
-                        }
-                    },
-                    fontFamily: {
-                        serif: ['"Cormorant Garamond"', 'serif'],
-                        sans: ['"Montserrat"', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
+    <!-- Vite CSS & JS -->
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <!-- Layout Specific CSS -->
     <style>
@@ -224,7 +199,8 @@
                 <a href="{{ route('home') }}"
                     class="{{ request()->routeIs('home') ? 'text-brand-gold border-l-2 border-brand-gold' : 'text-neutral-300 hover:text-brand-gold' }} pl-3">Home</a>
                 <a href="{{ route('about') }}"
-                    class="{{ request()->routeIs('about') ? 'text-brand-gold border-l-2 border-brand-gold' : 'text-neutral-300 hover:text-brand-gold' }} pl-3">About Us</a>
+                    class="{{ request()->routeIs('about') ? 'text-brand-gold border-l-2 border-brand-gold' : 'text-neutral-300 hover:text-brand-gold' }} pl-3">About
+                    Us</a>
 
                 <!-- Mobile Services Accordion/Submenu -->
                 <div class="pl-3 border-l-2 border-white/10">
@@ -237,28 +213,37 @@
                     <div id="mobileServicesSubmenu" class="hidden pl-3 pt-2 space-y-2.5 text-xs text-neutral-400">
                         <a href="{{ route('services') }}#wedding-films" class="block hover:text-brand-gold">01. Wedding
                             Cinematography</a>
-                        <a href="{{ route('services') }}#candid-photography" class="block hover:text-brand-gold">02. Candid
+                        <a href="{{ route('services') }}#candid-photography" class="block hover:text-brand-gold">02.
+                            Candid
                             Photography</a>
-                        <a href="{{ route('services') }}#pre-wedding" class="block hover:text-brand-gold">03. Pre-Wedding
+                        <a href="{{ route('services') }}#pre-wedding" class="block hover:text-brand-gold">03.
+                            Pre-Wedding
                             Stories</a>
-                        <a href="{{ route('services') }}#parties-galas" class="block hover:text-brand-gold">04. Engagement &
+                        <a href="{{ route('services') }}#parties-galas" class="block hover:text-brand-gold">04.
+                            Engagement &
                             Celebrations</a>
-                        <a href="{{ route('services') }}#birthdays-events" class="block hover:text-brand-gold">05. Birthdays &
+                        <a href="{{ route('services') }}#birthdays-events" class="block hover:text-brand-gold">05.
+                            Birthdays &
                             Special Events</a>
-                        <a href="{{ route('services') }}#maternity-baby" class="block hover:text-brand-gold">06. Maternity & Baby
+                        <a href="{{ route('services') }}#maternity-baby" class="block hover:text-brand-gold">06.
+                            Maternity & Baby
                             Shoots</a>
-                        <a href="{{ route('services') }}#heritage-albums" class="block hover:text-brand-gold">07. Premium Wedding
+                        <a href="{{ route('services') }}#heritage-albums" class="block hover:text-brand-gold">07.
+                            Premium Wedding
                             Albums</a>
-                        <a href="{{ route('services') }}#drone-aerial" class="block hover:text-brand-gold">08. Drone 4K Aerial
+                        <a href="{{ route('services') }}#drone-aerial" class="block hover:text-brand-gold">08. Drone 4K
+                            Aerial
                             Coverage</a>
-                        <a href="{{ route('services') }}" class="block text-brand-gold font-bold pt-1">All Services →</a>
+                        <a href="{{ route('services') }}" class="block text-brand-gold font-bold pt-1">All Services
+                            →</a>
                     </div>
                 </div>
 
                 <a href="{{ route('gallery') }}"
                     class="{{ request()->routeIs('gallery') ? 'text-brand-gold border-l-2 border-brand-gold' : 'text-neutral-300 hover:text-brand-gold' }} pl-3">Gallery</a>
                 <a href="{{ route('films') }}"
-                    class="{{ request()->routeIs('films') ? 'text-brand-gold border-l-2 border-brand-gold' : 'text-neutral-300 hover:text-brand-gold' }} pl-3">Wedding Films</a>
+                    class="{{ request()->routeIs('films') ? 'text-brand-gold border-l-2 border-brand-gold' : 'text-neutral-300 hover:text-brand-gold' }} pl-3">Wedding
+                    Films</a>
                 <button onclick="toggleModal(true); toggleMobileNav();"
                     class="layout-gold-btn-gradient text-black font-bold py-3 rounded-full text-center mt-2 shadow-md">
                     Connect With Us
@@ -318,9 +303,12 @@
                     <ul class="space-y-1.5 sm:space-y-2 text-xs uppercase tracking-wider text-neutral-400">
                         <li><a href="{{ route('home') }}" class="hover:text-brand-gold transition">Home</a></li>
                         <li><a href="{{ route('about') }}" class="hover:text-brand-gold transition">About Us</a></li>
-                        <li><a href="{{ route('services') }}" class="hover:text-brand-gold transition">Our Services</a></li>
-                        <li><a href="{{ route('gallery') }}" class="hover:text-brand-gold transition">Photo Gallery</a></li>
-                        <li><a href="{{ route('films') }}" class="hover:text-brand-gold transition">Cinematic Films</a></li>
+                        <li><a href="{{ route('services') }}" class="hover:text-brand-gold transition">Our Services</a>
+                        </li>
+                        <li><a href="{{ route('gallery') }}" class="hover:text-brand-gold transition">Photo Gallery</a>
+                        </li>
+                        <li><a href="{{ route('films') }}" class="hover:text-brand-gold transition">Cinematic Films</a>
+                        </li>
                     </ul>
                 </div>
 
