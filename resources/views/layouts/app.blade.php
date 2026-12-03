@@ -56,17 +56,42 @@
 <body
     class="bg-brand-dark text-neutral-300 font-sans antialiased overflow-x-hidden selection:bg-brand-gold selection:text-black">
 
+    @php
+        $logoPath = $siteSettings?->logo ?? 'logo/logo infinity studio lush.png';
+        $logoUrl = \Illuminate\Support\Str::startsWith($logoPath, 'storage/') ? asset($logoPath) : asset($logoPath);
+        $phone = $siteSettings?->phone ?? '+91 9315689103';
+        $whatsappDigits = preg_replace('/\D+/', '', $siteSettings?->whatsapp ?? '919315689103');
+        $email = $siteSettings?->email ?? 'Infinitystudios.solutions@gmail.com';
+    @endphp
+
+    @if (session('booking_success'))
+        <div id="bookingToast"
+            class="fixed top-5 right-5 z-50 max-w-sm bg-brand-cardDeep border border-brand-gold text-white px-5 py-4 rounded-2xl shadow-2xl flex items-start gap-3">
+            <i class="fa-solid fa-circle-check text-brand-gold text-lg mt-0.5"></i>
+            <div class="text-xs leading-relaxed">
+                <p class="font-bold text-brand-goldLight uppercase tracking-wider mb-0.5">Inquiry Sent</p>
+                <p>{{ session('booking_success') }}</p>
+            </div>
+            <button onclick="document.getElementById('bookingToast').remove()"
+                class="text-neutral-400 hover:text-white text-xs">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+    @endif
+
     <!-- Top Announcement Bar -->
     <div id="layout-announcement-bar"
         class="bg-gradient-to-r from-black via-[#16130d] to-black border-b border-brand-gold/20 text-[11px] sm:text-xs py-2 px-3 sm:px-4">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-1.5 sm:gap-2">
             <div class="flex items-center space-x-3 sm:space-x-4 text-neutral-400">
-                <span><i class="fa-solid fa-phone text-brand-gold mr-1"></i> +91 9315689103</span>
+                <span><i class="fa-solid fa-phone text-brand-gold mr-1"></i> {{ $phone }}</span>
                 <span class="text-neutral-600">|</span>
-                <span><i class="fa-solid fa-location-dot text-brand-gold mr-1"></i> Delhi NCR & Pan India</span>
+                <span><i class="fa-solid fa-location-dot text-brand-gold mr-1"></i>
+                    {{ $siteSettings?->location_text ?? 'Delhi NCR & Pan India' }}</span>
             </div>
             <div class="flex items-center space-x-2 sm:space-x-3 text-neutral-400">
-                <span class="text-brand-goldLight font-medium">Flat 20% OFF + 5% Referral Reward</span>
+                <span
+                    class="text-brand-goldLight font-medium">{{ $siteSettings?->offer_badge_text ?? 'Flat 20% OFF + 5% Referral Reward' }}</span>
                 <a href="{{ route('about') }}" class="underline text-brand-gold hover:text-white transition">Details</a>
             </div>
         </div>
@@ -79,18 +104,18 @@
 
             <!-- Brand Logo -->
             <a href="{{ route('home') }}" class="flex items-center space-x-2.5 sm:space-x-4 group py-1">
-                <img src="{{ asset('logo/logo infinity studio lush.png') }}" alt="logo infinity studio lush"
+                <img src="{{ $logoUrl }}"
+                    alt="{{ $siteSettings?->brand_name ?? 'Infinity' }} {{ $siteSettings?->brand_subname ?? 'Studios Lush' }}"
                     class="h-14 sm:h-20 md:h-24 w-auto object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-[0_4px_16px_rgba(212,163,89,0.35)]">
                 <div class="flex flex-col justify-center">
                     <span
-                        class="font-serif text-lg sm:text-2xl md:text-3xl tracking-[0.18em] text-white font-bold group-hover:text-brand-goldLight transition leading-tight">INFINITY</span>
+                        class="font-serif text-lg sm:text-2xl md:text-3xl tracking-[0.18em] text-white font-bold group-hover:text-brand-goldLight transition leading-tight">{{ $siteSettings?->brand_name ?? 'INFINITY' }}</span>
                     <span
-                        class="text-[9px] sm:text-xs tracking-[0.35em] text-brand-gold font-semibold uppercase">Studios
-                        Lush</span>
+                        class="text-[9px] sm:text-xs tracking-[0.35em] text-brand-gold font-semibold uppercase">{{ $siteSettings?->brand_subname ?? 'Studios Lush' }}</span>
                 </div>
             </a>
 
-            <!-- Desktop Navigation Links with Dropdown for Services -->
+            <!-- Desktop Navigation Links -->
             <nav id="layout-desktop-nav"
                 class="hidden lg:flex items-center space-x-7 text-xs uppercase tracking-widest font-medium">
                 <a href="{{ route('home') }}"
@@ -98,7 +123,7 @@
                 <a href="{{ route('about') }}"
                     class="{{ request()->routeIs('about') ? 'text-brand-gold border-b-2 border-brand-gold' : 'text-neutral-300 hover:text-brand-gold' }} transition pb-1">About</a>
 
-                <!-- Services Dropdown Item -->
+                <!-- Services Dropdown -->
                 <div class="relative group py-6">
                     <a href="{{ route('services') }}"
                         class="{{ request()->routeIs('services') ? 'text-brand-gold border-b-2 border-brand-gold' : 'text-neutral-300 hover:text-brand-gold' }} transition pb-1 flex items-center gap-1.5 focus:outline-none">
@@ -106,63 +131,18 @@
                         <i
                             class="fa-solid fa-chevron-down text-[9px] group-hover:rotate-180 transition-transform duration-300 text-brand-gold"></i>
                     </a>
-                    <!-- Dropdown Card -->
                     <div
                         class="absolute top-full left-0 w-72 bg-brand-cardDeep/95 backdrop-blur-md border border-brand-gold/30 rounded-2xl shadow-2xl py-3 px-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
-                        <a href="{{ route('services') }}#wedding-films"
-                            class="flex items-center space-x-3 px-3 py-2 rounded-xl text-neutral-300 hover:text-black hover:bg-brand-gold transition group/item">
-                            <i class="fa-solid fa-film text-brand-gold group-hover/item:text-black text-xs w-4"></i>
-                            <span class="text-[11px] font-semibold tracking-wider uppercase">01. Wedding
-                                Cinematography</span>
-                        </a>
-                        <a href="{{ route('services') }}#candid-photography"
-                            class="flex items-center space-x-3 px-3 py-2 rounded-xl text-neutral-300 hover:text-black hover:bg-brand-gold transition group/item">
-                            <i
-                                class="fa-solid fa-camera-retro text-brand-gold group-hover/item:text-black text-xs w-4"></i>
-                            <span class="text-[11px] font-semibold tracking-wider uppercase">02. Candid
-                                Photography</span>
-                        </a>
-                        <a href="{{ route('services') }}#pre-wedding"
-                            class="flex items-center space-x-3 px-3 py-2 rounded-xl text-neutral-300 hover:text-black hover:bg-brand-gold transition group/item">
-                            <i class="fa-solid fa-heart text-brand-gold group-hover/item:text-black text-xs w-4"></i>
-                            <span class="text-[11px] font-semibold tracking-wider uppercase">03. Pre-Wedding
-                                Stories</span>
-                        </a>
-                        <a href="{{ route('services') }}#parties-galas"
-                            class="flex items-center space-x-3 px-3 py-2 rounded-xl text-neutral-300 hover:text-black hover:bg-brand-gold transition group/item">
-                            <i
-                                class="fa-solid fa-champagne-glasses text-brand-gold group-hover/item:text-black text-xs w-4"></i>
-                            <span class="text-[11px] font-semibold tracking-wider uppercase">04. Engagement &
-                                Celebrations</span>
-                        </a>
-                        <a href="{{ route('services') }}#birthdays-events"
-                            class="flex items-center space-x-3 px-3 py-2 rounded-xl text-neutral-300 hover:text-black hover:bg-brand-gold transition group/item">
-                            <i
-                                class="fa-solid fa-cake-candles text-brand-gold group-hover/item:text-black text-xs w-4"></i>
-                            <span class="text-[11px] font-semibold tracking-wider uppercase">05. Birthdays & Special
-                                Events</span>
-                        </a>
-                        <a href="{{ route('services') }}#maternity-baby"
-                            class="flex items-center space-x-3 px-3 py-2 rounded-xl text-neutral-300 hover:text-black hover:bg-brand-gold transition group/item">
-                            <i
-                                class="fa-solid fa-baby-carriage text-brand-gold group-hover/item:text-black text-xs w-4"></i>
-                            <span class="text-[11px] font-semibold tracking-wider uppercase">06. Maternity & Baby
-                                Shoots</span>
-                        </a>
-                        <a href="{{ route('services') }}#heritage-albums"
-                            class="flex items-center space-x-3 px-3 py-2 rounded-xl text-neutral-300 hover:text-black hover:bg-brand-gold transition group/item">
-                            <i
-                                class="fa-solid fa-book-open text-brand-gold group-hover/item:text-black text-xs w-4"></i>
-                            <span class="text-[11px] font-semibold tracking-wider uppercase">07. Premium Wedding
-                                Albums</span>
-                        </a>
-                        <a href="{{ route('services') }}#drone-aerial"
-                            class="flex items-center space-x-3 px-3 py-2 rounded-xl text-neutral-300 hover:text-black hover:bg-brand-gold transition group/item">
-                            <i
-                                class="fa-solid fa-helicopter text-brand-gold group-hover/item:text-black text-xs w-4"></i>
-                            <span class="text-[11px] font-semibold tracking-wider uppercase">08. Drone 4K Aerial
-                                Coverage</span>
-                        </a>
+                        @foreach ($navServices ?? [] as $navService)
+                            <a href="{{ route('services') }}#{{ $navService->slug }}"
+                                class="flex items-center space-x-3 px-3 py-2 rounded-xl text-neutral-300 hover:text-black hover:bg-brand-gold transition group/item">
+                                <i
+                                    class="{{ $navService->icon }} text-brand-gold group-hover/item:text-black text-xs w-4"></i>
+                                <span
+                                    class="text-[11px] font-semibold tracking-wider uppercase">{{ $navService->number_label }}.
+                                    {{ $navService->title }}</span>
+                            </a>
+                        @endforeach
                         <div class="border-t border-white/10 mt-1 pt-1.5 px-3">
                             <a href="{{ route('services') }}"
                                 class="text-[10px] text-brand-gold hover:text-white font-bold tracking-widest uppercase block text-center py-1">View
@@ -202,7 +182,6 @@
                     class="{{ request()->routeIs('about') ? 'text-brand-gold border-l-2 border-brand-gold' : 'text-neutral-300 hover:text-brand-gold' }} pl-3">About
                     Us</a>
 
-                <!-- Mobile Services Accordion/Submenu -->
                 <div class="pl-3 border-l-2 border-white/10">
                     <div class="flex items-center justify-between text-neutral-300 hover:text-brand-gold cursor-pointer py-1"
                         onclick="toggleMobileServices()">
@@ -211,29 +190,11 @@
                             id="mobileServicesChevron"></i>
                     </div>
                     <div id="mobileServicesSubmenu" class="hidden pl-3 pt-2 space-y-2.5 text-xs text-neutral-400">
-                        <a href="{{ route('services') }}#wedding-films" class="block hover:text-brand-gold">01. Wedding
-                            Cinematography</a>
-                        <a href="{{ route('services') }}#candid-photography" class="block hover:text-brand-gold">02.
-                            Candid
-                            Photography</a>
-                        <a href="{{ route('services') }}#pre-wedding" class="block hover:text-brand-gold">03.
-                            Pre-Wedding
-                            Stories</a>
-                        <a href="{{ route('services') }}#parties-galas" class="block hover:text-brand-gold">04.
-                            Engagement &
-                            Celebrations</a>
-                        <a href="{{ route('services') }}#birthdays-events" class="block hover:text-brand-gold">05.
-                            Birthdays &
-                            Special Events</a>
-                        <a href="{{ route('services') }}#maternity-baby" class="block hover:text-brand-gold">06.
-                            Maternity & Baby
-                            Shoots</a>
-                        <a href="{{ route('services') }}#heritage-albums" class="block hover:text-brand-gold">07.
-                            Premium Wedding
-                            Albums</a>
-                        <a href="{{ route('services') }}#drone-aerial" class="block hover:text-brand-gold">08. Drone 4K
-                            Aerial
-                            Coverage</a>
+                        @foreach ($navServices ?? [] as $navService)
+                            <a href="{{ route('services') }}#{{ $navService->slug }}"
+                                class="block hover:text-brand-gold">{{ $navService->number_label }}.
+                                {{ $navService->title }}</a>
+                        @endforeach
                         <a href="{{ route('services') }}" class="block text-brand-gold font-bold pt-1">All Services
                             →</a>
                     </div>
@@ -266,14 +227,14 @@
                 <!-- Column 1: Brand Info -->
                 <div class="space-y-3 sm:space-y-4">
                     <div class="flex items-center space-x-3">
-                        <img src="{{ asset('logo/logo infinity studio lush.png') }}" alt="logo infinity studio lush"
+                        <img src="{{ $logoUrl }}"
+                            alt="{{ $siteSettings?->brand_name ?? 'Infinity' }} {{ $siteSettings?->brand_subname ?? 'Studios Lush' }}"
                             class="h-14 sm:h-20 w-auto object-contain">
                         <div>
                             <span
-                                class="font-serif text-lg sm:text-2xl tracking-widest text-white font-bold block">INFINITY</span>
+                                class="font-serif text-lg sm:text-2xl tracking-widest text-white font-bold block">{{ $siteSettings?->brand_name ?? 'INFINITY' }}</span>
                             <span
-                                class="text-[9px] sm:text-[10px] tracking-[0.35em] text-brand-gold font-semibold uppercase block">Studios
-                                Lush</span>
+                                class="text-[9px] sm:text-[10px] tracking-[0.35em] text-brand-gold font-semibold uppercase block">{{ $siteSettings?->brand_subname ?? 'Studios Lush' }}</span>
                         </div>
                     </div>
                     <p class="text-neutral-400 text-xs leading-relaxed">
@@ -281,18 +242,21 @@
                         photography experiences for weddings and celebrations across India.
                     </p>
                     <div class="flex space-x-3 text-neutral-400 text-sm pt-1">
-                        <a href="https://www.instagram.com/infinitystudioslush.info?exln=bWwzNGM0d2w1dDJ0"
-                            target="_blank" aria-label="Instagram"
-                            class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center hover:border-brand-gold hover:text-brand-gold transition"><i
-                                class="fa-brands fa-instagram"></i></a>
-                        <a href="https://youtube.com/@infinitystudioslush?si=92_OeJg-Ws8FyHEp" target="_blank"
-                            aria-label="YouTube"
-                            class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center hover:border-brand-gold hover:text-brand-gold transition"><i
-                                class="fa-brands fa-youtube"></i></a>
-                        <a href="https://www.facebook.com/share/1HtYKMyaES/?mibextid=wwXIfr" target="_blank"
-                            aria-label="Facebook"
-                            class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center hover:border-brand-gold hover:text-brand-gold transition"><i
-                                class="fa-brands fa-facebook-f"></i></a>
+                        @if ($siteSettings?->instagram_url)
+                            <a href="{{ $siteSettings->instagram_url }}" target="_blank" aria-label="Instagram"
+                                class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center hover:border-brand-gold hover:text-brand-gold transition"><i
+                                    class="fa-brands fa-instagram"></i></a>
+                        @endif
+                        @if ($siteSettings?->youtube_url)
+                            <a href="{{ $siteSettings->youtube_url }}" target="_blank" aria-label="YouTube"
+                                class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center hover:border-brand-gold hover:text-brand-gold transition"><i
+                                    class="fa-brands fa-youtube"></i></a>
+                        @endif
+                        @if ($siteSettings?->facebook_url)
+                            <a href="{{ $siteSettings->facebook_url }}" target="_blank" aria-label="Facebook"
+                                class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center hover:border-brand-gold hover:text-brand-gold transition"><i
+                                    class="fa-brands fa-facebook-f"></i></a>
+                        @endif
                     </div>
                 </div>
 
@@ -316,14 +280,9 @@
                 <div class="hidden sm:block">
                     <h4 class="text-white font-serif text-base font-semibold mb-4 tracking-wider">Specialties</h4>
                     <ul class="space-y-1.5 text-xs text-neutral-400">
-                        <li>• Grand Wedding Cinematography</li>
-                        <li>• Timeless Candid Photography</li>
-                        <li>• Exclusive Pre-Wedding Stories</li>
-                        <li>• Elegant Engagement & Celebrations</li>
-                        <li>• Premium Birthday & Event Coverage</li>
-                        <li>• Maternity & Newborn Portraits</li>
-                        <li>• Luxury Wedding Albums</li>
-                        <li>• 4K Drone Photography & Videography</li>
+                        @foreach ($navServices ?? [] as $navService)
+                            <li>• {{ $navService->title }}</li>
+                        @endforeach
                     </ul>
                 </div>
 
@@ -332,11 +291,12 @@
                     <h4 class="text-white font-serif text-sm sm:text-base font-semibold mb-3 sm:mb-4 tracking-wider">
                         Direct Connect</h4>
                     <div class="space-y-2 text-xs text-neutral-300">
-                        <p><i class="fa-solid fa-phone text-brand-gold mr-2"></i> +91 9315689103</p>
-                        <p><i class="fa-brands fa-whatsapp text-brand-gold mr-2"></i> +91 9315689103</p>
-                        <p><i class="fa-solid fa-envelope text-brand-gold mr-2"></i> Infinitystudios.solutions@gmail.com
-                        </p>
-                        <p><i class="fa-solid fa-location-dot text-brand-gold mr-2"></i> Delhi NCR & Pan India</p>
+                        <p><i class="fa-solid fa-phone text-brand-gold mr-2"></i> {{ $phone }}</p>
+                        <p><i class="fa-brands fa-whatsapp text-brand-gold mr-2"></i>
+                            {{ $siteSettings?->whatsapp ?? $phone }}</p>
+                        <p><i class="fa-solid fa-envelope text-brand-gold mr-2"></i> {{ $email }}</p>
+                        <p><i class="fa-solid fa-location-dot text-brand-gold mr-2"></i>
+                            {{ $siteSettings?->location_text ?? 'Delhi NCR & Pan India' }}</p>
                     </div>
                     <button onclick="toggleModal(true)"
                         class="mt-4 w-full layout-gold-btn-gradient text-black font-bold text-xs uppercase tracking-wider py-2.5 rounded-lg transition">
@@ -348,8 +308,8 @@
 
             <div
                 class="pt-6 sm:pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-neutral-500 gap-3">
-                <p>© 2026 Infinity Studios Lush. All Rights Reserved.</p>
-                <p>Designed for Luxury Visual Storytelling</p>
+                <p>{{ $siteSettings?->footer_copyright ?? '© 2026 Infinity Studios Lush. All Rights Reserved.' }}</p>
+                <p>{{ $siteSettings?->footer_tagline ?? 'Designed for Luxury Visual Storytelling' }}</p>
             </div>
         </div>
     </footer>
@@ -357,7 +317,6 @@
     <!-- Fixed Floating Booking Trigger -->
     <div id="layout-floating-connect"
         class="layout-floating-trigger fixed bottom-8 right-4 sm:bottom-16 sm:right-8 z-50 flex flex-col items-end">
-        <!-- Floating Option Popup -->
         <div id="quickPopup"
             class="hidden mb-3 bg-brand-cardDark/95 backdrop-blur-md border border-brand-gold/40 rounded-2xl shadow-2xl p-4 w-60 sm:w-64 text-left transition-all duration-300 transform scale-95 origin-bottom-right">
             <div class="flex items-center justify-between border-b border-white/10 pb-2 mb-3">
@@ -366,7 +325,7 @@
                         class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="space-y-2">
-                <a href="https://wa.me/919315689103?text=Hello%20Infinity%20Studios%20Lush,%20I%20want%20to%20avail%20the%2020%25%20advance%20booking%20offer%20for%20my%20event"
+                <a href="https://wa.me/{{ $whatsappDigits }}?text=Hello%20Infinity%20Studios%20Lush,%20I%20want%20to%20inquire%20about%20booking"
                     target="_blank"
                     class="flex items-center space-x-2.5 px-3 py-2 rounded-lg bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/30 text-white text-xs transition">
                     <i class="fa-brands fa-whatsapp text-[#25D366] text-base"></i>
@@ -375,26 +334,25 @@
                         <span class="text-[9px] text-neutral-400">Instant response</span>
                     </div>
                 </a>
-                <a href="tel:+919315689103"
+                <a href="tel:{{ preg_replace('/\s+/', '', $phone) }}"
                     class="flex items-center space-x-2.5 px-3 py-2 rounded-lg bg-blue-500/15 hover:bg-blue-500/25 border border-blue-500/30 text-white text-xs transition">
                     <i class="fa-solid fa-phone text-blue-400 text-xs"></i>
                     <div>
                         <span class="font-medium block text-blue-300">Direct Phone Call</span>
-                        <span class="text-[9px] text-neutral-400">+91 9315689103</span>
+                        <span class="text-[9px] text-neutral-400">{{ $phone }}</span>
                     </div>
                 </a>
-                <a href="mailto:Infinitystudios.solutions@gmail.com?subject=Booking%20Inquiry%20-%20Infinity%20Studios%20Lush"
-                    class="flex items-center space-x-2.5 px-3 py-2 rounded-lg bg-brand-gold/15 hover:bg-brand-gold/25 border border-brand-gold/30 text-white text-xs transition">
-                    <i class="fa-solid fa-envelope text-brand-goldLight text-xs"></i>
+                <button type="button" onclick="toggleModal(true); toggleQuickOptions();"
+                    class="w-full text-left flex items-center space-x-2.5 px-3 py-2 rounded-lg bg-brand-gold/15 hover:bg-brand-gold/25 border border-brand-gold/30 text-white text-xs transition">
+                    <i class="fa-solid fa-calendar-plus text-brand-goldLight text-xs"></i>
                     <div>
-                        <span class="font-medium block text-brand-goldLight">Send Email Inquiry</span>
-                        <span class="text-[9px] text-neutral-400">Detailed quotation</span>
+                        <span class="font-medium block text-brand-goldLight">Book Event Date</span>
+                        <span class="text-[9px] text-neutral-400">Quick inquiry form</span>
                     </div>
-                </a>
+                </button>
             </div>
         </div>
 
-        <!-- Trigger Button -->
         <button onclick="toggleQuickOptions()"
             class="group relative flex items-center justify-center w-12 h-12 sm:w-16 sm:h-16 rounded-full layout-gold-btn-gradient text-black shadow-2xl shadow-brand-gold/40 hover:scale-110 active:scale-95 transition-transform duration-300 focus:outline-none"
             aria-label="Book Now Options">
@@ -407,44 +365,109 @@
         </button>
     </div>
 
-    <!-- Booking Modal -->
+    <!-- Booking Modal (Database Form + Instant Contact) -->
     <div id="bookingModal"
-        class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+        class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
         <div
-            class="bg-brand-cardDark border border-brand-gold/40 rounded-3xl max-w-md w-full p-6 sm:p-8 relative text-center shadow-2xl">
+            class="bg-brand-cardDark border border-brand-gold/40 rounded-3xl max-w-lg w-full p-6 sm:p-8 relative shadow-2xl my-auto">
             <button onclick="toggleModal(false)" class="absolute top-4 right-4 text-neutral-400 hover:text-white p-2">
                 <i class="fa-solid fa-xmark text-lg"></i>
             </button>
 
-            <div
-                class="w-14 h-14 rounded-full bg-brand-gold/20 border border-brand-gold/40 flex items-center justify-center mx-auto text-brand-gold text-2xl mb-4">
-                <i class="fa-solid fa-calendar-days"></i>
+            <div class="text-center mb-5">
+                <div
+                    class="w-12 h-12 rounded-full bg-brand-gold/20 border border-brand-gold/40 flex items-center justify-center mx-auto text-brand-gold text-xl mb-3">
+                    <i class="fa-solid fa-calendar-days"></i>
+                </div>
+                <h3 class="font-serif text-xl sm:text-2xl text-white font-bold">Connect With
+                    {{ $siteSettings?->brand_name ?? 'Infinity' }} Studios</h3>
+                <p class="text-neutral-400 text-xs mt-1">Lock your date & claim your
+                    {{ $siteSettings?->discount_percent ?? '20%' }} advance discount +
+                    {{ $siteSettings?->referral_percent ?? '5%' }} referral reward.</p>
             </div>
 
-            <h3 class="font-serif text-xl sm:text-2xl text-white font-bold">Connect With Infinity Studios</h3>
-            <p class="text-neutral-400 text-xs mt-2">Choose your preferred mode of contact to book dates or unlock your
-                20% advance discount & 5% referral reward.</p>
+            <form method="POST" action="{{ route('bookings.store') }}" class="space-y-3 text-left">
+                @csrf
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-wider text-neutral-400 mb-1">Your Name
+                            *</label>
+                        <input type="text" name="client_name" required placeholder="Full Name"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-brand-cardDeep border border-white/15 focus:border-brand-gold focus:outline-none text-xs text-white">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-wider text-neutral-400 mb-1">Phone / WhatsApp
+                            *</label>
+                        <input type="text" name="phone" required placeholder="+91 98XXXXXXXX"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-brand-cardDeep border border-white/15 focus:border-brand-gold focus:outline-none text-xs text-white">
+                    </div>
+                </div>
 
-            <div class="space-y-3 mt-6">
-                <a href="https://wa.me/919315689103?text=Hello%20Infinity%20Studios%20Lush,%20I%20want%20to%20avail%20the%2020%25%20advance%20booking%20offer%20for%20my%20event"
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-wider text-neutral-400 mb-1">Event
+                            Type</label>
+                        <select name="event_type"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-brand-cardDeep border border-white/15 focus:border-brand-gold focus:outline-none text-xs text-white">
+                            <option value="Wedding Cinematography & Photography">Wedding Coverage</option>
+                            <option value="Pre-Wedding Story">Pre-Wedding Story</option>
+                            <option value="Engagement & Celebration">Engagement & Celebration</option>
+                            <option value="Birthday / Special Event">Birthday / Special Event</option>
+                            <option value="Maternity & Baby Shoot">Maternity & Baby Shoot</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-wider text-neutral-400 mb-1">Event
+                            Date</label>
+                        <input type="date" name="event_date"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-brand-cardDeep border border-white/15 focus:border-brand-gold focus:outline-none text-xs text-white">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-wider text-neutral-400 mb-1">City /
+                            Venue</label>
+                        <input type="text" name="location" placeholder="Delhi NCR / Udaipur"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-brand-cardDeep border border-white/15 focus:border-brand-gold focus:outline-none text-xs text-white">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-wider text-neutral-400 mb-1">Referral Name
+                            (Optional)</label>
+                        <input type="text" name="referral_code" placeholder="For 5% referral reward"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-brand-cardDeep border border-white/15 focus:border-brand-gold focus:outline-none text-xs text-white">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] uppercase tracking-wider text-neutral-400 mb-1">Notes /
+                        Requirements</label>
+                    <textarea name="message" rows="2"
+                        placeholder="Tell us about your functions or package preference..."
+                        class="w-full px-3.5 py-2 rounded-xl bg-brand-cardDeep border border-white/15 focus:border-brand-gold focus:outline-none text-xs text-white"></textarea>
+                </div>
+
+                <button type="submit"
+                    class="w-full py-3 px-4 rounded-xl layout-gold-btn-gradient text-black font-bold text-xs uppercase tracking-wider shadow-lg hover:scale-[1.01] transition">
+                    <i class="fa-solid fa-paper-plane mr-1.5"></i> Submit Date Lock Request
+                </button>
+            </form>
+
+            <div class="grid grid-cols-2 gap-2.5 mt-4 pt-4 border-t border-white/10">
+                <a href="https://wa.me/{{ $whatsappDigits }}?text=Hello%20Infinity%20Studios%20Lush,%20I%20want%20to%20book%20dates"
                     target="_blank"
-                    class="w-full py-3 px-4 rounded-xl bg-[#25D366] text-black font-semibold text-xs uppercase tracking-wider flex items-center justify-center space-x-2 hover:bg-[#20ba5a] transition">
-                    <i class="fa-brands fa-whatsapp text-lg"></i>
-                    <span>Connect on WhatsApp</span>
+                    class="py-2.5 px-3 rounded-xl bg-[#25D366]/15 border border-[#25D366]/40 text-[#25D366] font-semibold text-[11px] uppercase tracking-wider flex items-center justify-center gap-1.5 hover:bg-[#25D366]/25 transition">
+                    <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp
                 </a>
-                <a href="tel:+919315689103"
-                    class="w-full py-3 px-4 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-white font-semibold text-xs uppercase tracking-wider flex items-center justify-center space-x-2 border border-white/10 transition">
-                    <i class="fa-solid fa-phone text-brand-gold"></i>
-                    <span>Call Us: +91 9315689103</span>
-                </a>
-                <a href="mailto:Infinitystudios.solutions@gmail.com?subject=Booking%20Inquiry%20-%20Infinity%20Studios%20Lush"
-                    class="w-full py-3 px-4 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-white font-semibold text-xs uppercase tracking-wider flex items-center justify-center space-x-2 border border-white/10 transition">
-                    <i class="fa-solid fa-envelope text-brand-gold"></i>
-                    <span>Email Direct Inquiry</span>
+                <a href="tel:{{ preg_replace('/\s+/', '', $phone) }}"
+                    class="py-2.5 px-3 rounded-xl bg-neutral-800 border border-white/10 text-white font-semibold text-[11px] uppercase tracking-wider flex items-center justify-center gap-1.5 hover:bg-neutral-700 transition">
+                    <i class="fa-solid fa-phone text-brand-gold text-xs"></i> Call Now
                 </a>
             </div>
 
-            <p class="text-[11px] text-neutral-500 mt-5">Available 7 days a week: 10:00 AM - 9:00 PM IST</p>
+            <p class="text-[11px] text-neutral-500 text-center mt-4">
+                {{ $siteSettings?->working_hours ?? 'Available 7 days a week: 10:00 AM - 9:00 PM IST' }}</p>
         </div>
     </div>
 
@@ -494,7 +517,6 @@
 
     <!-- Common JavaScript Handlers -->
     <script>
-        // Mobile Menu Toggle
         const mobileBtn = document.getElementById('mobileMenuBtn');
         const mobileMenu = document.getElementById('mobileMenu');
         const menuIcon = document.getElementById('menuIcon');
@@ -511,7 +533,6 @@
         }
         mobileBtn.addEventListener('click', toggleMobileNav);
 
-        // Mobile Services Accordion Toggle
         function toggleMobileServices() {
             const submenu = document.getElementById('mobileServicesSubmenu');
             const chevron = document.getElementById('mobileServicesChevron');
@@ -519,13 +540,11 @@
             chevron.classList.toggle('rotate-180');
         }
 
-        // Quick Options Popup Toggle
         function toggleQuickOptions() {
             const popup = document.getElementById('quickPopup');
             popup.classList.toggle('hidden');
         }
 
-        // Full Modal Toggle
         function toggleModal(show) {
             const modal = document.getElementById('bookingModal');
             if (show) {
@@ -537,7 +556,6 @@
             }
         }
 
-        // Photo Lightbox Zoom Handler
         function openPhotoModal(src, title, category) {
             const modal = document.getElementById('photoModal');
             const img = document.getElementById('photoModalImg');
@@ -561,7 +579,6 @@
             modal.classList.add('hidden');
         }
 
-        // YouTube Video Modal Handler
         function openVideoModal(videoId) {
             const modal = document.getElementById('videoModal');
             const iframe = document.getElementById('videoIframe');
@@ -578,7 +595,6 @@
             modal.classList.add('hidden');
         }
 
-        // Keyboard ESC key handler for modals
         document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape') {
                 closePhotoModal();
