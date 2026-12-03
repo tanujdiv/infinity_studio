@@ -7,6 +7,14 @@
 @endpush
 
 @section('content')
+    @php
+        $whatsappDigits = preg_replace('/\D+/', '', $siteSettings?->whatsapp ?? '919315689103');
+        $discountPercent = $siteSettings?->discount_percent ?? '20%';
+        $referralPercent = $siteSettings?->referral_percent ?? '5%';
+        $offerBadge = $siteSettings?->offer_badge_text ?? 'Exclusive Booking & Referral Privileges';
+        $brandFull = trim(($siteSettings?->brand_name ?? 'INFINITY') . ' ' . ($siteSettings?->brand_subname ?? 'STUDIOS LUSH'));
+    @endphp
+
     <div id="about-content">
 
         <!-- Page Header Banner Block -->
@@ -42,7 +50,7 @@
                             The Art of Capturing <span class="about-content-gold-text">What Matters Most</span>
                         </h2>
                         <p class="text-neutral-300 text-xs sm:text-base leading-relaxed font-light">
-                            At <strong class="text-brand-goldLight font-medium">INFINITY STUDIOS LUSH</strong>, we transform
+                            At <strong class="text-brand-goldLight font-medium">{{ strtoupper($brandFull) }}</strong>, we transform
                             life's most precious celebrations into timeless visual stories. Through artistic photography and
                             cinematic filmmaking, we capture genuine emotions, grand celebrations and unforgettable moments
                             with creativity and elegance.
@@ -77,21 +85,21 @@
                     <div id="about-content-genesis-visuals" class="lg:col-span-5 grid grid-cols-2 gap-3 sm:gap-4">
                         <div class="space-y-3 sm:space-y-4">
                             <div class="about-content-photo-frame rounded-xl border border-white/10 shadow-lg">
-                                <img src="gallery/image_1.jpg.jpeg" alt="Royal Wedding Portrait"
+                                <img src="{{ asset('gallery/image_1.jpg.jpeg') }}" alt="Royal Wedding Portrait"
                                     class="w-full h-44 sm:h-64 object-cover hover:scale-105 transition duration-500">
                             </div>
                             <div class="about-content-photo-frame rounded-xl border border-white/10 shadow-lg">
-                                <img src="gallery/image_4.jpg.jpeg" alt="Fine Jewelry Macro"
+                                <img src="{{ asset('gallery/image_4.jpg.jpeg') }}" alt="Fine Jewelry Macro"
                                     class="w-full h-32 sm:h-44 object-cover hover:scale-105 transition duration-500">
                             </div>
                         </div>
                         <div class="about-content-photo-offset space-y-3 sm:space-y-4">
                             <div class="about-content-photo-frame rounded-xl border border-white/10 shadow-lg">
-                                <img src="gallery/image_6.jpg.jpeg" alt="Grand Mandap Setup"
+                                <img src="{{ asset('gallery/image_6.jpg.jpeg') }}" alt="Grand Mandap Setup"
                                     class="w-full h-32 sm:h-44 object-cover hover:scale-105 transition duration-500">
                             </div>
                             <div class="about-content-photo-frame rounded-xl border border-white/10 shadow-lg">
-                                <img src="gallery/image_2.jpg.jpeg" alt="Lake Palace Ritual"
+                                <img src="{{ asset('gallery/image_2.jpg.jpeg') }}" alt="Lake Palace Ritual"
                                     class="w-full h-44 sm:h-64 object-cover hover:scale-105 transition duration-500">
                             </div>
                         </div>
@@ -114,10 +122,8 @@
                     <div class="w-12 sm:w-16 h-1 bg-brand-gold mx-auto mt-2 sm:mt-4 rounded-full"></div>
                 </div>
 
-                <!-- 2-Column Grid on Mobile, 4-Column on Desktop -->
                 <div id="about-content-pillars-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-6">
 
-                    <!-- Pillar 1 -->
                     <div
                         class="about-content-pillar-card bg-brand-cardDeep border border-brand-gold/30 hover:border-brand-gold rounded-xl sm:rounded-2xl p-4 sm:p-6 flex flex-col justify-start group shadow-xl">
                         <div
@@ -133,7 +139,6 @@
                         </p>
                     </div>
 
-                    <!-- Pillar 2 -->
                     <div
                         class="about-content-pillar-card bg-brand-cardDeep border border-brand-gold/30 hover:border-brand-gold rounded-xl sm:rounded-2xl p-4 sm:p-6 flex flex-col justify-start group shadow-xl">
                         <div
@@ -149,7 +154,6 @@
                         </p>
                     </div>
 
-                    <!-- Pillar 3 -->
                     <div
                         class="about-content-pillar-card bg-brand-cardDeep border border-brand-gold/30 hover:border-brand-gold rounded-xl sm:rounded-2xl p-4 sm:p-6 flex flex-col justify-start group shadow-xl">
                         <div
@@ -165,7 +169,6 @@
                         </p>
                     </div>
 
-                    <!-- Pillar 4 -->
                     <div
                         class="about-content-pillar-card bg-brand-cardDeep border border-brand-gold/30 hover:border-brand-gold rounded-xl sm:rounded-2xl p-4 sm:p-6 flex flex-col justify-start group shadow-xl">
                         <div
@@ -198,7 +201,6 @@
                     <div class="w-12 sm:w-16 h-0.5 bg-brand-gold mx-auto mt-2 sm:mt-4"></div>
                 </div>
 
-                <!-- 4 Stage Process Cards -->
                 <div id="about-content-process-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
 
                     <div
@@ -256,7 +258,7 @@
                         <div
                             class="about-content-offer-badge relative flex items-center justify-center w-16 h-16 sm:w-28 sm:h-28 rounded-full about-content-gold-btn text-black shadow-lg shadow-brand-gold/40">
                             <div class="text-center">
-                                <span class="block text-base sm:text-3xl font-extrabold leading-none">20%</span>
+                                <span class="block text-base sm:text-3xl font-extrabold leading-none">{{ $discountPercent }}</span>
                                 <span class="block text-[8px] sm:text-xs font-black uppercase tracking-wider">OFF</span>
                             </div>
                         </div>
@@ -267,22 +269,21 @@
                             class="inline-flex items-center space-x-1.5 bg-brand-gold/15 border border-brand-gold/40 px-2.5 py-1 rounded-full mb-2 sm:mb-4">
                             <i class="fa-solid fa-tags text-brand-gold text-[10px]"></i>
                             <span
-                                class="text-[9px] sm:text-xs uppercase tracking-wider text-brand-goldLight font-bold">Exclusive
-                                Booking & Referral Privileges</span>
+                                class="text-[9px] sm:text-xs uppercase tracking-wider text-brand-goldLight font-bold">{{ $offerBadge }}</span>
                         </div>
 
                         <h2 class="font-serif text-2xl sm:text-5xl text-white font-bold leading-tight">
                             Book Your Celebration. <span class="about-content-gold-text">Unlock More Rewards.</span>
                         </h2>
                         <p class="text-brand-goldLight font-bold text-xs sm:text-lg mt-1 sm:mt-2">
-                            Enjoy Flat 20% OFF on Advance Bookings + Earn 5% Referral Rewards!
+                            Enjoy Flat {{ $discountPercent }} OFF on Advance Bookings + Earn {{ $referralPercent }} Referral Rewards!
                         </p>
 
                         <p class="text-[#EAE5DE] text-xs sm:text-base mt-2 sm:mt-4 leading-relaxed font-light">
-                            Reserve your special date with <strong class="text-white font-semibold">INFINITY STUDIOS
-                                LUSH</strong> and enjoy an exclusive <strong class="text-white font-semibold">20% advance
-                                booking discount</strong>. Refer friends and family, and earn an additional <strong
-                                class="text-brand-goldLight font-semibold underline decoration-brand-gold">5% reward on the
+                            Reserve your special date with <strong class="text-white font-semibold">{{ strtoupper($brandFull) }}</strong>
+                            and enjoy an exclusive <strong class="text-white font-semibold">{{ $discountPercent }} advance
+                            booking discount</strong>. Refer friends and family, and earn an additional <strong
+                                class="text-brand-goldLight font-semibold underline decoration-brand-gold">{{ $referralPercent }} reward on the
                                 total booking deal value</strong> when your referral converts into a confirmed booking.
                         </p>
                         <p class="text-brand-goldLight/90 text-xs sm:text-sm mt-2 font-medium italic">
@@ -295,7 +296,7 @@
                                 class="about-content-gold-btn text-black font-bold text-[10px] sm:text-sm uppercase tracking-wider px-5 sm:px-8 py-2.5 sm:py-3.5 rounded-full shadow-lg hover:scale-105 transition transform">
                                 <i class="fa-solid fa-calendar-check mr-1"></i> Book Your Date
                             </button>
-                            <a href="https://wa.me/919315689103?text=Hello%20Infinity%20Studios%20Lush,%20I%20would%20like%20to%20refer%20a%20friend%20and%20earn%20the%205%25%20referral%20reward!"
+                            <a href="https://wa.me/{{ $whatsappDigits }}?text=Hello%20{{ rawurlencode($brandFull) }},%20I%20would%20like%20to%20refer%20a%20friend%20and%20earn%20the%20{{ rawurlencode($referralPercent) }}%20referral%20reward!"
                                 target="_blank"
                                 class="border border-brand-gold/50 text-[#FAF7F2] font-semibold text-[10px] sm:text-sm uppercase tracking-wider px-4 sm:px-6 py-2.5 sm:py-3.5 rounded-full hover:border-brand-gold hover:text-brand-goldLight transition">
                                 <i class="fa-solid fa-gift mr-1"></i> Refer & Earn
