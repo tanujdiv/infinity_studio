@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Login | Infinity Studios Lush</title>
+    <title>Admin Login | {{ $siteSettings?->brand_name ?? 'Infinity' }} {{ $siteSettings?->brand_subname ?? 'Studios Lush' }}</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,13 +49,39 @@
 <body
     class="bg-brand-dark text-neutral-300 font-sans antialiased min-h-screen flex items-center justify-center p-4 selection:bg-brand-gold selection:text-black">
 
+    @php
+        $configuredLogo = ltrim((string) ($siteSettings?->logo ?? 'logo/logo infinity studio lush.png'), '/');
+        $resolvedLogoPath = $configuredLogo;
+
+        if (!is_file(public_path($resolvedLogoPath))) {
+            $fallbackLogo = 'logo/logo infinity studio lush.png';
+            if (is_file(public_path($fallbackLogo))) {
+                $resolvedLogoPath = $fallbackLogo;
+            } else {
+                $logoFiles = glob(public_path('logo/*.*')) ?: [];
+                if (!empty($logoFiles)) {
+                    $resolvedLogoPath = 'logo/' . basename($logoFiles[0]);
+                }
+            }
+        }
+
+        $hasLogo = is_file(public_path($resolvedLogoPath));
+        $logoUrl = asset($resolvedLogoPath) . ($hasLogo ? '?v=' . filemtime(public_path($resolvedLogoPath)) : '');
+    @endphp
+
     <div class="w-full max-w-md bg-brand-cardDeep border border-brand-gold/40 rounded-3xl p-6 sm:p-10 shadow-2xl">
         <div class="text-center mb-8">
             <a href="{{ route('home') }}" class="inline-flex flex-col items-center group">
-                <img src="{{ asset('logo/logo infinity studio lush.png') }}" alt="Infinity Studios Lush"
-                    class="h-16 w-auto object-contain mb-2 group-hover:scale-105 transition">
-                <span class="font-serif text-2xl tracking-[0.18em] text-white font-bold">INFINITY</span>
-                <span class="text-[10px] tracking-[0.35em] text-brand-gold font-semibold uppercase">Studios Lush</span>
+                @if ($hasLogo)
+                    <img src="{{ $logoUrl }}" alt="{{ $siteSettings?->brand_name ?? 'Infinity' }} {{ $siteSettings?->brand_subname ?? 'Studios Lush' }}"
+                        class="h-16 w-auto object-contain mb-2 group-hover:scale-105 transition">
+                @else
+                    <div class="w-16 h-16 rounded-2xl gold-btn-gradient text-black flex items-center justify-center font-serif text-2xl font-bold mb-2 shadow-lg">
+                        IS
+                    </div>
+                @endif
+                <span class="font-serif text-2xl tracking-[0.18em] text-white font-bold">{{ $siteSettings?->brand_name ?? 'INFINITY' }}</span>
+                <span class="text-[10px] tracking-[0.35em] text-brand-gold font-semibold uppercase">{{ $siteSettings?->brand_subname ?? 'Studios Lush' }}</span>
             </a>
             <p class="text-xs uppercase tracking-widest text-neutral-400 mt-4">Admin Portal Sign In</p>
         </div>
