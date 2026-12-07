@@ -19,27 +19,23 @@ class FilmController extends Controller
     {
         $validated = $request->validate([
             'title' => ['required', 'string', 'max:150'],
-            'couple_or_event' => ['nullable', 'string', 'max:150'],
-            'location' => ['nullable', 'string', 'max:150'],
-            'duration' => ['nullable', 'string', 'max:40'],
-            'youtube_input' => ['nullable', 'string', 'max:255'],
-            'youtube_id' => ['nullable', 'string', 'max:255'],
+            'youtube_id' => ['required', 'string', 'max:255'],
+            'category_tag' => ['nullable', 'string', 'max:150'],
+            'sub_label' => ['nullable', 'string', 'max:150'],
             'description' => ['nullable', 'string', 'max:1000'],
             'thumbnail_file' => ['nullable', 'image', 'mimes:png,jpg,jpeg,webp', 'max:20480'],
-            'thumbnail' => ['nullable', 'string', 'max:255'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
         ]);
 
-        $rawVideo = $validated['youtube_input'] ?? $validated['youtube_id'] ?? '';
-        $youtubeId = $this->extractYoutubeId($rawVideo);
+        $youtubeId = $this->extractYoutubeId($validated['youtube_id']);
 
         if (!$youtubeId) {
             return back()
-                ->withErrors(['youtube_input' => 'Please enter a valid YouTube link or YouTube Video ID.'])
+                ->withErrors(['youtube_id' => 'Please enter a valid YouTube link or 11-character YouTube Video ID.'])
                 ->withInput();
         }
 
-        $thumbnailPath = null;
+        $thumbnailPath = "https://img.youtube.com/vi/{$youtubeId}/hqdefault.jpg";
 
         if ($request->hasFile('thumbnail_file')) {
             $file = $request->file('thumbnail_file');
@@ -52,22 +48,27 @@ class FilmController extends Controller
             $filename = 'film_' . time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
             $file->move($uploadDir, $filename);
             $thumbnailPath = 'uploads/films/' . $filename;
-        } elseif (!empty($validated['thumbnail'])) {
-            $thumbnailPath = ltrim(trim($validated['thumbnail']), '/');
-        } else {
-            $thumbnailPath = "https://img.youtube.com/vi/{$youtubeId}/hqdefault.jpg";
+        }
+
+        $isPremiere = $request->boolean('is_premiere', false);
+
+        if ($isPremiere) {
+            Film::query()->update([
+                'is_premiere' => false,
+                'is_featured' => false,
+            ]);
         }
 
         Film::create([
             'title' => $validated['title'],
-            'couple_or_event' => $validated['couple_or_event'] ?? null,
-            'location' => $validated['location'] ?? null,
-            'duration' => $validated['duration'] ?? null,
             'youtube_id' => $youtubeId,
+            'category_tag' => $validated['category_tag'] ?? null,
+            'sub_label' => $validated['sub_label'] ?? null,
             'description' => $validated['description'] ?? null,
             'thumbnail' => $thumbnailPath,
             'sort_order' => $validated['sort_order'] ?? 0,
-            'is_featured' => $request->boolean('is_featured', true),
+            'is_premiere' => $isPremiere,
+            'is_featured' => $isPremiere,
             'is_active' => $request->boolean('is_active', true),
         ]);
 
@@ -78,18 +79,15 @@ class FilmController extends Controller
     {
         $validated = $request->validate([
             'title' => ['required', 'string', 'max:150'],
-            'couple_or_event' => ['nullable', 'string', 'max:150'],
-            'location' => ['nullable', 'string', 'max:150'],
-            'duration' => ['nullable', 'string', 'max:40'],
-            'youtube_input' => ['nullable', 'string', 'max:255'],
-            'youtube_id' => ['nullable', 'string', 'max:255'],
+            'youtube_id' => ['required', 'string', 'max:255'],
+            'category_tag' => ['nullable', 'string', 'max:150'],
+            'sub_label' => ['nullable', 'string', 'max:150'],
             'description' => ['nullable', 'string', 'max:1000'],
             'thumbnail_file' => ['nullable', 'image', 'mimes:png,jpg,jpeg,webp', 'max:20480'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
         ]);
 
-        $rawVideo = $validated['youtube_input'] ?? $validated['youtube_id'] ?? $film->youtube_id;
-        $youtubeId = $this->extractYoutubeId($rawVideo) ?: $film->youtube_id;
+        $youtubeId = $this->extractYoutubeId($validated['youtube_id']) ?: $film->youtube_id;
 
         $thumbnailPath = $film->thumbnail;
 
@@ -110,16 +108,25 @@ class FilmController extends Controller
             $thumbnailPath = "https://img.youtube.com/vi/{$youtubeId}/hqdefault.jpg";
         }
 
+        $isPremiere = $request->boolean('is_premiere');
+
+        if ($isPremiere) {
+            Film::where('id', '!=', $film->id)->update([
+                'is_premiere' => false,
+                'is_featured' => false,
+            ]);
+        }
+
         $film->update([
             'title' => $validated['title'],
-            'couple_or_event' => $validated['couple_or_event'] ?? $film->couple_or_event,
-            'location' => $validated['location'] ?? $film->location,
-            'duration' => $validated['duration'] ?? $film->duration,
             'youtube_id' => $youtubeId,
+            'category_tag' => $validated['category_tag'] ?? $film->category_tag,
+            'sub_label' => $validated['sub_label'] ?? $film->sub_label,
             'description' => $validated['description'] ?? $film->description,
             'thumbnail' => $thumbnailPath,
             'sort_order' => $validated['sort_order'] ?? $film->sort_order,
-            'is_featured' => $request->boolean('is_featured'),
+            'is_premiere' => $isPremiere,
+            'is_featured' => $isPremiere,
             'is_active' => $request->boolean('is_active'),
         ]);
 
@@ -141,17 +148,14 @@ class FilmController extends Controller
             return null;
         }
 
-        // Already a standard 11-char YouTube ID
         if (preg_match('/^[a-zA-Z0-9_-]{11}$/', $value)) {
             return $value;
         }
 
-        // Standard watch?v=, youtu.be/, embed/, shorts/, live/ URLs
         if (preg_match('/(?:youtube\.com\/(?:watch\?.*v=|embed\/|v\/|shorts\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/', $value, $matches)) {
             return $matches[1];
         }
 
-        // Fallback query string check
         $parts = parse_url($value);
         if (!empty($parts['query'])) {
             parse_str($parts['query'], $query);

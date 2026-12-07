@@ -17,9 +17,9 @@
                             class="w-full px-3.5 py-2 rounded-xl bg-brand-cardDark border border-white/15 text-xs text-white">
                     </div>
                     <div>
-                        <label class="block text-[11px] uppercase tracking-wider text-neutral-400 mb-1">YouTube Video ID
+                        <label class="block text-[11px] uppercase tracking-wider text-neutral-400 mb-1">YouTube Link or ID
                             *</label>
-                        <input type="text" name="youtube_id" required placeholder="LXb3EKWsInQ"
+                        <input type="text" name="youtube_id" required placeholder="https://youtu.be/... or LXb3EKWsInQ"
                             class="w-full px-3.5 py-2 rounded-xl bg-brand-cardDark border border-white/15 text-xs text-white">
                     </div>
                     <div>
@@ -45,7 +45,7 @@
                     <div class="flex items-center gap-5 text-xs text-neutral-300">
                         <label class="inline-flex items-center gap-1.5">
                             <input type="checkbox" name="is_premiere" value="1">
-                            <span>Set as Featured Premiere</span>
+                            <span>Set as Featured Premiere (Latest Only)</span>
                         </label>
                         <label class="inline-flex items-center gap-1.5">
                             <input type="checkbox" name="is_active" value="1" checked>
@@ -62,9 +62,21 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             @foreach ($films as $film)
+                @php
+                    $rawThumb = trim((string) ($film->thumbnail ?? ''));
+                    if ($rawThumb === '') {
+                        $thumbUrl = "https://img.youtube.com/vi/{$film->youtube_id}/hqdefault.jpg";
+                    } elseif (str_starts_with($rawThumb, 'http://') || str_starts_with($rawThumb, 'https://')) {
+                        $thumbUrl = $rawThumb;
+                    } else {
+                        $cleanThumb = ltrim($rawThumb, '/');
+                        $thumbUrl = asset($cleanThumb) . (is_file(public_path($cleanThumb)) ? '?v=' . filemtime(public_path($cleanThumb)) : '');
+                    }
+                @endphp
                 <div class="admin-card space-y-3">
                     <div class="relative aspect-video rounded-xl overflow-hidden border border-white/10 bg-black">
-                        <img src="{{ asset($film->thumbnail ?? 'gallery/image_1.jpg.jpeg') }}" alt="{{ $film->title }}"
+                        <img src="{{ $thumbUrl }}" alt="{{ $film->title }}"
+                            onerror="this.onerror=null;this.src='https://img.youtube.com/vi/{{ $film->youtube_id }}/hqdefault.jpg';"
                             class="w-full h-full object-cover">
                         @if ($film->is_premiere)
                             <span
@@ -74,7 +86,8 @@
                         @endif
                     </div>
 
-                    <form method="POST" action="{{ route('admin.films.update', $film) }}" class="space-y-2">
+                    <form method="POST" action="{{ route('admin.films.update', $film) }}" enctype="multipart/form-data"
+                        class="space-y-2">
                         @csrf
                         @method('PUT')
                         <input type="text" name="title" value="{{ $film->title }}" required
@@ -85,7 +98,9 @@
                             <input type="number" name="sort_order" value="{{ $film->sort_order }}" min="0"
                                 class="px-2.5 py-1.5 rounded-lg bg-brand-cardDark border border-white/15 text-xs text-white">
                         </div>
-                        <div class="flex items-center justify-between text-[11px] text-neutral-300">
+                        <input type="file" name="thumbnail_file" accept="image/*"
+                            class="w-full text-[11px] text-neutral-300 bg-brand-cardDark border border-white/15 rounded-lg p-1">
+                        <div class="flex items-center justify-between text-[11px] text-neutral-300 pt-1">
                             <label class="inline-flex items-center gap-1">
                                 <input type="checkbox" name="is_premiere" value="1" {{ $film->is_premiere ? 'checked' : '' }}>
                                 <span>Premiere</span>
