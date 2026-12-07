@@ -17,7 +17,7 @@
     <!-- Vite CSS & JS -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
-    <!-- Layout Specific CSS & Media Queries -->
+    <!-- Layout Styles & Responsive Media Queries -->
     <style>
         .layout-gold-gradient-text {
             background: linear-gradient(135deg, #F6E3B4 0%, #D4A359 50%, #9A6D2C 100%);
@@ -42,7 +42,7 @@
             scrollbar-width: none;
         }
 
-        /* Booking Modal Zoom & Scroll Fix */
+        /* Booking Modal Zoom & Scroll Behavior */
         #bookingModal {
             overflow-y: auto;
             -webkit-overflow-scrolling: touch;
@@ -68,7 +68,7 @@
             border-radius: 9999px;
         }
 
-        /* Small / Zoomed-in Viewports (<= 639px width) */
+        /* Small & Zoomed-in Viewports (<= 639px) */
         @media (max-width: 639px) {
             .layout-floating-trigger {
                 bottom: 1.5rem;
@@ -90,7 +90,7 @@
             }
         }
 
-        /* Extra-compact / High Zoom-in Viewports (<= 480px width) */
+        /* Compact Viewports (<= 480px) */
         @media (max-width: 480px) {
             #bookingModal {
                 padding: 0.5rem;
@@ -109,7 +109,7 @@
             }
         }
 
-        /* Short Height / High Browser Zoom Viewports (max-height: 700px) */
+        /* Short-height & High-zoom Viewports (max-height: 700px) */
         @media (max-height: 700px) {
             #bookingModal {
                 padding-top: 0.5rem;
@@ -389,10 +389,12 @@
                     <div class="space-y-2 text-xs text-neutral-300">
                         <p><i class="fa-solid fa-phone text-brand-gold mr-2"></i> {{ $phone }}</p>
                         <p><i class="fa-brands fa-whatsapp text-brand-gold mr-2"></i>
-                            {{ $siteSettings?->whatsapp ?? $phone }}</p>
+                            {{ $siteSettings?->whatsapp ?? $phone }}
+                        </p>
                         <p><i class="fa-solid fa-envelope text-brand-gold mr-2"></i> {{ $email }}</p>
                         <p><i class="fa-solid fa-location-dot text-brand-gold mr-2"></i>
-                            {{ $siteSettings?->location_text ?? 'Delhi NCR & Pan India' }}</p>
+                            {{ $siteSettings?->location_text ?? 'Delhi NCR & Pan India' }}
+                        </p>
                     </div>
                     <button onclick="toggleModal(true)"
                         class="mt-4 w-full layout-gold-btn-gradient text-black font-bold text-xs uppercase tracking-wider py-2.5 rounded-lg transition">
@@ -461,7 +463,7 @@
         </button>
     </div>
 
-    <!-- Zoom-Safe & Scrollable Booking Modal (Database Form + Instant Contact) -->
+    <!-- Zoom-Safe & Scrollable Booking Modal -->
     <div id="bookingModal"
         class="booking-modal-scroll fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden justify-center"
         onclick="if(event.target === this) toggleModal(false)">
@@ -477,11 +479,15 @@
                     class="booking-modal-header-icon w-10 h-10 rounded-full bg-brand-gold/20 border border-brand-gold/40 flex items-center justify-center mx-auto text-brand-gold text-base mb-2">
                     <i class="fa-solid fa-calendar-days"></i>
                 </div>
-                <h3 class="booking-modal-title font-serif text-lg sm:text-2xl text-white font-bold leading-tight">Connect With
-                    {{ $siteSettings?->brand_name ?? 'Infinity' }} Studios</h3>
+                <h3 class="booking-modal-title font-serif text-lg sm:text-2xl text-white font-bold leading-tight">
+                    Connect With
+                    {{ $siteSettings?->brand_name ?? 'Infinity' }} Studios
+                </h3>
                 <p class="text-neutral-400 text-[11px] mt-0.5 leading-snug">Claim
-                    <span class="text-brand-goldLight font-semibold">{{ $siteSettings?->discount_percent ?? '20%' }} OFF</span>
-                    + <span class="text-brand-goldLight font-semibold">{{ $siteSettings?->referral_percent ?? '5%' }} referral</span> reward.
+                    <span class="text-brand-goldLight font-semibold">{{ $siteSettings?->discount_percent ?? '20%' }}
+                        OFF</span>
+                    + <span class="text-brand-goldLight font-semibold">{{ $siteSettings?->referral_percent ?? '5%' }}
+                        referral</span> reward.
                 </p>
             </div>
 
@@ -489,12 +495,14 @@
                 @csrf
                 <div class="booking-modal-grid-2 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <div>
-                        <label class="block text-[10px] uppercase tracking-wider text-neutral-400 mb-1">Your Name *</label>
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-400 mb-1">Your Name
+                            *</label>
                         <input type="text" name="client_name" required placeholder="Full Name"
                             class="w-full px-3 py-2 rounded-xl bg-brand-cardDeep border border-white/15 focus:border-brand-gold focus:outline-none text-xs text-white">
                     </div>
                     <div>
-                        <label class="block text-[10px] uppercase tracking-wider text-neutral-400 mb-1">Phone / WhatsApp *</label>
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-400 mb-1">Phone / WhatsApp
+                            *</label>
                         <input type="text" name="phone" required placeholder="+91 98XXXXXXXX"
                             class="w-full px-3 py-2 rounded-xl bg-brand-cardDeep border border-white/15 focus:border-brand-gold focus:outline-none text-xs text-white">
                     </div>
@@ -502,7 +510,8 @@
 
                 <div class="booking-modal-grid-2 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <div>
-                        <label class="block text-[10px] uppercase tracking-wider text-neutral-400 mb-1">Event Type</label>
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-400 mb-1">Event
+                            Type</label>
                         <select name="event_type"
                             class="w-full px-3 py-2 rounded-xl bg-brand-cardDeep border border-white/15 focus:border-brand-gold focus:outline-none text-xs text-white">
                             <option value="Wedding Cinematography & Photography">Wedding Coverage</option>
@@ -514,7 +523,8 @@
                         </select>
                     </div>
                     <div>
-                        <label class="block text-[10px] uppercase tracking-wider text-neutral-400 mb-1">Event Date</label>
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-400 mb-1">Event
+                            Date</label>
                         <input type="date" name="event_date"
                             class="w-full px-3 py-2 rounded-xl bg-brand-cardDeep border border-white/15 focus:border-brand-gold focus:outline-none text-xs text-white">
                     </div>
@@ -522,12 +532,14 @@
 
                 <div class="booking-modal-grid-2 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <div>
-                        <label class="block text-[10px] uppercase tracking-wider text-neutral-400 mb-1">City / Venue</label>
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-400 mb-1">City /
+                            Venue</label>
                         <input type="text" name="location" placeholder="Delhi NCR / Udaipur"
                             class="w-full px-3 py-2 rounded-xl bg-brand-cardDeep border border-white/15 focus:border-brand-gold focus:outline-none text-xs text-white">
                     </div>
                     <div>
-                        <label class="block text-[10px] uppercase tracking-wider text-neutral-400 mb-1">Referral (Optional)</label>
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-400 mb-1">Referral
+                            (Optional)</label>
                         <input type="text" name="referral_code" placeholder="For 5% reward"
                             class="w-full px-3 py-2 rounded-xl bg-brand-cardDeep border border-white/15 focus:border-brand-gold focus:outline-none text-xs text-white">
                     </div>
@@ -535,8 +547,7 @@
 
                 <div>
                     <label class="block text-[10px] uppercase tracking-wider text-neutral-400 mb-1">Notes</label>
-                    <textarea name="message" rows="2"
-                        placeholder="Functions or package preference..."
+                    <textarea name="message" rows="2" placeholder="Functions or package preference..."
                         class="w-full px-3 py-1.5 rounded-xl bg-brand-cardDeep border border-white/15 focus:border-brand-gold focus:outline-none text-xs text-white"></textarea>
                 </div>
 
@@ -562,7 +573,8 @@
             </div>
 
             <p class="text-[10px] text-neutral-500 text-center mt-2.5 leading-tight">
-                {{ $siteSettings?->working_hours ?? 'Available 7 days a week: 10:00 AM - 9:00 PM IST' }}</p>
+                {{ $siteSettings?->working_hours ?? 'Available 7 days a week: 10:00 AM - 9:00 PM IST' }}
+            </p>
         </div>
     </div>
 
@@ -593,19 +605,25 @@
         </div>
     </div>
 
-    <!-- YouTube Video Modal Popup -->
+    <!-- In-Page Film Preview Modal -->
     <div id="videoModal"
-        class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden items-center justify-center p-3 sm:p-4">
+        class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden items-center justify-center p-3 sm:p-4"
+        onclick="if(event.target === this) closeVideoModal()">
         <div
             class="relative w-full max-w-4xl bg-brand-cardDark border border-brand-gold/40 rounded-xl sm:rounded-2xl overflow-hidden shadow-2xl">
-            <button onclick="closeVideoModal()"
-                class="absolute top-2 right-2 text-neutral-400 hover:text-white z-10 w-8 h-8 rounded-full bg-black/60 flex items-center justify-center">
-                <i class="fa-solid fa-xmark text-sm"></i>
-            </button>
-            <div class="relative aspect-video w-full">
-                <iframe id="videoIframe" class="w-full h-full" src="" title="YouTube Video Player" frameborder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowfullscreen></iframe>
+            <div class="flex items-center justify-between px-4 py-2.5 bg-black/80 border-b border-white/10">
+                <span class="text-[11px] uppercase tracking-widest text-brand-gold font-semibold">
+                    <i class="fa-solid fa-film mr-1.5"></i> Studio Film Preview
+                </span>
+                <button type="button" onclick="closeVideoModal()" aria-label="Close video"
+                    class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-neutral-300 hover:text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+            <div class="relative aspect-video w-full bg-black">
+                <iframe id="videoIframe" class="w-full h-full" src="" title="Film Video Player" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             </div>
         </div>
     </div>
@@ -677,12 +695,26 @@
             modal.classList.add('hidden');
         }
 
-        function openVideoModal(videoId) {
+        function extractYouTubeId(input) {
+            if (!input) return '';
+            const str = String(input).trim();
+            if (/^[a-zA-Z0-9_-]{11}$/.test(str)) return str;
+            const match = str.match(/(?:youtube\.com\/(?:watch\?.*v=|embed\/|v\/|shorts\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+            return match ? match[1] : str;
+        }
+
+        function openVideoModal(videoIdOrUrl) {
             const modal = document.getElementById('videoModal');
             const iframe = document.getElementById('videoIframe');
-            iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+            const cleanId = extractYouTubeId(videoIdOrUrl);
+
+            if (!cleanId) return;
+
+            iframe.src = `https://www.youtube-nocookie.com/embed/${cleanId}?autoplay=1&rel=0&modestbranding=1`;
+
             modal.classList.remove('hidden');
             modal.classList.add('flex');
+            document.body.classList.add('overflow-hidden');
         }
 
         function closeVideoModal() {
@@ -691,6 +723,7 @@
             iframe.src = '';
             modal.classList.remove('flex');
             modal.classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
         }
 
         document.addEventListener('keydown', function (e) {
