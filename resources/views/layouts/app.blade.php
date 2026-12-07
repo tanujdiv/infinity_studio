@@ -17,7 +17,7 @@
     <!-- Vite CSS & JS -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
-    <!-- Layout Specific CSS -->
+    <!-- Layout Specific CSS & Media Queries -->
     <style>
         .layout-gold-gradient-text {
             background: linear-gradient(135deg, #F6E3B4 0%, #D4A359 50%, #9A6D2C 100%);
@@ -42,10 +42,106 @@
             scrollbar-width: none;
         }
 
+        /* Booking Modal Zoom & Scroll Fix */
+        #bookingModal {
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            align-items: flex-start;
+        }
+
+        .booking-modal-card {
+            margin: auto;
+            max-height: none;
+            overflow: visible;
+        }
+
+        .booking-modal-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .booking-modal-scroll::-webkit-scrollbar-track {
+            background: #121212;
+        }
+
+        .booking-modal-scroll::-webkit-scrollbar-thumb {
+            background: rgba(212, 163, 89, 0.45);
+            border-radius: 9999px;
+        }
+
+        /* Small / Zoomed-in Viewports (<= 639px width) */
         @media (max-width: 639px) {
             .layout-floating-trigger {
                 bottom: 1.5rem;
                 right: 1rem;
+            }
+
+            #bookingModal {
+                padding: 0.625rem;
+            }
+
+            .booking-modal-card {
+                padding: 0.875rem;
+                border-radius: 1.125rem;
+            }
+
+            .booking-modal-grid-2 {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+        }
+
+        /* Extra-compact / High Zoom-in Viewports (<= 480px width) */
+        @media (max-width: 480px) {
+            #bookingModal {
+                padding: 0.5rem;
+            }
+
+            .booking-modal-card {
+                padding: 0.75rem;
+            }
+
+            .booking-modal-title {
+                font-size: 1.05rem;
+            }
+
+            .booking-modal-actions {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Short Height / High Browser Zoom Viewports (max-height: 700px) */
+        @media (max-height: 700px) {
+            #bookingModal {
+                padding-top: 0.5rem;
+                padding-bottom: 1.5rem;
+            }
+
+            .booking-modal-card {
+                padding: 0.875rem 1rem;
+            }
+
+            .booking-modal-header-icon {
+                width: 2.125rem;
+                height: 2.125rem;
+                margin-bottom: 0.35rem;
+            }
+        }
+
+        /* Tablet & Desktop Viewports (>= 640px & >= 1024px) */
+        @media (min-width: 640px) {
+            #bookingModal {
+                padding: 1.25rem;
+            }
+
+            .booking-modal-card {
+                padding: 1.5rem;
+                border-radius: 1.5rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            #bookingModal {
+                padding: 2rem 1.5rem;
             }
         }
     </style>
@@ -67,13 +163,13 @@
     @if (session('booking_success'))
         <div id="bookingToast"
             class="fixed top-5 right-5 z-50 max-w-sm bg-brand-cardDeep border border-brand-gold text-white px-5 py-4 rounded-2xl shadow-2xl flex items-start gap-3">
-            <i class="fa-solid fa-circle-check text-brand-gold text-lg mt-0.5"></i>
+            <i class="fa-solid fa-circle-check text-brand-gold text-lg mt-0.5 shrink-0"></i>
             <div class="text-xs leading-relaxed">
                 <p class="font-bold text-brand-goldLight uppercase tracking-wider mb-0.5">Inquiry Sent</p>
                 <p>{{ session('booking_success') }}</p>
             </div>
             <button onclick="document.getElementById('bookingToast').remove()"
-                class="text-neutral-400 hover:text-white text-xs">
+                class="text-neutral-400 hover:text-white text-xs shrink-0">
                 <i class="fa-solid fa-xmark"></i>
             </button>
         </div>
@@ -328,7 +424,7 @@
                 <a href="https://wa.me/{{ $whatsappDigits }}?text=Hello%20Infinity%20Studios%20Lush,%20I%20want%20to%20inquire%20about%20booking"
                     target="_blank"
                     class="flex items-center space-x-2.5 px-3 py-2 rounded-lg bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/30 text-white text-xs transition">
-                    <i class="fa-brands fa-whatsapp text-[#25D366] text-base"></i>
+                    <i class="fa-brands fa-whatsapp text-[#25D366] text-base shrink-0"></i>
                     <div>
                         <span class="font-medium block text-[#25D366]">Chat on WhatsApp</span>
                         <span class="text-[9px] text-neutral-400">Instant response</span>
@@ -336,7 +432,7 @@
                 </a>
                 <a href="tel:{{ preg_replace('/\s+/', '', $phone) }}"
                     class="flex items-center space-x-2.5 px-3 py-2 rounded-lg bg-blue-500/15 hover:bg-blue-500/25 border border-blue-500/30 text-white text-xs transition">
-                    <i class="fa-solid fa-phone text-blue-400 text-xs"></i>
+                    <i class="fa-solid fa-phone text-blue-400 text-xs shrink-0"></i>
                     <div>
                         <span class="font-medium block text-blue-300">Direct Phone Call</span>
                         <span class="text-[9px] text-neutral-400">{{ $phone }}</span>
@@ -344,7 +440,7 @@
                 </a>
                 <button type="button" onclick="toggleModal(true); toggleQuickOptions();"
                     class="w-full text-left flex items-center space-x-2.5 px-3 py-2 rounded-lg bg-brand-gold/15 hover:bg-brand-gold/25 border border-brand-gold/30 text-white text-xs transition">
-                    <i class="fa-solid fa-calendar-plus text-brand-goldLight text-xs"></i>
+                    <i class="fa-solid fa-calendar-plus text-brand-goldLight text-xs shrink-0"></i>
                     <div>
                         <span class="font-medium block text-brand-goldLight">Book Event Date</span>
                         <span class="text-[9px] text-neutral-400">Quick inquiry form</span>
@@ -365,50 +461,50 @@
         </button>
     </div>
 
-    <!-- Booking Modal (Database Form + Instant Contact) -->
+    <!-- Zoom-Safe & Scrollable Booking Modal (Database Form + Instant Contact) -->
     <div id="bookingModal"
-        class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
+        class="booking-modal-scroll fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden justify-center"
+        onclick="if(event.target === this) toggleModal(false)">
         <div
-            class="bg-brand-cardDark border border-brand-gold/40 rounded-3xl max-w-lg w-full p-6 sm:p-8 relative shadow-2xl my-auto">
-            <button onclick="toggleModal(false)" class="absolute top-4 right-4 text-neutral-400 hover:text-white p-2">
-                <i class="fa-solid fa-xmark text-lg"></i>
+            class="booking-modal-card bg-brand-cardDark border border-brand-gold/40 max-w-md w-full relative shadow-2xl">
+            <button type="button" onclick="toggleModal(false)" aria-label="Close modal"
+                class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 text-neutral-300 hover:text-white flex items-center justify-center transition z-10">
+                <i class="fa-solid fa-xmark text-sm"></i>
             </button>
 
-            <div class="text-center mb-5">
+            <div class="text-center mb-3.5 pr-6">
                 <div
-                    class="w-12 h-12 rounded-full bg-brand-gold/20 border border-brand-gold/40 flex items-center justify-center mx-auto text-brand-gold text-xl mb-3">
+                    class="booking-modal-header-icon w-10 h-10 rounded-full bg-brand-gold/20 border border-brand-gold/40 flex items-center justify-center mx-auto text-brand-gold text-base mb-2">
                     <i class="fa-solid fa-calendar-days"></i>
                 </div>
-                <h3 class="font-serif text-xl sm:text-2xl text-white font-bold">Connect With
+                <h3 class="booking-modal-title font-serif text-lg sm:text-2xl text-white font-bold leading-tight">Connect With
                     {{ $siteSettings?->brand_name ?? 'Infinity' }} Studios</h3>
-                <p class="text-neutral-400 text-xs mt-1">Lock your date & claim your
-                    {{ $siteSettings?->discount_percent ?? '20%' }} advance discount +
-                    {{ $siteSettings?->referral_percent ?? '5%' }} referral reward.</p>
+                <p class="text-neutral-400 text-[11px] mt-0.5 leading-snug">Claim
+                    <span class="text-brand-goldLight font-semibold">{{ $siteSettings?->discount_percent ?? '20%' }} OFF</span>
+                    + <span class="text-brand-goldLight font-semibold">{{ $siteSettings?->referral_percent ?? '5%' }} referral</span> reward.
+                </p>
             </div>
 
-            <form method="POST" action="{{ route('bookings.store') }}" class="space-y-3 text-left">
+            <form method="POST" action="{{ route('bookings.store') }}" class="space-y-2.5 text-left">
                 @csrf
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="booking-modal-grid-2 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <div>
-                        <label class="block text-[11px] uppercase tracking-wider text-neutral-400 mb-1">Your Name
-                            *</label>
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-400 mb-1">Your Name *</label>
                         <input type="text" name="client_name" required placeholder="Full Name"
-                            class="w-full px-3.5 py-2.5 rounded-xl bg-brand-cardDeep border border-white/15 focus:border-brand-gold focus:outline-none text-xs text-white">
+                            class="w-full px-3 py-2 rounded-xl bg-brand-cardDeep border border-white/15 focus:border-brand-gold focus:outline-none text-xs text-white">
                     </div>
                     <div>
-                        <label class="block text-[11px] uppercase tracking-wider text-neutral-400 mb-1">Phone / WhatsApp
-                            *</label>
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-400 mb-1">Phone / WhatsApp *</label>
                         <input type="text" name="phone" required placeholder="+91 98XXXXXXXX"
-                            class="w-full px-3.5 py-2.5 rounded-xl bg-brand-cardDeep border border-white/15 focus:border-brand-gold focus:outline-none text-xs text-white">
+                            class="w-full px-3 py-2 rounded-xl bg-brand-cardDeep border border-white/15 focus:border-brand-gold focus:outline-none text-xs text-white">
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="booking-modal-grid-2 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <div>
-                        <label class="block text-[11px] uppercase tracking-wider text-neutral-400 mb-1">Event
-                            Type</label>
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-400 mb-1">Event Type</label>
                         <select name="event_type"
-                            class="w-full px-3.5 py-2.5 rounded-xl bg-brand-cardDeep border border-white/15 focus:border-brand-gold focus:outline-none text-xs text-white">
+                            class="w-full px-3 py-2 rounded-xl bg-brand-cardDeep border border-white/15 focus:border-brand-gold focus:outline-none text-xs text-white">
                             <option value="Wedding Cinematography & Photography">Wedding Coverage</option>
                             <option value="Pre-Wedding Story">Pre-Wedding Story</option>
                             <option value="Engagement & Celebration">Engagement & Celebration</option>
@@ -418,55 +514,54 @@
                         </select>
                     </div>
                     <div>
-                        <label class="block text-[11px] uppercase tracking-wider text-neutral-400 mb-1">Event
-                            Date</label>
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-400 mb-1">Event Date</label>
                         <input type="date" name="event_date"
-                            class="w-full px-3.5 py-2.5 rounded-xl bg-brand-cardDeep border border-white/15 focus:border-brand-gold focus:outline-none text-xs text-white">
+                            class="w-full px-3 py-2 rounded-xl bg-brand-cardDeep border border-white/15 focus:border-brand-gold focus:outline-none text-xs text-white">
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="booking-modal-grid-2 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <div>
-                        <label class="block text-[11px] uppercase tracking-wider text-neutral-400 mb-1">City /
-                            Venue</label>
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-400 mb-1">City / Venue</label>
                         <input type="text" name="location" placeholder="Delhi NCR / Udaipur"
-                            class="w-full px-3.5 py-2.5 rounded-xl bg-brand-cardDeep border border-white/15 focus:border-brand-gold focus:outline-none text-xs text-white">
+                            class="w-full px-3 py-2 rounded-xl bg-brand-cardDeep border border-white/15 focus:border-brand-gold focus:outline-none text-xs text-white">
                     </div>
                     <div>
-                        <label class="block text-[11px] uppercase tracking-wider text-neutral-400 mb-1">Referral Name
-                            (Optional)</label>
-                        <input type="text" name="referral_code" placeholder="For 5% referral reward"
-                            class="w-full px-3.5 py-2.5 rounded-xl bg-brand-cardDeep border border-white/15 focus:border-brand-gold focus:outline-none text-xs text-white">
+                        <label class="block text-[10px] uppercase tracking-wider text-neutral-400 mb-1">Referral (Optional)</label>
+                        <input type="text" name="referral_code" placeholder="For 5% reward"
+                            class="w-full px-3 py-2 rounded-xl bg-brand-cardDeep border border-white/15 focus:border-brand-gold focus:outline-none text-xs text-white">
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-[11px] uppercase tracking-wider text-neutral-400 mb-1">Notes /
-                        Requirements</label>
+                    <label class="block text-[10px] uppercase tracking-wider text-neutral-400 mb-1">Notes</label>
                     <textarea name="message" rows="2"
-                        placeholder="Tell us about your functions or package preference..."
-                        class="w-full px-3.5 py-2 rounded-xl bg-brand-cardDeep border border-white/15 focus:border-brand-gold focus:outline-none text-xs text-white"></textarea>
+                        placeholder="Functions or package preference..."
+                        class="w-full px-3 py-1.5 rounded-xl bg-brand-cardDeep border border-white/15 focus:border-brand-gold focus:outline-none text-xs text-white"></textarea>
                 </div>
 
                 <button type="submit"
-                    class="w-full py-3 px-4 rounded-xl layout-gold-btn-gradient text-black font-bold text-xs uppercase tracking-wider shadow-lg hover:scale-[1.01] transition">
-                    <i class="fa-solid fa-paper-plane mr-1.5"></i> Submit Date Lock Request
+                    class="w-full py-2.5 px-4 rounded-xl layout-gold-btn-gradient text-black font-bold text-xs uppercase tracking-wider shadow-lg hover:scale-[1.01] transition flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-paper-plane shrink-0"></i>
+                    <span>Submit Date Lock Request</span>
                 </button>
             </form>
 
-            <div class="grid grid-cols-2 gap-2.5 mt-4 pt-4 border-t border-white/10">
+            <div class="booking-modal-actions grid grid-cols-2 gap-2 mt-3 pt-3 border-t border-white/10">
                 <a href="https://wa.me/{{ $whatsappDigits }}?text=Hello%20Infinity%20Studios%20Lush,%20I%20want%20to%20book%20dates"
                     target="_blank"
-                    class="py-2.5 px-3 rounded-xl bg-[#25D366]/15 border border-[#25D366]/40 text-[#25D366] font-semibold text-[11px] uppercase tracking-wider flex items-center justify-center gap-1.5 hover:bg-[#25D366]/25 transition">
-                    <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp
+                    class="py-2 px-3 rounded-xl bg-[#25D366]/15 border border-[#25D366]/40 text-[#25D366] font-semibold text-[11px] uppercase tracking-wider flex items-center justify-center gap-1.5 hover:bg-[#25D366]/25 transition">
+                    <i class="fa-brands fa-whatsapp text-sm shrink-0"></i>
+                    <span>WhatsApp</span>
                 </a>
                 <a href="tel:{{ preg_replace('/\s+/', '', $phone) }}"
-                    class="py-2.5 px-3 rounded-xl bg-neutral-800 border border-white/10 text-white font-semibold text-[11px] uppercase tracking-wider flex items-center justify-center gap-1.5 hover:bg-neutral-700 transition">
-                    <i class="fa-solid fa-phone text-brand-gold text-xs"></i> Call Now
+                    class="py-2 px-3 rounded-xl bg-neutral-800 border border-white/10 text-white font-semibold text-[11px] uppercase tracking-wider flex items-center justify-center gap-1.5 hover:bg-neutral-700 transition">
+                    <i class="fa-solid fa-phone text-brand-gold text-xs shrink-0"></i>
+                    <span>Call Now</span>
                 </a>
             </div>
 
-            <p class="text-[11px] text-neutral-500 text-center mt-4">
+            <p class="text-[10px] text-neutral-500 text-center mt-2.5 leading-tight">
                 {{ $siteSettings?->working_hours ?? 'Available 7 days a week: 10:00 AM - 9:00 PM IST' }}</p>
         </div>
     </div>
@@ -550,9 +645,12 @@
             if (show) {
                 modal.classList.remove('hidden');
                 modal.classList.add('flex');
+                modal.scrollTop = 0;
+                document.body.classList.add('overflow-hidden');
             } else {
                 modal.classList.remove('flex');
                 modal.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
             }
         }
 

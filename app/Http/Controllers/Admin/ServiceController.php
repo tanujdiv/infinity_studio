@@ -28,16 +28,27 @@ class ServiceController extends Controller
             'short_description' => ['nullable', 'string', 'max:400'],
             'description' => ['nullable', 'string', 'max:1500'],
             'features_text' => ['nullable', 'string'],
-            'image_file' => ['nullable', 'image', 'mimes:png,jpg,jpeg,webp', 'max:5120'],
+            'image_file' => ['nullable', 'image', 'mimes:png,jpg,jpeg,webp', 'max:20480'],
             'image' => ['nullable', 'string', 'max:255'],
             'theme_variant' => ['nullable', 'in:dark,light'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
         ]);
 
-        $imagePath = $validated['image'] ?? 'gallery/image_1.jpg.jpeg';
+        $imagePath = !empty($validated['image'])
+            ? ltrim(trim($validated['image']), '/')
+            : 'gallery/image_1.jpg.jpeg';
+
         if ($request->hasFile('image_file')) {
-            $stored = $request->file('image_file')->store('services', 'public');
-            $imagePath = 'storage/' . $stored;
+            $file = $request->file('image_file');
+            $uploadDir = public_path('uploads/services');
+
+            if (!is_dir($uploadDir)) {
+                mkdir($uploadDir, 0755, true);
+            }
+
+            $filename = 'service_' . time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
+            $file->move($uploadDir, $filename);
+            $imagePath = 'uploads/services/' . $filename;
         }
 
         $features = collect(preg_split('/\r\n|\r|\n|,/', (string) ($validated['features_text'] ?? '')))
@@ -46,8 +57,10 @@ class ServiceController extends Controller
             ->values()
             ->toArray();
 
-        $slugBase = Str::slug($validated['slug'] ?: $validated['title']);
+        $rawSlugSource = !empty($validated['slug']) ? $validated['slug'] : $validated['title'];
+        $slugBase = Str::slug($rawSlugSource);
         $slug = $slugBase ?: 'service-' . time();
+
         if (Service::where('slug', $slug)->exists()) {
             $slug .= '-' . rand(10, 99);
         }
@@ -62,7 +75,7 @@ class ServiceController extends Controller
             'short_description' => $validated['short_description'] ?? null,
             'description' => $validated['description'] ?? null,
             'features' => $features,
-            'image' => ltrim($imagePath, '/'),
+            'image' => $imagePath,
             'theme_variant' => $validated['theme_variant'] ?? 'dark',
             'sort_order' => $validated['sort_order'] ?? 0,
             'is_featured' => $request->boolean('is_featured', true),
@@ -81,15 +94,26 @@ class ServiceController extends Controller
             'icon' => ['nullable', 'string', 'max:80'],
             'description' => ['nullable', 'string', 'max:1500'],
             'features_text' => ['nullable', 'string'],
-            'image_file' => ['nullable', 'image', 'mimes:png,jpg,jpeg,webp', 'max:5120'],
+            'image_file' => ['nullable', 'image', 'mimes:png,jpg,jpeg,webp', 'max:20480'],
             'theme_variant' => ['nullable', 'in:dark,light'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
         ]);
 
         $imagePath = $service->image;
+
         if ($request->hasFile('image_file')) {
-            $stored = $request->file('image_file')->store('services', 'public');
-            $imagePath = 'storage/' . $stored;
+            $this->deleteUploadedServiceFile($service->image);
+
+            $file = $request->file('image_file');
+            $uploadDir = public_path('uploads/services');
+
+            if (!is_dir($uploadDir)) {
+                mkdir($uploadDir, 0755, true);
+            }
+
+            $filename = 'service_' . time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
+            $file->move($uploadDir, $filename);
+            $imagePath = 'uploads/services/' . $filename;
         }
 
         $features = collect(preg_split('/\r\n|\r|\n|,/', (string) ($validated['features_text'] ?? '')))
@@ -116,8 +140,25 @@ class ServiceController extends Controller
 
     public function destroy(Service $service)
     {
+        $this->deleteUploadedServiceFile($service->image);
         $service->delete();
 
         return back()->with('success', 'Service deleted.');
+    }
+
+    private function deleteUploadedServiceFile(?string $path): void
+    {
+        if (!$path) {
+            return;
+        }
+
+        $normalized = ltrim($path, '/');
+
+        if (str_starts_with($normalized, 'uploads/services/')) {
+            $fullPath = public_path($normalized);
+            if (is_file($fullPath)) {
+                @unlink($fullPath);
+            }
+        }
     }
 }
