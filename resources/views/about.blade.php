@@ -13,6 +13,59 @@
         $referralPercent = $siteSettings?->referral_percent ?? '5%';
         $offerBadge = $siteSettings?->offer_badge_text ?? 'Exclusive Booking & Referral Privileges';
         $brandFull = trim(($siteSettings?->brand_name ?? 'INFINITY') . ' ' . ($siteSettings?->brand_subname ?? 'STUDIOS LUSH'));
+
+        $fallbackImages = [
+            'gallery/image_1.jpg.jpeg',
+            'gallery/image_4.jpg.jpeg',
+            'gallery/image_6.jpg.jpeg',
+            'gallery/image_2.jpg.jpeg',
+        ];
+
+        $resolveAboutPhotoUrl = function ($rawPath, $fallbackPath) {
+            $fallbackDisk = public_path($fallbackPath);
+            $fallbackUrl = asset($fallbackPath) . (is_file($fallbackDisk) ? '?v=' . filemtime($fallbackDisk) : '');
+            $path = trim((string) $rawPath);
+
+            if ($path === '') {
+                return $fallbackUrl;
+            }
+
+            if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://')) {
+                return $path;
+            }
+
+            $clean = ltrim($path, '/');
+            if (str_starts_with($clean, 'public/')) {
+                $clean = substr($clean, 7);
+            }
+
+            $fullDiskPath = public_path($clean);
+            if (is_file($fullDiskPath)) {
+                return asset($clean) . '?v=' . filemtime($fullDiskPath);
+            }
+
+            if (!str_starts_with($clean, 'storage/')) {
+                $storageCandidate = 'storage/' . $clean;
+                if (is_file(public_path($storageCandidate))) {
+                    return asset($storageCandidate) . '?v=' . filemtime(public_path($storageCandidate));
+                }
+            }
+
+            return $fallbackUrl;
+        };
+
+        $resolvedAboutPhotos = [];
+        for ($i = 0; $i < 4; $i++) {
+            $galleryItem = $aboutPhotos[$i] ?? null;
+            $fallback = $fallbackImages[$i];
+            $itemPath = $galleryItem?->image_path ?? ($galleryItem?->image ?? '');
+
+            $resolvedAboutPhotos[] = [
+                'url' => $resolveAboutPhotoUrl($itemPath, $fallback),
+                'fallback' => asset($fallback),
+                'alt' => $galleryItem?->alt_text ?? ($galleryItem?->title ?? 'Infinity Studios Lush Moment'),
+            ];
+        }
     @endphp
 
     <div id="about-content">
@@ -50,7 +103,8 @@
                             The Art of Capturing <span class="about-content-gold-text">What Matters Most</span>
                         </h2>
                         <p class="text-neutral-300 text-xs sm:text-base leading-relaxed font-light">
-                            At <strong class="text-brand-goldLight font-medium">{{ strtoupper($brandFull) }}</strong>, we transform
+                            At <strong class="text-brand-goldLight font-medium">{{ strtoupper($brandFull) }}</strong>, we
+                            transform
                             life's most precious celebrations into timeless visual stories. Through artistic photography and
                             cinematic filmmaking, we capture genuine emotions, grand celebrations and unforgettable moments
                             with creativity and elegance.
@@ -84,22 +138,30 @@
                     <!-- Right Visuals -->
                     <div id="about-content-genesis-visuals" class="lg:col-span-5 grid grid-cols-2 gap-3 sm:gap-4">
                         <div class="space-y-3 sm:space-y-4">
-                            <div class="about-content-photo-frame rounded-xl border border-white/10 shadow-lg">
-                                <img src="{{ asset('gallery/image_1.jpg.jpeg') }}" alt="Royal Wedding Portrait"
+                            <div
+                                class="about-content-photo-frame rounded-xl overflow-hidden border border-white/10 shadow-lg">
+                                <img src="{{ $resolvedAboutPhotos[0]['url'] }}" alt="{{ $resolvedAboutPhotos[0]['alt'] }}"
+                                    onerror="this.onerror=null;this.src='{{ $resolvedAboutPhotos[0]['fallback'] }}';"
                                     class="w-full h-44 sm:h-64 object-cover hover:scale-105 transition duration-500">
                             </div>
-                            <div class="about-content-photo-frame rounded-xl border border-white/10 shadow-lg">
-                                <img src="{{ asset('gallery/image_4.jpg.jpeg') }}" alt="Fine Jewelry Macro"
+                            <div
+                                class="about-content-photo-frame rounded-xl overflow-hidden border border-white/10 shadow-lg">
+                                <img src="{{ $resolvedAboutPhotos[1]['url'] }}" alt="{{ $resolvedAboutPhotos[1]['alt'] }}"
+                                    onerror="this.onerror=null;this.src='{{ $resolvedAboutPhotos[1]['fallback'] }}';"
                                     class="w-full h-32 sm:h-44 object-cover hover:scale-105 transition duration-500">
                             </div>
                         </div>
                         <div class="about-content-photo-offset space-y-3 sm:space-y-4">
-                            <div class="about-content-photo-frame rounded-xl border border-white/10 shadow-lg">
-                                <img src="{{ asset('gallery/image_6.jpg.jpeg') }}" alt="Grand Mandap Setup"
+                            <div
+                                class="about-content-photo-frame rounded-xl overflow-hidden border border-white/10 shadow-lg">
+                                <img src="{{ $resolvedAboutPhotos[2]['url'] }}" alt="{{ $resolvedAboutPhotos[2]['alt'] }}"
+                                    onerror="this.onerror=null;this.src='{{ $resolvedAboutPhotos[2]['fallback'] }}';"
                                     class="w-full h-32 sm:h-44 object-cover hover:scale-105 transition duration-500">
                             </div>
-                            <div class="about-content-photo-frame rounded-xl border border-white/10 shadow-lg">
-                                <img src="{{ asset('gallery/image_2.jpg.jpeg') }}" alt="Lake Palace Ritual"
+                            <div
+                                class="about-content-photo-frame rounded-xl overflow-hidden border border-white/10 shadow-lg">
+                                <img src="{{ $resolvedAboutPhotos[3]['url'] }}" alt="{{ $resolvedAboutPhotos[3]['alt'] }}"
+                                    onerror="this.onerror=null;this.src='{{ $resolvedAboutPhotos[3]['fallback'] }}';"
                                     class="w-full h-44 sm:h-64 object-cover hover:scale-105 transition duration-500">
                             </div>
                         </div>
@@ -205,7 +267,6 @@
 
                     <div
                         class="about-content-step-card bg-brand-cardDark border border-white/10 hover:border-brand-gold/40 rounded-xl sm:rounded-2xl p-4 sm:p-6 relative">
-                        <span class="font-serif text-3xl sm:text-5xl font-bold text-brand-gold/20 block mb-2">01</span>
                         <h4 class="font-serif text-sm sm:text-xl text-white font-bold">Vision & Consultation</h4>
                         <p class="text-neutral-400 text-[11px] sm:text-xs mt-1.5 leading-relaxed">
                             We connect with you to understand your celebration, personal style, event timeline and the
@@ -215,7 +276,6 @@
 
                     <div
                         class="about-content-step-card bg-brand-cardDark border border-white/10 hover:border-brand-gold/40 rounded-xl sm:rounded-2xl p-4 sm:p-6 relative">
-                        <span class="font-serif text-3xl sm:text-5xl font-bold text-brand-gold/20 block mb-2">02</span>
                         <h4 class="font-serif text-sm sm:text-xl text-white font-bold">Creative Planning & Curation</h4>
                         <p class="text-neutral-400 text-[11px] sm:text-xs mt-1.5 leading-relaxed">
                             From personalized shoot concepts to detailed event planning, we curate every element to reflect
@@ -225,7 +285,6 @@
 
                     <div
                         class="about-content-step-card bg-brand-cardDark border border-white/10 hover:border-brand-gold/40 rounded-xl sm:rounded-2xl p-4 sm:p-6 relative">
-                        <span class="font-serif text-3xl sm:text-5xl font-bold text-brand-gold/20 block mb-2">03</span>
                         <h4 class="font-serif text-sm sm:text-xl text-white font-bold">The Art of Cinematic Capture</h4>
                         <p class="text-neutral-400 text-[11px] sm:text-xs mt-1.5 leading-relaxed">
                             Our creative team captures every emotion, grand celebration and intimate detail through artistic
@@ -235,7 +294,6 @@
 
                     <div
                         class="about-content-step-card bg-brand-cardDark border border-white/10 hover:border-brand-gold/40 rounded-xl sm:rounded-2xl p-4 sm:p-6 relative">
-                        <span class="font-serif text-3xl sm:text-5xl font-bold text-brand-gold/20 block mb-2">04</span>
                         <h4 class="font-serif text-sm sm:text-xl text-white font-bold">The Masterpiece Delivery</h4>
                         <p class="text-neutral-400 text-[11px] sm:text-xs mt-1.5 leading-relaxed">
                             Every frame is carefully refined, every film beautifully crafted and every album thoughtfully
@@ -258,7 +316,8 @@
                         <div
                             class="about-content-offer-badge relative flex items-center justify-center w-16 h-16 sm:w-28 sm:h-28 rounded-full about-content-gold-btn text-black shadow-lg shadow-brand-gold/40">
                             <div class="text-center">
-                                <span class="block text-base sm:text-3xl font-extrabold leading-none">{{ $discountPercent }}</span>
+                                <span
+                                    class="block text-base sm:text-3xl font-extrabold leading-none">{{ $discountPercent }}</span>
                                 <span class="block text-[8px] sm:text-xs font-black uppercase tracking-wider">OFF</span>
                             </div>
                         </div>
@@ -276,14 +335,17 @@
                             Book Your Celebration. <span class="about-content-gold-text">Unlock More Rewards.</span>
                         </h2>
                         <p class="text-brand-goldLight font-bold text-xs sm:text-lg mt-1 sm:mt-2">
-                            Enjoy Flat {{ $discountPercent }} OFF on Advance Bookings + Earn {{ $referralPercent }} Referral Rewards!
+                            Enjoy Flat {{ $discountPercent }} OFF on Advance Bookings + Earn {{ $referralPercent }} Referral
+                            Rewards!
                         </p>
 
                         <p class="text-[#EAE5DE] text-xs sm:text-base mt-2 sm:mt-4 leading-relaxed font-light">
-                            Reserve your special date with <strong class="text-white font-semibold">{{ strtoupper($brandFull) }}</strong>
+                            Reserve your special date with <strong
+                                class="text-white font-semibold">{{ strtoupper($brandFull) }}</strong>
                             and enjoy an exclusive <strong class="text-white font-semibold">{{ $discountPercent }} advance
-                            booking discount</strong>. Refer friends and family, and earn an additional <strong
-                                class="text-brand-goldLight font-semibold underline decoration-brand-gold">{{ $referralPercent }} reward on the
+                                booking discount</strong>. Refer friends and family, and earn an additional <strong
+                                class="text-brand-goldLight font-semibold underline decoration-brand-gold">{{ $referralPercent }}
+                                reward on the
                                 total booking deal value</strong> when your referral converts into a confirmed booking.
                         </p>
                         <p class="text-brand-goldLight/90 text-xs sm:text-sm mt-2 font-medium italic">

@@ -51,7 +51,12 @@ class PageController extends Controller
             ->orderBy('sort_order')
             ->get();
 
-        return view('about', compact('services'));
+        $aboutPhotos = Gallery::where('is_active', true)
+            ->orderBy('sort_order')
+            ->take(4)
+            ->get();
+
+        return view('about', compact('services', 'aboutPhotos'));
     }
 
     public function services()
