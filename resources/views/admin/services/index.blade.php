@@ -13,12 +13,7 @@
             <form method="POST" action="{{ route('admin.services.store') }}" enctype="multipart/form-data"
                 class="space-y-4">
                 @csrf
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                    <div>
-                        <label class="block text-[11px] uppercase tracking-wider text-neutral-400 mb-1">Number Label</label>
-                        <input type="text" name="number_label" placeholder="09"
-                            class="w-full px-3.5 py-2 rounded-xl bg-brand-cardDark border border-white/15 focus:border-brand-gold focus:outline-none text-xs text-white">
-                    </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
                         <label class="block text-[11px] uppercase tracking-wider text-neutral-400 mb-1">Service Title
                             *</label>
@@ -27,7 +22,7 @@
                     </div>
                     <div>
                         <label class="block text-[11px] uppercase tracking-wider text-neutral-400 mb-1">Subtitle</label>
-                        <input type="text" name="subtitle" placeholder="09 • EXCLUSIVE EDITORIAL"
+                        <input type="text" name="subtitle" placeholder="EXCLUSIVE EDITORIAL"
                             class="w-full px-3.5 py-2 rounded-xl bg-brand-cardDark border border-white/15 focus:border-brand-gold focus:outline-none text-xs text-white">
                     </div>
                     <div>
@@ -55,7 +50,7 @@
                     </div>
                     <div>
                         <label class="block text-[11px] uppercase tracking-wider text-neutral-400 mb-1">Sort Order</label>
-                        <input type="number" name="sort_order" value="9" min="0"
+                        <input type="number" name="sort_order" value="0" min="0"
                             class="w-full px-3.5 py-2 rounded-xl bg-brand-cardDark border border-white/15 focus:border-brand-gold focus:outline-none text-xs text-white">
                     </div>
                 </div>
@@ -96,7 +91,7 @@
                         <div class="min-w-0 flex-1">
                             <div class="flex items-center justify-between gap-2">
                                 <span class="text-[10px] uppercase tracking-widest text-brand-gold font-bold">
-                                    {{ $service->number_label }} • {{ strtoupper($service->theme_variant) }}
+                                    {{ strtoupper($service->theme_variant) }}
                                 </span>
                                 <span
                                     class="text-[10px] px-2 py-0.5 rounded-full {{ $service->is_active ? 'bg-emerald-500/20 text-emerald-300' : 'bg-neutral-700 text-neutral-300' }}">

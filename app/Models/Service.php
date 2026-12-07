@@ -10,7 +10,6 @@ class Service extends Model
     use HasFactory;
 
     protected $fillable = [
-        'number_label',
         'slug',
         'title',
         'subtitle',

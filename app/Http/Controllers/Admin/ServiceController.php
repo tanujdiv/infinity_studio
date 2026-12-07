@@ -19,7 +19,6 @@ class ServiceController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'number_label' => ['nullable', 'string', 'max:10'],
             'title' => ['required', 'string', 'max:150'],
             'slug' => ['nullable', 'string', 'max:150'],
             'subtitle' => ['nullable', 'string', 'max:150'],
@@ -66,7 +65,6 @@ class ServiceController extends Controller
         }
 
         Service::create([
-            'number_label' => $validated['number_label'] ?? '09',
             'slug' => $slug,
             'title' => $validated['title'],
             'subtitle' => $validated['subtitle'] ?? null,
