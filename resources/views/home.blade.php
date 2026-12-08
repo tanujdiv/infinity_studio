@@ -13,6 +13,11 @@
         $referralPercent = $siteSettings?->referral_percent ?? '5%';
         $offerBadge = $siteSettings?->offer_badge_text ?? 'Exclusive Booking & Referral Privileges';
         $brandFull = trim(($siteSettings?->brand_name ?? 'INFINITY') . ' ' . ($siteSettings?->brand_subname ?? 'STUDIOS LUSH'));
+
+        $firstSlide = $sliders->first();
+        $initialCtaText = $firstSlide?->cta_text ?? 'VIEW PACKAGE';
+        $initialCtaHref = ($firstSlide?->cta_route && Route::has($firstSlide->cta_route)) ? route($firstSlide->cta_route) : route('services');
+        $initialCtaIcon = $firstSlide?->cta_icon ?? 'fa-gem';
     @endphp
 
     <div id="home-content">
@@ -34,39 +39,47 @@
                     <img src="{{ $slideImg }}" alt="{{ $slide->heading_highlight ?? $slide->badge_text ?? 'Hero Slide' }}"
                         class="home-content-slide-img absolute inset-0 w-full h-full object-cover object-center">
                     <div class="absolute inset-0 bg-gradient-to-t from-black via-black/65 to-black/35"></div>
-                    <div class="relative z-10 w-full h-full flex flex-col items-center justify-center max-w-4xl mx-auto px-4 text-center pt-4 sm:pt-6 pb-24 sm:pb-28">
-                        @if ($slide->badge_text)
-                            <span
-                                class="inline-block text-brand-gold uppercase text-[10px] sm:text-xs md:text-sm tracking-[0.25em] font-semibold mb-2 border border-brand-gold/30 px-3 py-1 rounded-full bg-black/40 backdrop-blur-sm">
-                                {{ $slide->badge_text }}
-                            </span>
-                        @endif
+                    <div class="home-content-hero-inner relative z-10 w-full h-full flex flex-col items-center max-w-4xl mx-auto px-4 text-center">
+                        <div class="home-content-hero-text-group">
+                            @if ($slide->badge_text)
+                                <span
+                                    class="home-content-hero-badge inline-block text-brand-gold uppercase text-[9px] sm:text-[11px] tracking-[0.25em] font-semibold border border-brand-gold/30 px-3.5 py-1 rounded-full bg-black/40 backdrop-blur-sm">
+                                    {{ $slide->badge_text }}
+                                </span>
+                            @endif
 
-                        @if ($index === 0)
-                            <h1
-                                class="font-serif text-3xl sm:text-6xl lg:text-7xl text-white font-bold tracking-tight mb-2.5 leading-tight">
-                                {{ $slide->heading_prefix }}
-                                @if ($slide->heading_highlight)
-                                    <span class="italic text-brand-goldLight">{{ $slide->heading_highlight }}</span>
-                                @endif
-                                {{ $slide->heading_suffix }}
-                            </h1>
-                        @else
-                            <h2
-                                class="font-serif text-3xl sm:text-6xl lg:text-7xl text-white font-bold tracking-tight mb-2.5 leading-tight">
-                                {{ $slide->heading_prefix }}
-                                @if ($slide->heading_highlight)
-                                    <span class="italic text-brand-goldLight">{{ $slide->heading_highlight }}</span>
-                                @endif
-                                {{ $slide->heading_suffix }}
-                            </h2>
-                        @endif
+                            @if ($index === 0)
+                                <h1
+                                    class="home-content-hero-title font-serif text-2xl sm:text-4xl lg:text-5xl text-white font-bold tracking-tight">
+                                    {{ $slide->heading_prefix }}
+                                    @if ($slide->heading_prefix && ($slide->heading_highlight || $slide->heading_suffix))
+                                        <br>
+                                    @endif
+                                    @if ($slide->heading_highlight)
+                                        <span class="italic text-brand-goldLight">{{ $slide->heading_highlight }}</span>
+                                    @endif
+                                    {{ $slide->heading_suffix }}
+                                </h1>
+                            @else
+                                <h2
+                                    class="home-content-hero-title font-serif text-2xl sm:text-4xl lg:text-5xl text-white font-bold tracking-tight">
+                                    {{ $slide->heading_prefix }}
+                                    @if ($slide->heading_prefix && ($slide->heading_highlight || $slide->heading_suffix))
+                                        <br>
+                                    @endif
+                                    @if ($slide->heading_highlight)
+                                        <span class="italic text-brand-goldLight">{{ $slide->heading_highlight }}</span>
+                                    @endif
+                                    {{ $slide->heading_suffix }}
+                                </h2>
+                            @endif
 
-                        @if ($slide->description)
-                            <p class="text-neutral-300 max-w-2xl mx-auto text-xs sm:text-base leading-relaxed">
-                                {{ $slide->description }}
-                            </p>
-                        @endif
+                            @if ($slide->description)
+                                <p class="home-content-hero-desc text-neutral-300 mx-auto text-xs sm:text-sm lg:text-[15px] line-clamp-3">
+                                    {{ $slide->description }}
+                                </p>
+                            @endif
+                        </div>
                     </div>
                 </div>
             @empty
@@ -75,42 +88,35 @@
                     <img src="{{ asset('slider/image_1.png') }}" alt="Timeless Royal Celebrations"
                         class="home-content-slide-img absolute inset-0 w-full h-full object-cover object-center">
                     <div class="absolute inset-0 bg-gradient-to-t from-black via-black/65 to-black/35"></div>
-                    <div class="relative z-10 w-full h-full flex flex-col items-center justify-center max-w-4xl mx-auto px-4 text-center pt-4 sm:pt-6 pb-24 sm:pb-28">
-                        <span
-                            class="inline-block text-brand-gold uppercase text-[10px] sm:text-xs md:text-sm tracking-[0.25em] font-semibold mb-2 border border-brand-gold/30 px-3 py-1 rounded-full bg-black/40 backdrop-blur-sm">
-                            TIMELESS ROYAL CELEBRATIONS
-                        </span>
-                        <h1
-                            class="font-serif text-3xl sm:text-6xl lg:text-7xl text-white font-bold tracking-tight mb-2.5 leading-tight">
-                            Every Emotion, <span class="italic text-brand-goldLight">Beautifully</span> Preserved.
-                        </h1>
-                        <p class="text-neutral-300 max-w-2xl mx-auto text-xs sm:text-base leading-relaxed">
-                            From heartfelt moments to grand celebrations, we capture the beauty of your wedding through timeless
-                            photography.
-                        </p>
+                    <div class="home-content-hero-inner relative z-10 w-full h-full flex flex-col items-center max-w-4xl mx-auto px-4 text-center">
+                        <div class="home-content-hero-text-group">
+                            <span
+                                class="home-content-hero-badge inline-block text-brand-gold uppercase text-[9px] sm:text-[11px] tracking-[0.25em] font-semibold border border-brand-gold/30 px-3.5 py-1 rounded-full bg-black/40 backdrop-blur-sm">
+                                TIMELESS ROYAL CELEBRATIONS
+                            </span>
+                            <h1
+                                class="home-content-hero-title font-serif text-2xl sm:text-4xl lg:text-5xl text-white font-bold tracking-tight">
+                                Every Emotion,<br><span class="italic text-brand-goldLight">Beautifully</span> Preserved.
+                            </h1>
+                            <p class="home-content-hero-desc text-neutral-300 mx-auto text-xs sm:text-sm lg:text-[15px] line-clamp-3">
+                                From heartfelt moments to grand celebrations,<br class="hidden sm:inline"> we capture the beauty of your wedding through timeless photography.
+                            </p>
+                        </div>
                     </div>
                 </div>
             @endforelse
 
-            @php
-                $firstSlide = $sliders->first();
-                $initialCtaText = $firstSlide?->cta_text ?? 'VIEW PACKAGE';
-                $initialCtaHref = ($firstSlide?->cta_route && Route::has($firstSlide->cta_route)) ? route($firstSlide->cta_route) : route('services');
-                $initialCtaIcon = $firstSlide?->cta_icon ?? 'fa-gem';
-            @endphp
-
-            <!-- Hero Action Buttons -->
+            <!-- Raised Hero Action Buttons (BOOK DATE + Dynamic Slide CTA) -->
             <div id="home-content-hero-actions"
-                class="absolute bottom-11 sm:bottom-16 z-20 w-full flex justify-center items-center px-4">
-                <div
-                    class="flex flex-row items-center gap-2.5 sm:gap-4 w-full sm:w-auto justify-center max-w-md sm:max-w-none">
-                    <button onclick="toggleModal(true)"
-                        class="home-content-gold-btn text-black font-semibold text-[11px] sm:text-sm uppercase tracking-wider px-4 sm:px-8 py-3 sm:py-3.5 rounded-full shadow-xl shadow-brand-gold/25 hover:scale-105 transition transform flex items-center justify-center flex-1 sm:flex-initial sm:min-w-[190px]">
-                        <i class="fa-solid fa-calendar-check mr-1.5 sm:mr-2"></i> BOOK DATE
+                class="absolute z-20 w-full flex justify-center items-center px-4">
+                <div class="flex flex-row items-center gap-2.5 sm:gap-4 justify-center">
+                    <button type="button" onclick="toggleModal(true)"
+                        class="home-content-hero-btn home-content-gold-btn text-black font-semibold uppercase tracking-wider rounded-full shadow-lg shadow-brand-gold/25 hover:scale-105 transition transform inline-flex items-center justify-center whitespace-nowrap">
+                        <i class="fa-solid fa-calendar-check mr-1.5"></i> BOOK DATE
                     </button>
                     <a id="heroDynamicBtn" href="{{ $initialCtaHref }}"
-                        class="border border-brand-gold/60 bg-black/60 backdrop-blur-md hover:border-brand-gold text-brand-goldLight hover:text-white font-semibold text-[11px] sm:text-sm uppercase tracking-wider px-4 sm:px-8 py-3 sm:py-3.5 rounded-full transition transform hover:scale-105 flex items-center justify-center flex-1 sm:flex-initial sm:min-w-[200px]">
-                        <i id="heroDynamicIcon" class="fa-solid {{ $initialCtaIcon }} mr-1.5 sm:mr-2 text-brand-gold"></i>
+                        class="home-content-hero-btn border border-brand-gold/60 bg-black/60 backdrop-blur-md hover:border-brand-gold text-brand-goldLight hover:text-white font-semibold uppercase tracking-wider rounded-full transition transform hover:scale-105 inline-flex items-center justify-center whitespace-nowrap">
+                        <i id="heroDynamicIcon" class="fa-solid {{ $initialCtaIcon }} mr-1.5 text-brand-gold"></i>
                         <span id="heroDynamicText">{{ $initialCtaText }}</span>
                     </a>
                 </div>
@@ -118,20 +124,20 @@
 
             <!-- Slider Arrow Navigation Controls -->
             @if ($sliders->count() > 1)
-                <button onclick="prevSlide()"
-                    class="absolute left-2 sm:left-8 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-11 sm:h-11 rounded-full border border-white/20 bg-black/50 text-white hover:text-brand-gold hover:border-brand-gold transition flex items-center justify-center">
+                <button type="button" onclick="prevSlide()"
+                    class="absolute left-2 sm:left-8 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 rounded-full border border-white/20 bg-black/50 text-white hover:text-brand-gold hover:border-brand-gold transition flex items-center justify-center">
                     <i class="fa-solid fa-chevron-left text-xs sm:text-sm"></i>
                 </button>
-                <button onclick="nextSlide()"
-                    class="absolute right-2 sm:right-8 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-11 sm:h-11 rounded-full border border-white/20 bg-black/50 text-white hover:text-brand-gold hover:border-brand-gold transition flex items-center justify-center">
+                <button type="button" onclick="nextSlide()"
+                    class="absolute right-2 sm:right-8 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 rounded-full border border-white/20 bg-black/50 text-white hover:text-brand-gold hover:border-brand-gold transition flex items-center justify-center">
                     <i class="fa-solid fa-chevron-right text-xs sm:text-sm"></i>
                 </button>
             @endif
 
-            <!-- Slider Indicators -->
-            <div id="home-content-hero-dots" class="absolute bottom-4 sm:bottom-6 z-20 flex space-x-2">
+            <!-- Slider Indicators Anchored at Bottom -->
+            <div id="home-content-hero-dots" class="flex space-x-2">
                 @foreach ($sliders as $index => $slide)
-                    <button onclick="goToSlide({{ $index }})"
+                    <button type="button" onclick="goToSlide({{ $index }})"
                         class="{{ $index === 0 ? 'w-6 sm:w-8 h-1 rounded-full bg-brand-gold' : 'w-2 sm:w-2.5 h-1 rounded-full bg-white/40' }} transition-all duration-300"
                         id="dot-{{ $index }}"></button>
                 @endforeach
@@ -163,7 +169,6 @@
                                     class="w-9 h-9 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl bg-brand-gold/15 border border-brand-gold/40 flex items-center justify-center text-brand-gold text-base sm:text-xl group-hover:scale-105 transition">
                                     <i class="{{ $service->icon ?: 'fa-solid fa-camera' }}"></i>
                                 </div>
-                                <span class="font-serif text-brand-gold/40 text-base sm:text-xl font-bold">{{ $service->number_label }}</span>
                             </div>
                             <h3
                                 class="font-serif text-sm sm:text-xl text-white font-bold leading-tight group-hover:text-brand-goldLight transition">
@@ -278,7 +283,7 @@
                         </p>
 
                         <div class="mt-4 sm:mt-8 flex flex-row flex-wrap gap-2.5 sm:gap-4 items-center">
-                            <button onclick="toggleModal(true)"
+                            <button type="button" onclick="toggleModal(true)"
                                 class="home-content-gold-btn text-black font-bold text-[10px] sm:text-sm uppercase tracking-wider px-5 sm:px-8 py-2.5 sm:py-3.5 rounded-full shadow-lg hover:scale-105 transition transform">
                                 <i class="fa-solid fa-calendar-check mr-1"></i> Book Your Date
                             </button>
@@ -365,11 +370,11 @@
                 <!-- Horizontal Scroll Container Wrapper -->
                 <div id="home-content-reviews-wrapper" class="relative group">
                     @if ($reviews->count() > 1)
-                        <button onclick="scrollReviews(-1)" aria-label="Previous Reviews"
+                        <button type="button" onclick="scrollReviews(-1)" aria-label="Previous Reviews"
                             class="hidden sm:flex absolute -left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full border border-brand-gold/40 bg-black/90 text-brand-gold hover:bg-brand-gold hover:text-black transition items-center justify-center shadow-lg">
                             <i class="fa-solid fa-chevron-left text-xs"></i>
                         </button>
-                        <button onclick="scrollReviews(1)" aria-label="Next Reviews"
+                        <button type="button" onclick="scrollReviews(1)" aria-label="Next Reviews"
                             class="hidden sm:flex absolute -right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full border border-brand-gold/40 bg-black/90 text-brand-gold hover:bg-brand-gold hover:text-black transition items-center justify-center shadow-lg">
                             <i class="fa-solid fa-chevron-right text-xs"></i>
                         </button>

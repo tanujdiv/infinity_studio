@@ -235,7 +235,7 @@
                                 <i
                                     class="{{ $navService->icon }} text-brand-gold group-hover/item:text-black text-xs w-4"></i>
                                 <span
-                                    class="text-[11px] font-semibold tracking-wider uppercase">{{ $navService->number_label }}.
+                                    class="text-[11px] font-semibold tracking-wider uppercase">{{ $navService->number_label }}
                                     {{ $navService->title }}</span>
                             </a>
                         @endforeach
@@ -388,9 +388,8 @@
                         Direct Connect</h4>
                     <div class="space-y-2 text-xs text-neutral-300">
                         <p><i class="fa-solid fa-phone text-brand-gold mr-2"></i> {{ $phone }}</p>
-                        <p><i class="fa-brands fa-whatsapp text-brand-gold mr-2"></i>
-                            {{ $siteSettings?->whatsapp ?? $phone }}
-                        </p>
+                       
+                        
                         <p><i class="fa-solid fa-envelope text-brand-gold mr-2"></i> {{ $email }}</p>
                         <p><i class="fa-solid fa-location-dot text-brand-gold mr-2"></i>
                             {{ $siteSettings?->location_text ?? 'Delhi NCR & Pan India' }}
