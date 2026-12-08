@@ -125,7 +125,7 @@
     margin-bottom: 0.75rem;
 }
 
-/* Privilege Offer Block */
+/* Privilege Offer Block (Mobile-First Safe Layout) */
 #home-content .home-content-privilege-block {
     margin-top: 2rem;
     margin-bottom: 2rem;
@@ -141,13 +141,17 @@
     flex-direction: column;
     align-items: flex-start;
     text-align: left;
+    padding-right: 4.35rem;
+}
+
+#home-content .home-content-privilege-block .home-content-privilege-title {
+    padding-right: 0.25rem;
 }
 
 #home-content .home-content-privilege-block .home-content-privilege-copy {
     width: 100%;
-    text-align: justify;
-    text-justify: inter-word;
-    line-height: 1.62;
+    text-align: left;
+    line-height: 1.6;
 }
 
 #home-content .home-content-privilege-block .home-content-privilege-actions {
@@ -174,6 +178,16 @@
 }
 
 /* Media Queries */
+@media (max-width: 390px) {
+    #home-content .home-content-privilege-block .home-content-privilege-inner {
+        padding-right: 4rem;
+    }
+
+    #home-content .home-content-privilege-block .home-content-privilege-title {
+        font-size: 1.15rem;
+    }
+}
+
 @media (min-width: 640px) {
     #home-content .home-content-hero-block {
         height: 375px;
@@ -222,6 +236,16 @@
     #home-content .home-content-privilege-block {
         margin-top: 2.75rem;
         margin-bottom: 2.75rem;
+    }
+
+    #home-content .home-content-privilege-block .home-content-privilege-inner {
+        padding-right: 7.5rem;
+    }
+
+    #home-content .home-content-privilege-block .home-content-privilege-copy {
+        text-align: justify;
+        text-justify: inter-word;
+        line-height: 1.62;
     }
 
     #home-content .home-content-privilege-block .home-content-privilege-actions {
@@ -274,6 +298,10 @@
     #home-content .home-content-privilege-block {
         margin-top: 3.5rem;
         margin-bottom: 3.5rem;
+    }
+
+    #home-content .home-content-privilege-block .home-content-privilege-inner {
+        padding-right: 8rem;
     }
 
     #home-content .home-content-privilege-block .home-content-privilege-actions {

@@ -8,11 +8,152 @@
 
 @section('content')
     @php
+        if (!isset($aboutPage)) {
+            try {
+                $aboutPage = \Illuminate\Support\Facades\Schema::hasTable('about_pages')
+                    ? \App\Models\AboutPage::first()
+                    : null;
+            } catch (\Throwable $e) {
+                $aboutPage = null;
+            }
+        }
+
         $whatsappDigits = preg_replace('/\D+/', '', $siteSettings?->whatsapp ?? '919315689103');
         $discountPercent = $siteSettings?->discount_percent ?? '20%';
         $referralPercent = $siteSettings?->referral_percent ?? '5%';
-        $offerBadge = $siteSettings?->offer_badge_text ?? 'Exclusive Booking & Referral Privileges';
+        $offerBadge = filled($aboutPage?->privilege_badge)
+            ? $aboutPage->privilege_badge
+            : ($siteSettings?->offer_badge_text ?? 'Exclusive Booking & Referral Privileges');
         $brandFull = trim(($siteSettings?->brand_name ?? 'INFINITY') . ' ' . ($siteSettings?->brand_subname ?? 'STUDIOS LUSH'));
+
+        $bannerBadge = filled($aboutPage?->banner_badge)
+            ? $aboutPage->banner_badge
+            : 'The Art of Timeless Memories';
+        $bannerTitlePrefix = filled($aboutPage?->banner_title_prefix)
+            ? $aboutPage->banner_title_prefix
+            : 'Our Story &';
+        $bannerTitleHighlight = filled($aboutPage?->banner_title_highlight)
+            ? $aboutPage->banner_title_highlight
+            : 'Vision';
+        $bannerSubtitle = filled($aboutPage?->banner_subtitle)
+            ? $aboutPage->banner_subtitle
+            : 'Capturing heartfelt love stories, grand celebrations, and cherished moments through timeless photography and cinematic storytelling across India & beyond.';
+
+        $genesisBadge = filled($aboutPage?->genesis_badge)
+            ? $aboutPage->genesis_badge
+            : 'Who We Are';
+        $genesisHeadingPrefix = filled($aboutPage?->genesis_heading_prefix)
+            ? $aboutPage->genesis_heading_prefix
+            : 'The Art of Capturing';
+        $genesisHeadingHighlight = filled($aboutPage?->genesis_heading_highlight)
+            ? $aboutPage->genesis_heading_highlight
+            : 'What Matters Most';
+        $genesisParagraph1 = filled($aboutPage?->genesis_paragraph_1)
+            ? $aboutPage->genesis_paragraph_1
+            : null;
+        $genesisParagraph2 = filled($aboutPage?->genesis_paragraph_2)
+            ? $aboutPage->genesis_paragraph_2
+            : 'From intimate ceremonies to royal weddings, our passion is to preserve every detail and create memories that last for generations.';
+
+        $stat1Value = filled($aboutPage?->stat_1_value) ? $aboutPage->stat_1_value : '300+';
+        $stat1Label = filled($aboutPage?->stat_1_label) ? $aboutPage->stat_1_label : 'Weddings Documented';
+        $stat2Value = filled($aboutPage?->stat_2_value) ? $aboutPage->stat_2_value : '10+';
+        $stat2Label = filled($aboutPage?->stat_2_label) ? $aboutPage->stat_2_label : 'States Covered';
+        $stat3Value = filled($aboutPage?->stat_3_value) ? $aboutPage->stat_3_value : '100%';
+        $stat3Label = filled($aboutPage?->stat_3_label) ? $aboutPage->stat_3_label : 'Dedicated to Every Detail';
+
+        $pillarsBadge = filled($aboutPage?->pillars_badge)
+            ? $aboutPage->pillars_badge
+            : 'The Infinity Difference';
+        $pillarsHeading = filled($aboutPage?->pillars_heading)
+            ? $aboutPage->pillars_heading
+            : 'Why Families Trust Us';
+
+        $defaultPillars = [
+            [
+                'icon' => 'fa-solid fa-eye',
+                'title' => 'Zero Awkward Posing',
+                'description' => 'We document raw emotions and genuine smiles naturally without intrusive choreography or repeated takes.',
+            ],
+            [
+                'icon' => 'fa-solid fa-video',
+                'title' => 'Hollywood 4K Color',
+                'description' => 'Every wedding film undergoes custom cinematic color science, tone curves, and premium acoustic sound design.',
+            ],
+            [
+                'icon' => 'fa-solid fa-bolt',
+                'title' => 'Express 48hr Reels',
+                'description' => 'Get your Instagram Reels and teaser stills delivered within 48 hours to share your joy with the world instantly.',
+            ],
+            [
+                'icon' => 'fa-solid fa-shield-halved',
+                'title' => 'Dual Card & Cloud Vault',
+                'description' => 'Redundant on-site dual card backups and secured cloud storage guarantee that your memory is never lost.',
+            ],
+        ];
+
+        $rawPillars = is_array($aboutPage?->pillars) ? $aboutPage->pillars : [];
+        $pillars = [];
+        for ($p = 0; $p < 4; $p++) {
+            $item = $rawPillars[$p] ?? [];
+            $pillars[] = [
+                'icon' => $defaultPillars[$p]['icon'],
+                'title' => filled($item['title'] ?? null) ? $item['title'] : $defaultPillars[$p]['title'],
+                'description' => filled($item['description'] ?? null) ? $item['description'] : $defaultPillars[$p]['description'],
+            ];
+        }
+
+        $processBadge = filled($aboutPage?->process_badge)
+            ? $aboutPage->process_badge
+            : 'The Process';
+        $processHeading = filled($aboutPage?->process_heading)
+            ? $aboutPage->process_heading
+            : 'How We Bring Magic to Life';
+
+        $defaultProcessSteps = [
+            [
+                'title' => 'Vision & Consultation',
+                'description' => 'We connect with you to understand your celebration, personal style, event timeline and the special moments that deserve to be captured.',
+            ],
+            [
+                'title' => 'Creative Planning & Curation',
+                'description' => 'From personalized shoot concepts to detailed event planning, we curate every element to reflect your vision with elegance and perfection.',
+            ],
+            [
+                'title' => 'The Art of Cinematic Capture',
+                'description' => 'Our creative team captures every emotion, grand celebration and intimate detail through artistic photography and cinematic storytelling.',
+            ],
+            [
+                'title' => 'The Masterpiece Delivery',
+                'description' => 'Every frame is carefully refined, every film beautifully crafted and every album thoughtfully designed to preserve your most cherished memories for generations.',
+            ],
+        ];
+
+        $rawSteps = is_array($aboutPage?->process_steps) ? $aboutPage->process_steps : [];
+        $processSteps = [];
+        for ($st = 0; $st < 4; $st++) {
+            $stepItem = $rawSteps[$st] ?? [];
+            $processSteps[] = [
+                'title' => filled($stepItem['title'] ?? null) ? $stepItem['title'] : $defaultProcessSteps[$st]['title'],
+                'description' => filled($stepItem['description'] ?? null) ? $stepItem['description'] : $defaultProcessSteps[$st]['description'],
+            ];
+        }
+
+        $privilegeHeadingPrefix = filled($aboutPage?->privilege_heading_prefix)
+            ? $aboutPage->privilege_heading_prefix
+            : 'Book Your Celebration.';
+        $privilegeHeadingHighlight = filled($aboutPage?->privilege_heading_highlight)
+            ? $aboutPage->privilege_heading_highlight
+            : 'Unlock More Rewards.';
+        $privilegeSubheadline = filled($aboutPage?->privilege_subheadline)
+            ? $aboutPage->privilege_subheadline
+            : "Enjoy Flat {$discountPercent} OFF on Advance Bookings + Earn {$referralPercent} Referral Rewards!";
+        $privilegeDescription = filled($aboutPage?->privilege_description)
+            ? $aboutPage->privilege_description
+            : null;
+        $privilegeTagline = filled($aboutPage?->privilege_tagline)
+            ? $aboutPage->privilege_tagline
+            : 'Your Referral. Their Celebration. Your Reward!';
 
         $fallbackImages = [
             'gallery/image_1.jpg.jpeg',
@@ -76,15 +217,14 @@
             <div id="about-content-banner-inner" class="max-w-4xl mx-auto px-4">
                 <span
                     class="inline-block text-brand-gold uppercase text-[10px] sm:text-xs tracking-[0.3em] font-semibold mb-2 border border-brand-gold/30 px-3.5 py-1 rounded-full bg-black/50">
-                    The Art of Timeless Memories
+                    {{ $bannerBadge }}
                 </span>
                 <h1 class="font-serif text-3xl sm:text-6xl text-white font-bold tracking-tight mt-2">
-                    Our Story & <span class="about-content-gold-text">Vision</span>
+                    {{ $bannerTitlePrefix }} <span class="about-content-gold-text">{{ $bannerTitleHighlight }}</span>
                 </h1>
                 <div class="w-16 h-1 bg-brand-gold mx-auto mt-4 rounded-full"></div>
                 <p class="text-neutral-400 text-xs sm:text-base mt-4 max-w-2xl mx-auto leading-relaxed">
-                    Capturing heartfelt love stories, grand celebrations, and cherished moments through timeless photography
-                    and cinematic storytelling across India & beyond.
+                    {{ $bannerSubtitle }}
                 </p>
             </div>
         </section>
@@ -97,40 +237,48 @@
 
                     <!-- Left Narrative -->
                     <div id="about-content-genesis-narrative" class="lg:col-span-7 space-y-5">
-                        <span class="text-brand-gold text-[10px] sm:text-xs uppercase tracking-[0.25em] font-bold block">Who
-                            We Are</span>
+                        <span
+                            class="text-brand-gold text-[10px] sm:text-xs uppercase tracking-[0.25em] font-bold block">{{ $genesisBadge }}</span>
                         <h2 class="font-serif text-2xl sm:text-5xl text-white font-bold leading-tight">
-                            The Art of Capturing <span class="about-content-gold-text">What Matters Most</span>
+                            {{ $genesisHeadingPrefix }} <span
+                                class="about-content-gold-text">{{ $genesisHeadingHighlight }}</span>
                         </h2>
-                        <p class="about-content-justified-copy text-neutral-300 text-xs sm:text-base leading-relaxed font-light">
-                            At <strong class="text-brand-goldLight font-medium">{{ strtoupper($brandFull) }}</strong>, we
-                            transform
-                            life's most precious celebrations into timeless visual stories. Through artistic photography and
-                            cinematic filmmaking, we capture genuine emotions, grand celebrations and unforgettable moments
-                            with creativity and elegance.
+                        <p
+                            class="about-content-justified-copy text-neutral-300 text-xs sm:text-base leading-relaxed font-light">
+                            @if ($genesisParagraph1)
+                                {{ $genesisParagraph1 }}
+                            @else
+                                At <strong class="text-brand-goldLight font-medium">{{ strtoupper($brandFull) }}</strong>, we
+                                transform
+                                life's most precious celebrations into timeless visual stories. Through artistic photography and
+                                cinematic filmmaking, we capture genuine emotions, grand celebrations and unforgettable moments
+                                with creativity and elegance.
+                            @endif
                         </p>
                         <p class="about-content-justified-copy text-neutral-400 text-xs sm:text-sm leading-relaxed">
-                            From intimate ceremonies to royal weddings, our passion is to preserve every detail and create
-                            memories that last for generations.
+                            {{ $genesisParagraph2 }}
                         </p>
 
                         <!-- Core Metrics Grid -->
                         <div id="about-content-metrics-grid"
                             class="grid grid-cols-3 gap-3 pt-4 border-t border-white/10 text-center">
                             <div class="p-3 rounded-xl bg-brand-cardDark border border-white/5">
-                                <span class="block font-serif text-xl sm:text-3xl text-brand-gold font-bold">300+</span>
-                                <span class="text-[9px] sm:text-xs text-neutral-400 uppercase tracking-wider">Weddings
-                                    Documented</span>
+                                <span
+                                    class="block font-serif text-xl sm:text-3xl text-brand-gold font-bold">{{ $stat1Value }}</span>
+                                <span
+                                    class="text-[9px] sm:text-xs text-neutral-400 uppercase tracking-wider">{{ $stat1Label }}</span>
                             </div>
                             <div class="p-3 rounded-xl bg-brand-cardDark border border-white/5">
-                                <span class="block font-serif text-xl sm:text-3xl text-brand-gold font-bold">10+</span>
-                                <span class="text-[9px] sm:text-xs text-neutral-400 uppercase tracking-wider">States
-                                    Covered</span>
+                                <span
+                                    class="block font-serif text-xl sm:text-3xl text-brand-gold font-bold">{{ $stat2Value }}</span>
+                                <span
+                                    class="text-[9px] sm:text-xs text-neutral-400 uppercase tracking-wider">{{ $stat2Label }}</span>
                             </div>
                             <div class="p-3 rounded-xl bg-brand-cardDark border border-white/5">
-                                <span class="block font-serif text-xl sm:text-3xl text-brand-gold font-bold">100%</span>
-                                <span class="text-[9px] sm:text-xs text-neutral-400 uppercase tracking-wider">Dedicated to
-                                    Every Detail</span>
+                                <span
+                                    class="block font-serif text-xl sm:text-3xl text-brand-gold font-bold">{{ $stat3Value }}</span>
+                                <span
+                                    class="text-[9px] sm:text-xs text-neutral-400 uppercase tracking-wider">{{ $stat3Label }}</span>
                             </div>
                         </div>
                     </div>
@@ -177,75 +325,30 @@
             <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
 
                 <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-16">
-                    <span class="text-brand-goldDark text-[10px] sm:text-xs uppercase tracking-[0.25em] font-bold">The
-                        Infinity Difference</span>
-                    <h2 class="font-serif text-2xl sm:text-5xl text-neutral-900 font-bold mt-1 sm:mt-2">Why Families Trust
-                        Us</h2>
+                    <span
+                        class="text-brand-goldDark text-[10px] sm:text-xs uppercase tracking-[0.25em] font-bold">{{ $pillarsBadge }}</span>
+                    <h2 class="font-serif text-2xl sm:text-5xl text-neutral-900 font-bold mt-1 sm:mt-2">
+                        {{ $pillarsHeading }}</h2>
                     <div class="w-12 sm:w-16 h-1 bg-brand-gold mx-auto mt-2 sm:mt-4 rounded-full"></div>
                 </div>
 
                 <div id="about-content-pillars-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-6">
-
-                    <div
-                        class="about-content-pillar-card bg-brand-cardDeep border border-brand-gold/30 hover:border-brand-gold rounded-xl sm:rounded-2xl p-4 sm:p-6 flex flex-col justify-start group shadow-xl">
+                    @foreach ($pillars as $pillar)
                         <div
-                            class="w-10 h-10 sm:w-12 sm:h-12 rounded-lg bg-brand-gold/15 border border-brand-gold/40 flex items-center justify-center text-brand-gold text-lg mb-3 sm:mb-4 group-hover:scale-110 transition">
-                            <i class="fa-solid fa-eye"></i>
+                            class="about-content-pillar-card bg-brand-cardDeep border border-brand-gold/30 hover:border-brand-gold rounded-xl sm:rounded-2xl p-4 sm:p-6 flex flex-col justify-start group shadow-xl">
+                            <div
+                                class="w-10 h-10 sm:w-12 sm:h-12 rounded-lg bg-brand-gold/15 border border-brand-gold/40 flex items-center justify-center text-brand-gold text-lg mb-3 sm:mb-4 group-hover:scale-110 transition">
+                                <i class="{{ $pillar['icon'] }}"></i>
+                            </div>
+                            <h3
+                                class="font-serif text-sm sm:text-xl text-white font-bold leading-tight group-hover:text-brand-goldLight transition">
+                                {{ $pillar['title'] }}
+                            </h3>
+                            <p class="text-[#E5E0D8] text-[11px] sm:text-xs mt-2 leading-relaxed font-light">
+                                {{ $pillar['description'] }}
+                            </p>
                         </div>
-                        <h3
-                            class="font-serif text-sm sm:text-xl text-white font-bold leading-tight group-hover:text-brand-goldLight transition">
-                            Zero Awkward Posing</h3>
-                        <p class="text-[#E5E0D8] text-[11px] sm:text-xs mt-2 leading-relaxed font-light">
-                            We document raw emotions and genuine smiles naturally without intrusive choreography or repeated
-                            takes.
-                        </p>
-                    </div>
-
-                    <div
-                        class="about-content-pillar-card bg-brand-cardDeep border border-brand-gold/30 hover:border-brand-gold rounded-xl sm:rounded-2xl p-4 sm:p-6 flex flex-col justify-start group shadow-xl">
-                        <div
-                            class="w-10 h-10 sm:w-12 sm:h-12 rounded-lg bg-brand-gold/15 border border-brand-gold/40 flex items-center justify-center text-brand-gold text-lg mb-3 sm:mb-4 group-hover:scale-110 transition">
-                            <i class="fa-solid fa-video"></i>
-                        </div>
-                        <h3
-                            class="font-serif text-sm sm:text-xl text-white font-bold leading-tight group-hover:text-brand-goldLight transition">
-                            Hollywood 4K Color</h3>
-                        <p class="text-[#E5E0D8] text-[11px] sm:text-xs mt-2 leading-relaxed font-light">
-                            Every wedding film undergoes custom cinematic color science, tone curves, and premium acoustic
-                            sound design.
-                        </p>
-                    </div>
-
-                    <div
-                        class="about-content-pillar-card bg-brand-cardDeep border border-brand-gold/30 hover:border-brand-gold rounded-xl sm:rounded-2xl p-4 sm:p-6 flex flex-col justify-start group shadow-xl">
-                        <div
-                            class="w-10 h-10 sm:w-12 sm:h-12 rounded-lg bg-brand-gold/15 border border-brand-gold/40 flex items-center justify-center text-brand-gold text-lg mb-3 sm:mb-4 group-hover:scale-110 transition">
-                            <i class="fa-solid fa-bolt"></i>
-                        </div>
-                        <h3
-                            class="font-serif text-sm sm:text-xl text-white font-bold leading-tight group-hover:text-brand-goldLight transition">
-                            Express 48hr Reels</h3>
-                        <p class="text-[#E5E0D8] text-[11px] sm:text-xs mt-2 leading-relaxed font-light">
-                            Get your Instagram Reels and teaser stills delivered within 48 hours to share your joy with the
-                            world instantly.
-                        </p>
-                    </div>
-
-                    <div
-                        class="about-content-pillar-card bg-brand-cardDeep border border-brand-gold/30 hover:border-brand-gold rounded-xl sm:rounded-2xl p-4 sm:p-6 flex flex-col justify-start group shadow-xl">
-                        <div
-                            class="w-10 h-10 sm:w-12 sm:h-12 rounded-lg bg-brand-gold/15 border border-brand-gold/40 flex items-center justify-center text-brand-gold text-lg mb-3 sm:mb-4 group-hover:scale-110 transition">
-                            <i class="fa-solid fa-shield-halved"></i>
-                        </div>
-                        <h3
-                            class="font-serif text-sm sm:text-xl text-white font-bold leading-tight group-hover:text-brand-goldLight transition">
-                            Dual Card & Cloud Vault</h3>
-                        <p class="text-[#E5E0D8] text-[11px] sm:text-xs mt-2 leading-relaxed font-light">
-                            Redundant on-site dual card backups and secured cloud storage guarantee that your memory is
-                            never lost.
-                        </p>
-                    </div>
-
+                    @endforeach
                 </div>
             </div>
         </section>
@@ -256,51 +359,22 @@
             <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
 
                 <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-16">
-                    <span class="text-brand-gold text-[10px] sm:text-xs uppercase tracking-[0.25em] font-semibold">The
-                        Process</span>
-                    <h2 class="font-serif text-2xl sm:text-5xl text-white font-bold mt-1 sm:mt-2">How We Bring Magic to Life
-                    </h2>
+                    <span
+                        class="text-brand-gold text-[10px] sm:text-xs uppercase tracking-[0.25em] font-semibold">{{ $processBadge }}</span>
+                    <h2 class="font-serif text-2xl sm:text-5xl text-white font-bold mt-1 sm:mt-2">{{ $processHeading }}</h2>
                     <div class="w-12 sm:w-16 h-0.5 bg-brand-gold mx-auto mt-2 sm:mt-4"></div>
                 </div>
 
                 <div id="about-content-process-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
-
-                    <div
-                        class="about-content-step-card bg-brand-cardDark border border-white/10 hover:border-brand-gold/40 rounded-xl sm:rounded-2xl p-4 sm:p-6 relative">
-                        <h4 class="font-serif text-sm sm:text-xl text-white font-bold">Vision & Consultation</h4>
-                        <p class="text-neutral-400 text-[11px] sm:text-xs mt-1.5 leading-relaxed">
-                            We connect with you to understand your celebration, personal style, event timeline and the
-                            special moments that deserve to be captured.
-                        </p>
-                    </div>
-
-                    <div
-                        class="about-content-step-card bg-brand-cardDark border border-white/10 hover:border-brand-gold/40 rounded-xl sm:rounded-2xl p-4 sm:p-6 relative">
-                        <h4 class="font-serif text-sm sm:text-xl text-white font-bold">Creative Planning & Curation</h4>
-                        <p class="text-neutral-400 text-[11px] sm:text-xs mt-1.5 leading-relaxed">
-                            From personalized shoot concepts to detailed event planning, we curate every element to reflect
-                            your vision with elegance and perfection.
-                        </p>
-                    </div>
-
-                    <div
-                        class="about-content-step-card bg-brand-cardDark border border-white/10 hover:border-brand-gold/40 rounded-xl sm:rounded-2xl p-4 sm:p-6 relative">
-                        <h4 class="font-serif text-sm sm:text-xl text-white font-bold">The Art of Cinematic Capture</h4>
-                        <p class="text-neutral-400 text-[11px] sm:text-xs mt-1.5 leading-relaxed">
-                            Our creative team captures every emotion, grand celebration and intimate detail through artistic
-                            photography and cinematic storytelling.
-                        </p>
-                    </div>
-
-                    <div
-                        class="about-content-step-card bg-brand-cardDark border border-white/10 hover:border-brand-gold/40 rounded-xl sm:rounded-2xl p-4 sm:p-6 relative">
-                        <h4 class="font-serif text-sm sm:text-xl text-white font-bold">The Masterpiece Delivery</h4>
-                        <p class="text-neutral-400 text-[11px] sm:text-xs mt-1.5 leading-relaxed">
-                            Every frame is carefully refined, every film beautifully crafted and every album thoughtfully
-                            designed to preserve your most cherished memories for generations.
-                        </p>
-                    </div>
-
+                    @foreach ($processSteps as $step)
+                        <div
+                            class="about-content-step-card bg-brand-cardDark border border-white/10 hover:border-brand-gold/40 rounded-xl sm:rounded-2xl p-4 sm:p-6 relative">
+                            <h4 class="font-serif text-sm sm:text-xl text-white font-bold">{{ $step['title'] }}</h4>
+                            <p class="text-neutral-400 text-[11px] sm:text-xs mt-1.5 leading-relaxed">
+                                {{ $step['description'] }}
+                            </p>
+                        </div>
+                    @endforeach
                 </div>
             </div>
         </section>
@@ -314,16 +388,16 @@
 
                     <div class="absolute top-3 right-3 sm:top-6 sm:right-8 z-10">
                         <div
-                            class="about-content-offer-badge relative flex items-center justify-center w-16 h-16 sm:w-24 sm:h-24 rounded-full about-content-gold-btn text-black shadow-lg shadow-brand-gold/40">
+                            class="about-content-offer-badge relative flex items-center justify-center w-14 h-14 sm:w-24 sm:h-24 rounded-full about-content-gold-btn text-black shadow-lg shadow-brand-gold/40">
                             <div class="text-center">
                                 <span
-                                    class="block text-base sm:text-2xl font-extrabold leading-none">{{ $discountPercent }}</span>
-                                <span class="block text-[8px] sm:text-[10px] font-black uppercase tracking-wider">OFF</span>
+                                    class="block text-sm sm:text-2xl font-extrabold leading-none">{{ $discountPercent }}</span>
+                                <span class="block text-[7px] sm:text-[10px] font-black uppercase tracking-wider">OFF</span>
                             </div>
                         </div>
                     </div>
 
-                    <div id="about-content-privilege-content" class="about-content-privilege-inner w-full max-w-4xl pr-20 sm:pr-32">
+                    <div id="about-content-privilege-content" class="about-content-privilege-inner w-full max-w-4xl">
                         <div
                             class="inline-flex items-center space-x-1.5 bg-brand-gold/15 border border-brand-gold/40 px-2.5 py-1 rounded-full mb-2 sm:mb-3">
                             <i class="fa-solid fa-tags text-brand-gold text-[10px]"></i>
@@ -331,24 +405,31 @@
                                 class="text-[9px] sm:text-xs uppercase tracking-wider text-brand-goldLight font-bold">{{ $offerBadge }}</span>
                         </div>
 
-                        <h2 class="font-serif text-xl sm:text-4xl lg:text-[2.65rem] text-white font-bold leading-tight text-left">
-                            Book Your Celebration. <span class="about-content-gold-text">Unlock More Rewards.</span>
+                        <h2
+                            class="about-content-privilege-title font-serif text-xl sm:text-4xl lg:text-[2.65rem] text-white font-bold leading-tight text-left">
+                            {{ $privilegeHeadingPrefix }} <span
+                                class="about-content-gold-text">{{ $privilegeHeadingHighlight }}</span>
                         </h2>
                         <p class="text-brand-goldLight font-bold text-xs sm:text-base mt-1.5 text-left">
-                            Enjoy Flat {{ $discountPercent }} OFF on Advance Bookings + Earn {{ $referralPercent }} Referral
-                            Rewards!
+                            {{ $privilegeSubheadline }}
                         </p>
 
-                        <p class="about-content-privilege-copy text-[#EAE5DE] text-xs sm:text-sm lg:text-[15px] mt-2 font-light">
-                            Reserve your special date with <strong
-                                class="text-white font-semibold">{{ strtoupper($brandFull) }}</strong>
-                            and enjoy an exclusive <strong class="text-white font-semibold">{{ $discountPercent }} advance
-                                booking discount</strong>. Refer friends and family, and earn an additional <strong
-                                class="text-brand-goldLight font-semibold underline decoration-brand-gold">{{ $referralPercent }}
-                                reward on the total booking deal value</strong> when your referral converts into a confirmed booking.
+                        <p
+                            class="about-content-privilege-copy text-[#EAE5DE] text-xs sm:text-sm lg:text-[15px] mt-2 font-light">
+                            @if ($privilegeDescription)
+                                {{ $privilegeDescription }}
+                            @else
+                                Reserve your special date with <strong
+                                    class="text-white font-semibold">{{ strtoupper($brandFull) }}</strong>
+                                and enjoy an exclusive <strong class="text-white font-semibold">{{ $discountPercent }} advance
+                                    booking discount</strong>. Refer friends and family, and earn an additional <strong
+                                    class="text-brand-goldLight font-semibold underline decoration-brand-gold">{{ $referralPercent }}
+                                    reward on the total booking deal value</strong> when your referral converts into a confirmed
+                                booking.
+                            @endif
                         </p>
                         <p class="text-brand-goldLight/90 text-xs sm:text-sm mt-1.5 font-medium italic text-left">
-                            Your Referral. Their Celebration. Your Reward!
+                            {{ $privilegeTagline }}
                         </p>
 
                         <div id="about-content-privilege-actions"

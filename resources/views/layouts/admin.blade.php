@@ -68,18 +68,57 @@
             left: 0;
             z-index: 50;
             width: 260px;
-            height: 100vh;
+            height: 100dvh;
             background-color: var(--card-deep);
             border-right: 1px solid var(--border-gold);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            overflow: hidden;
             transform: translateX(-100%);
             transition: transform 0.28s ease;
         }
 
         .admin-sidebar.is-open {
             transform: translateX(0);
+        }
+
+        .admin-sidebar-top {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .admin-sidebar-nav {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(212, 163, 89, 0.45) rgba(255, 255, 255, 0.03);
+        }
+
+        .admin-sidebar-nav::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .admin-sidebar-nav::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 9999px;
+        }
+
+        .admin-sidebar-nav::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, rgba(236, 200, 128, 0.65) 0%, rgba(154, 109, 44, 0.65) 100%);
+            border-radius: 9999px;
+        }
+
+        .admin-sidebar-nav::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, #F6E3B4 0%, #D4A359 100%);
+        }
+
+        .admin-sidebar-footer {
+            flex-shrink: 0;
         }
 
         .admin-overlay {
@@ -198,8 +237,8 @@
 
         <!-- Sidebar -->
         <aside id="adminSidebar" class="admin-sidebar">
-            <div>
-                <div class="h-20 px-5 border-b border-white/10 flex items-center justify-between">
+            <div class="admin-sidebar-top">
+                <div class="h-20 px-5 border-b border-white/10 flex items-center justify-between shrink-0">
                     <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3 min-w-0">
                         @if ($hasLogoFile)
                             <img src="{{ $logoUrl }}" alt="Infinity Studios Lush"
@@ -228,8 +267,7 @@
                     </button>
                 </div>
 
-                <nav class="p-3.5 space-y-1 text-xs uppercase tracking-wider font-medium overflow-y-auto"
-                    style="max-height: calc(100vh - 185px);">
+                <nav class="admin-sidebar-nav p-3.5 space-y-1 text-xs uppercase tracking-wider font-medium">
                     <a href="{{ route('admin.dashboard') }}"
                         class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('admin.dashboard') ? 'admin-gold-btn font-bold shadow-md' : 'text-neutral-300 hover:bg-white/5 hover:text-brand-gold' }}">
                         <i class="fa-solid fa-chart-line w-4 text-center"></i>
@@ -255,6 +293,12 @@
                         class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('admin.sliders.*') ? 'admin-gold-btn font-bold' : 'text-neutral-300 hover:bg-white/5 hover:text-brand-gold' }}">
                         <i class="fa-solid fa-sliders w-4 text-center"></i>
                         <span>Hero Sliders</span>
+                    </a>
+
+                    <a href="{{ Route::has('admin.about.edit') ? route('admin.about.edit') : '#' }}"
+                        class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('admin.about.*') ? 'admin-gold-btn font-bold' : 'text-neutral-300 hover:bg-white/5 hover:text-brand-gold' }}">
+                        <i class="fa-solid fa-circle-info w-4 text-center"></i>
+                        <span>About Page</span>
                     </a>
 
                     <a href="{{ Route::has('admin.services.index') ? route('admin.services.index') : '#' }}"
@@ -292,7 +336,7 @@
                 </nav>
             </div>
 
-            <div class="p-3.5 border-t border-white/10 space-y-2">
+            <div class="admin-sidebar-footer p-3.5 border-t border-white/10 bg-brand-cardDeep space-y-2">
                 <a href="{{ route('home') }}" target="_blank"
                     class="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl border border-brand-gold/40 text-brand-goldLight hover:bg-brand-gold hover:text-black text-[11px] font-semibold uppercase tracking-wider transition">
                     <i class="fa-solid fa-arrow-up-right-from-square"></i>

@@ -154,10 +154,12 @@
                         class="w-full px-3.5 py-2.5 rounded-xl bg-brand-cardDark border border-white/15 focus:border-brand-gold focus:outline-none text-xs text-white">
                 </div>
 
-                <div class="pt-2">
+                <div class="pt-4">
                     <button type="submit"
-                        class="admin-gold-btn font-bold text-xs uppercase tracking-wider px-7 py-3 rounded-full shadow-lg hover:scale-[1.01] transition">
-                        <i class="fa-solid fa-floppy-disk mr-1.5"></i> Save Studio Settings
+                        style="padding: 12px 28px; gap: 10px;"
+                        class="admin-gold-btn inline-flex items-center justify-center font-bold text-xs uppercase tracking-wider rounded-full shadow-lg hover:scale-[1.01] transition whitespace-nowrap">
+                        <i class="fa-solid fa-floppy-disk text-xs"></i>
+                        <span>Save Studio Settings</span>
                     </button>
                 </div>
             </div>

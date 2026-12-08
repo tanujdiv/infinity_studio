@@ -8,11 +8,39 @@
 
 @section('content')
     @php
+        if (!isset($aboutPage)) {
+            try {
+                $aboutPage = \Illuminate\Support\Facades\Schema::hasTable('about_pages')
+                    ? \App\Models\AboutPage::first()
+                    : null;
+            } catch (\Throwable $e) {
+                $aboutPage = null;
+            }
+        }
+
         $whatsappDigits = preg_replace('/\D+/', '', $siteSettings?->whatsapp ?? '919315689103');
         $discountPercent = $siteSettings?->discount_percent ?? '20%';
         $referralPercent = $siteSettings?->referral_percent ?? '5%';
-        $offerBadge = $siteSettings?->offer_badge_text ?? 'Exclusive Booking & Referral Privileges';
+        $offerBadge = filled($aboutPage?->privilege_badge)
+            ? $aboutPage->privilege_badge
+            : ($siteSettings?->offer_badge_text ?? 'Exclusive Booking & Referral Privileges');
         $brandFull = trim(($siteSettings?->brand_name ?? 'INFINITY') . ' ' . ($siteSettings?->brand_subname ?? 'STUDIOS LUSH'));
+
+        $privilegeHeadingPrefix = filled($aboutPage?->privilege_heading_prefix)
+            ? $aboutPage->privilege_heading_prefix
+            : 'Book Your Celebration.';
+        $privilegeHeadingHighlight = filled($aboutPage?->privilege_heading_highlight)
+            ? $aboutPage->privilege_heading_highlight
+            : 'Unlock More Rewards.';
+        $privilegeSubheadline = filled($aboutPage?->privilege_subheadline)
+            ? $aboutPage->privilege_subheadline
+            : "Enjoy Flat {$discountPercent} OFF on Advance Bookings + Earn {$referralPercent} Referral Rewards!";
+        $privilegeDescription = filled($aboutPage?->privilege_description)
+            ? $aboutPage->privilege_description
+            : null;
+        $privilegeTagline = filled($aboutPage?->privilege_tagline)
+            ? $aboutPage->privilege_tagline
+            : 'Your Referral. Their Celebration. Your Reward!';
 
         $firstSlide = $sliders->first();
         $initialCtaText = $firstSlide?->cta_text ?? 'VIEW PACKAGE';
@@ -238,7 +266,7 @@
             </div>
         </section>
 
-        <!-- 4. Privilege & Referral Block -->
+        <!-- 4. Privilege & Referral Block (Synced with About Page Offer Data) -->
         <section id="home-content-privilege-section"
             class="home-content-privilege-block py-10 sm:py-16 bg-white relative overflow-hidden border-y border-neutral-300">
             <div class="home-content-privilege-container max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 relative z-10">
@@ -248,15 +276,15 @@
                     <!-- Floating Offer Badge -->
                     <div class="absolute top-3 right-3 sm:top-6 sm:right-8 z-10">
                         <div
-                            class="home-content-offer-badge relative flex items-center justify-center w-16 h-16 sm:w-24 sm:h-24 rounded-full home-content-gold-btn text-black shadow-lg shadow-brand-gold/40">
+                            class="home-content-offer-badge relative flex items-center justify-center w-14 h-14 sm:w-24 sm:h-24 rounded-full home-content-gold-btn text-black shadow-lg shadow-brand-gold/40">
                             <div class="text-center">
-                                <span class="block text-base sm:text-2xl font-extrabold leading-none">{{ $discountPercent }}</span>
-                                <span class="block text-[8px] sm:text-[10px] font-black uppercase tracking-wider">OFF</span>
+                                <span class="block text-sm sm:text-2xl font-extrabold leading-none">{{ $discountPercent }}</span>
+                                <span class="block text-[7px] sm:text-[10px] font-black uppercase tracking-wider">OFF</span>
                             </div>
                         </div>
                     </div>
 
-                    <div class="home-content-privilege-inner w-full max-w-4xl pr-20 sm:pr-32">
+                    <div class="home-content-privilege-inner w-full max-w-4xl">
                         <div
                             class="inline-flex items-center space-x-1.5 bg-brand-gold/15 border border-brand-gold/40 px-2.5 py-1 rounded-full mb-2 sm:mb-3">
                             <i class="fa-solid fa-tags text-brand-gold text-[10px]"></i>
@@ -264,22 +292,26 @@
                                 class="text-[9px] sm:text-xs uppercase tracking-wider text-brand-goldLight font-bold">{{ $offerBadge }}</span>
                         </div>
 
-                        <h2 class="font-serif text-xl sm:text-4xl lg:text-[2.65rem] text-white font-bold leading-tight text-left">
-                            Book Your Celebration. <span class="home-content-gold-text">Unlock More Rewards.</span>
+                        <h2 class="home-content-privilege-title font-serif text-xl sm:text-4xl lg:text-[2.65rem] text-white font-bold leading-tight text-left">
+                            {{ $privilegeHeadingPrefix }} <span class="home-content-gold-text">{{ $privilegeHeadingHighlight }}</span>
                         </h2>
                         <p class="text-brand-goldLight font-bold text-xs sm:text-base mt-1.5 text-left">
-                            Enjoy Flat {{ $discountPercent }} OFF on Advance Bookings + Earn {{ $referralPercent }} Referral Rewards!
+                            {{ $privilegeSubheadline }}
                         </p>
 
                         <p class="home-content-privilege-copy text-[#EAE5DE] text-xs sm:text-sm lg:text-[15px] mt-2 font-light">
-                            Reserve your special date with <strong class="text-white font-semibold">{{ strtoupper($brandFull) }}</strong>
-                            and enjoy an exclusive <strong class="text-white font-semibold">{{ $discountPercent }} advance
-                            booking discount</strong>. Refer friends and family, and earn an additional <strong
-                                class="text-brand-goldLight font-semibold underline decoration-brand-gold">{{ $referralPercent }} reward on the
-                                total booking deal value</strong> when your referral converts into a confirmed booking.
+                            @if ($privilegeDescription)
+                                {{ $privilegeDescription }}
+                            @else
+                                Reserve your special date with <strong class="text-white font-semibold">{{ strtoupper($brandFull) }}</strong>
+                                and enjoy an exclusive <strong class="text-white font-semibold">{{ $discountPercent }} advance
+                                booking discount</strong>. Refer friends and family, and earn an additional <strong
+                                    class="text-brand-goldLight font-semibold underline decoration-brand-gold">{{ $referralPercent }} reward on the
+                                    total booking deal value</strong> when your referral converts into a confirmed booking.
+                            @endif
                         </p>
                         <p class="text-brand-goldLight/90 text-xs sm:text-sm mt-1.5 font-medium italic text-left">
-                            Your Referral. Their Celebration. Your Reward!
+                            {{ $privilegeTagline }}
                         </p>
 
                         <div class="home-content-privilege-actions flex flex-row flex-wrap gap-2.5 sm:gap-4 items-center">

@@ -68,5 +68,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/bookings', [AdminBookingController::class, 'index'])->name('bookings.index');
         Route::patch('/bookings/{booking}/status', [AdminBookingController::class, 'updateStatus'])->name('bookings.status');
         Route::delete('/bookings/{booking}', [AdminBookingController::class, 'destroy'])->name('bookings.destroy');
+
+        //About
+        Route::get('/about', [\App\Http\Controllers\Admin\AboutPageController::class, 'edit'])->name('about.edit');
+        Route::put('/about', [\App\Http\Controllers\Admin\AboutPageController::class, 'update'])->name('about.update');
     });
 });
