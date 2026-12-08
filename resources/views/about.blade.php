@@ -102,14 +102,14 @@
                         <h2 class="font-serif text-2xl sm:text-5xl text-white font-bold leading-tight">
                             The Art of Capturing <span class="about-content-gold-text">What Matters Most</span>
                         </h2>
-                        <p class="text-neutral-300 text-xs sm:text-base leading-relaxed font-light">
+                        <p class="about-content-justified-copy text-neutral-300 text-xs sm:text-base leading-relaxed font-light">
                             At <strong class="text-brand-goldLight font-medium">{{ strtoupper($brandFull) }}</strong>, we
                             transform
                             life's most precious celebrations into timeless visual stories. Through artistic photography and
                             cinematic filmmaking, we capture genuine emotions, grand celebrations and unforgettable moments
                             with creativity and elegance.
                         </p>
-                        <p class="text-neutral-400 text-xs sm:text-sm leading-relaxed">
+                        <p class="about-content-justified-copy text-neutral-400 text-xs sm:text-sm leading-relaxed">
                             From intimate ceremonies to royal weddings, our passion is to preserve every detail and create
                             memories that last for generations.
                         </p>

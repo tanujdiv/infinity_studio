@@ -17,7 +17,7 @@
 }
 
 #about-content .about-content-gold-btn:hover {
-    background: linear-gradient(135deg, #F6E3B4 0%, #ECC880 60%, #D4A359 100%);
+    background: linear-gradient(135deg, #F6E3B4 0%, #ECC880 60%, #9A6D2C 100%);
 }
 
 /* Hero Banner Block */
@@ -26,6 +26,11 @@
 }
 
 /* Genesis & Philosophy Block */
+#about-content .about-content-genesis-block .about-content-justified-copy {
+    text-align: justify;
+    text-justify: inter-word;
+}
+
 #about-content .about-content-genesis-block .about-content-photo-frame {
     overflow: hidden;
 }
@@ -37,6 +42,11 @@
 /* Pillars / Why Choose Us Block */
 #about-content .about-content-pillars-block .about-content-pillar-card {
     transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+#about-content .about-content-pillars-block .about-content-pillar-card p {
+    text-align: justify;
+    text-justify: inter-word;
 }
 
 /* Workflow Process Block */
@@ -64,6 +74,8 @@
 
 #about-content .about-content-process-block .about-content-step-card p {
     color: #C7C2BA;
+    text-align: justify;
+    text-justify: inter-word;
 }
 
 /* Privilege & Referral Block */
