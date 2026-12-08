@@ -67,6 +67,34 @@
 }
 
 /* Privilege & Referral Block */
+#about-content .about-content-privilege-block {
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+}
+
+#about-content .about-content-privilege-block .about-content-privilege-container {
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+#about-content .about-content-privilege-block .about-content-privilege-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+}
+
+#about-content .about-content-privilege-block .about-content-privilege-copy {
+    width: 100%;
+    text-align: justify;
+    text-justify: inter-word;
+    line-height: 1.62;
+}
+
+#about-content .about-content-privilege-block .about-content-privilege-actions {
+    margin-top: 1rem;
+}
+
 #about-content .about-content-privilege-block .about-content-offer-badge {
     transform: rotate(12deg);
 }
@@ -79,5 +107,25 @@
 
     #about-content .about-content-process-block .about-content-step-card {
         min-height: 14rem;
+    }
+
+    #about-content .about-content-privilege-block {
+        margin-top: 2.75rem;
+        margin-bottom: 2.75rem;
+    }
+
+    #about-content .about-content-privilege-block .about-content-privilege-actions {
+        margin-top: 1.375rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    #about-content .about-content-privilege-block {
+        margin-top: 3.5rem;
+        margin-bottom: 3.5rem;
+    }
+
+    #about-content .about-content-privilege-block .about-content-privilege-actions {
+        margin-top: 1.375rem;
     }
 }

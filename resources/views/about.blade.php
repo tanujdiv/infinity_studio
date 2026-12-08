@@ -307,60 +307,59 @@
 
         <!-- 4. Exclusive Booking & Referral Privileges Block -->
         <section id="privilege-offer"
-            class="about-content-privilege-block py-10 sm:py-20 bg-white relative overflow-hidden border-y border-neutral-300 scroll-mt-24">
-            <div class="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 relative z-10">
+            class="about-content-privilege-block py-10 sm:py-16 bg-white relative overflow-hidden border-y border-neutral-300 scroll-mt-24">
+            <div class="about-content-privilege-container max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 relative z-10">
                 <div id="about-content-privilege-card"
-                    class="relative bg-brand-cardDeep border-2 border-brand-gold rounded-2xl sm:rounded-3xl p-5 sm:p-14 shadow-2xl overflow-hidden">
+                    class="relative bg-brand-cardDeep border-2 border-brand-gold rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-10 shadow-2xl overflow-hidden">
 
-                    <div class="absolute -top-2 -right-2 sm:top-6 sm:right-8">
+                    <div class="absolute top-3 right-3 sm:top-6 sm:right-8 z-10">
                         <div
-                            class="about-content-offer-badge relative flex items-center justify-center w-16 h-16 sm:w-28 sm:h-28 rounded-full about-content-gold-btn text-black shadow-lg shadow-brand-gold/40">
+                            class="about-content-offer-badge relative flex items-center justify-center w-16 h-16 sm:w-24 sm:h-24 rounded-full about-content-gold-btn text-black shadow-lg shadow-brand-gold/40">
                             <div class="text-center">
                                 <span
-                                    class="block text-base sm:text-3xl font-extrabold leading-none">{{ $discountPercent }}</span>
-                                <span class="block text-[8px] sm:text-xs font-black uppercase tracking-wider">OFF</span>
+                                    class="block text-base sm:text-2xl font-extrabold leading-none">{{ $discountPercent }}</span>
+                                <span class="block text-[8px] sm:text-[10px] font-black uppercase tracking-wider">OFF</span>
                             </div>
                         </div>
                     </div>
 
-                    <div id="about-content-privilege-content" class="max-w-2xl pr-14 sm:pr-0">
+                    <div id="about-content-privilege-content" class="about-content-privilege-inner w-full max-w-4xl pr-20 sm:pr-32">
                         <div
-                            class="inline-flex items-center space-x-1.5 bg-brand-gold/15 border border-brand-gold/40 px-2.5 py-1 rounded-full mb-2 sm:mb-4">
+                            class="inline-flex items-center space-x-1.5 bg-brand-gold/15 border border-brand-gold/40 px-2.5 py-1 rounded-full mb-2 sm:mb-3">
                             <i class="fa-solid fa-tags text-brand-gold text-[10px]"></i>
                             <span
                                 class="text-[9px] sm:text-xs uppercase tracking-wider text-brand-goldLight font-bold">{{ $offerBadge }}</span>
                         </div>
 
-                        <h2 class="font-serif text-2xl sm:text-5xl text-white font-bold leading-tight">
+                        <h2 class="font-serif text-xl sm:text-4xl lg:text-[2.65rem] text-white font-bold leading-tight text-left">
                             Book Your Celebration. <span class="about-content-gold-text">Unlock More Rewards.</span>
                         </h2>
-                        <p class="text-brand-goldLight font-bold text-xs sm:text-lg mt-1 sm:mt-2">
+                        <p class="text-brand-goldLight font-bold text-xs sm:text-base mt-1.5 text-left">
                             Enjoy Flat {{ $discountPercent }} OFF on Advance Bookings + Earn {{ $referralPercent }} Referral
                             Rewards!
                         </p>
 
-                        <p class="text-[#EAE5DE] text-xs sm:text-base mt-2 sm:mt-4 leading-relaxed font-light">
+                        <p class="about-content-privilege-copy text-[#EAE5DE] text-xs sm:text-sm lg:text-[15px] mt-2 font-light">
                             Reserve your special date with <strong
                                 class="text-white font-semibold">{{ strtoupper($brandFull) }}</strong>
                             and enjoy an exclusive <strong class="text-white font-semibold">{{ $discountPercent }} advance
                                 booking discount</strong>. Refer friends and family, and earn an additional <strong
                                 class="text-brand-goldLight font-semibold underline decoration-brand-gold">{{ $referralPercent }}
-                                reward on the
-                                total booking deal value</strong> when your referral converts into a confirmed booking.
+                                reward on the total booking deal value</strong> when your referral converts into a confirmed booking.
                         </p>
-                        <p class="text-brand-goldLight/90 text-xs sm:text-sm mt-2 font-medium italic">
+                        <p class="text-brand-goldLight/90 text-xs sm:text-sm mt-1.5 font-medium italic text-left">
                             Your Referral. Their Celebration. Your Reward!
                         </p>
 
                         <div id="about-content-privilege-actions"
-                            class="mt-4 sm:mt-8 flex flex-row flex-wrap gap-2.5 sm:gap-4 items-center">
+                            class="about-content-privilege-actions flex flex-row flex-wrap gap-2.5 sm:gap-4 items-center">
                             <button onclick="toggleModal(true)"
-                                class="about-content-gold-btn text-black font-bold text-[10px] sm:text-sm uppercase tracking-wider px-5 sm:px-8 py-2.5 sm:py-3.5 rounded-full shadow-lg hover:scale-105 transition transform">
+                                class="about-content-gold-btn text-black font-bold text-[10px] sm:text-xs lg:text-sm uppercase tracking-wider px-5 sm:px-7 py-2 sm:py-2.5 rounded-full shadow-lg hover:scale-105 transition transform">
                                 <i class="fa-solid fa-calendar-check mr-1"></i> Book Your Date
                             </button>
                             <a href="https://wa.me/{{ $whatsappDigits }}?text=Hello%20{{ rawurlencode($brandFull) }},%20I%20would%20like%20to%20refer%20a%20friend%20and%20earn%20the%20{{ rawurlencode($referralPercent) }}%20referral%20reward!"
                                 target="_blank"
-                                class="border border-brand-gold/50 text-[#FAF7F2] font-semibold text-[10px] sm:text-sm uppercase tracking-wider px-4 sm:px-6 py-2.5 sm:py-3.5 rounded-full hover:border-brand-gold hover:text-brand-goldLight transition">
+                                class="border border-brand-gold/50 text-[#FAF7F2] font-semibold text-[10px] sm:text-xs lg:text-sm uppercase tracking-wider px-4 sm:px-6 py-2 sm:py-2.5 rounded-full hover:border-brand-gold hover:text-brand-goldLight transition">
                                 <i class="fa-solid fa-gift mr-1"></i> Refer & Earn
                             </a>
                         </div>
