@@ -177,7 +177,7 @@
 
     <!-- Top Announcement Bar -->
     <div id="layout-announcement-bar"
-        class="bg-gradient-to-r from-black via-[#16130d] to-black border-b border-brand-gold/20 text-[11px] sm:text-xs py-2 px-3 sm:px-4">
+        class="bg-gradient-to-r from-black via-[#16130d] to-black border-b border-brand-gold/20 text-[11px] sm:text-xs py-1.5 px-3 sm:px-4">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-1.5 sm:gap-2">
             <div class="flex items-center space-x-3 sm:space-x-4 text-neutral-400">
                 <span><i class="fa-solid fa-phone text-brand-gold mr-1"></i> {{ $phone }}</span>
@@ -196,18 +196,18 @@
     <!-- Main Navigation Bar -->
     <header id="layout-header"
         class="sticky top-0 z-40 bg-black/95 backdrop-blur-md border-b border-white/10 transition-all">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-20 sm:h-28 md:h-32 flex items-center justify-between">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 md:h-24 flex items-center justify-between">
 
             <!-- Brand Logo -->
-            <a href="{{ route('home') }}" class="flex items-center space-x-2.5 sm:space-x-4 group py-1">
+            <a href="{{ route('home') }}" class="flex items-center space-x-2.5 sm:space-x-3.5 group py-1">
                 <img src="{{ $logoUrl }}"
                     alt="{{ $siteSettings?->brand_name ?? 'Infinity' }} {{ $siteSettings?->brand_subname ?? 'Studios Lush' }}"
-                    class="h-14 sm:h-20 md:h-24 w-auto object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-[0_4px_16px_rgba(212,163,89,0.35)]">
+                    class="h-11 sm:h-14 md:h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-[0_4px_16px_rgba(212,163,89,0.35)]">
                 <div class="flex flex-col justify-center">
                     <span
-                        class="font-serif text-lg sm:text-2xl md:text-3xl tracking-[0.18em] text-white font-bold group-hover:text-brand-goldLight transition leading-tight">{{ $siteSettings?->brand_name ?? 'INFINITY' }}</span>
+                        class="font-serif text-base sm:text-xl md:text-2xl tracking-[0.18em] text-white font-bold group-hover:text-brand-goldLight transition leading-tight">{{ $siteSettings?->brand_name ?? 'INFINITY' }}</span>
                     <span
-                        class="text-[9px] sm:text-xs tracking-[0.35em] text-brand-gold font-semibold uppercase">{{ $siteSettings?->brand_subname ?? 'Studios Lush' }}</span>
+                        class="text-[8px] sm:text-[10px] tracking-[0.35em] text-brand-gold font-semibold uppercase">{{ $siteSettings?->brand_subname ?? 'Studios Lush' }}</span>
                 </div>
             </a>
 
@@ -220,7 +220,7 @@
                     class="{{ request()->routeIs('about') ? 'text-brand-gold border-b-2 border-brand-gold' : 'text-neutral-300 hover:text-brand-gold' }} transition pb-1">About</a>
 
                 <!-- Services Dropdown -->
-                <div class="relative group py-6">
+                <div class="relative group py-4">
                     <a href="{{ route('services') }}"
                         class="{{ request()->routeIs('services') ? 'text-brand-gold border-b-2 border-brand-gold' : 'text-neutral-300 hover:text-brand-gold' }} transition pb-1 flex items-center gap-1.5 focus:outline-none">
                         <span>Services</span>
@@ -256,14 +256,14 @@
             <!-- Direct Contact Action -->
             <div class="hidden sm:flex items-center space-x-4">
                 <button onclick="toggleModal(true)"
-                    class="layout-gold-btn-gradient text-black font-semibold text-xs uppercase tracking-wider px-6 py-3 rounded-full shadow-lg shadow-brand-gold/20 hover:scale-105 transition transform">
+                    class="layout-gold-btn-gradient text-black font-semibold text-xs uppercase tracking-wider px-5 py-2.5 rounded-full shadow-lg shadow-brand-gold/20 hover:scale-105 transition transform">
                     <i class="fa-solid fa-calendar-check mr-1.5"></i> Direct Connect
                 </button>
             </div>
 
             <!-- Mobile Hamburger Toggle -->
             <button id="mobileMenuBtn" aria-label="Toggle Navigation"
-                class="lg:hidden text-white hover:text-brand-gold p-2 text-2xl focus:outline-none">
+                class="lg:hidden text-white hover:text-brand-gold p-2 text-xl focus:outline-none">
                 <i class="fa-solid fa-bars" id="menuIcon"></i>
             </button>
         </div>
@@ -388,8 +388,6 @@
                         Direct Connect</h4>
                     <div class="space-y-2 text-xs text-neutral-300">
                         <p><i class="fa-solid fa-phone text-brand-gold mr-2"></i> {{ $phone }}</p>
-                       
-                        
                         <p><i class="fa-solid fa-envelope text-brand-gold mr-2"></i> {{ $email }}</p>
                         <p><i class="fa-solid fa-location-dot text-brand-gold mr-2"></i>
                             {{ $siteSettings?->location_text ?? 'Delhi NCR & Pan India' }}
