@@ -224,6 +224,8 @@
 <body class="antialiased selection:bg-brand-gold selection:text-black">
 
     @php
+        /** @var \App\Models\User|null $currentAdminUser */
+        $currentAdminUser = auth()->user();
         $rawLogo = $siteSettings?->logo ?? 'logo/logo infinity studio lush.png';
         $logoPath = public_path($rawLogo);
         $hasLogoFile = is_file($logoPath);
@@ -333,6 +335,14 @@
                         <i class="fa-solid fa-gear w-4 text-center"></i>
                         <span>Logo & Settings</span>
                     </a>
+
+                    @if ($currentAdminUser?->isAdmin() && Route::has('admin.team.index'))
+                        <a href="{{ route('admin.team.index') }}"
+                            class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('admin.team.*') ? 'admin-gold-btn font-bold' : 'text-neutral-300 hover:bg-white/5 hover:text-brand-gold' }}">
+                            <i class="fa-solid fa-user-shield w-4 text-center"></i>
+                            <span>Team & OTP</span>
+                        </a>
+                    @endif
                 </nav>
             </div>
 
@@ -375,12 +385,14 @@
 
                 <div class="flex items-center gap-3 shrink-0">
                     <div class="text-right hidden sm:block">
-                        <p class="text-xs font-semibold text-white">{{ auth()->user()->name }}</p>
-                        <p class="text-[10px] text-brand-gold uppercase tracking-widest">Administrator</p>
+                        <p class="text-xs font-semibold text-white">{{ $currentAdminUser?->name ?? 'User' }}</p>
+                        <p class="text-[10px] text-brand-gold uppercase tracking-widest">
+                            {{ $currentAdminUser?->isAdmin() ? 'Administrator' : 'Manager' }}
+                        </p>
                     </div>
                     <div
                         class="w-10 h-10 rounded-full bg-brand-gold/20 border border-brand-gold/50 text-brand-gold flex items-center justify-center font-serif-luxury font-bold text-lg">
-                        {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
+                        {{ strtoupper(substr($currentAdminUser?->name ?? 'U', 0, 1)) }}
                     </div>
                 </div>
             </header>

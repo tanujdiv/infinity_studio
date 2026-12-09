@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AboutPageController;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\BookingController as AdminBookingController;
 use App\Http\Controllers\Admin\DashboardController;
@@ -9,6 +10,7 @@ use App\Http\Controllers\Admin\ReviewController;
 use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\SliderController;
+use App\Http\Controllers\Admin\TeamController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\PageController;
 use Illuminate\Support\Facades\Route;
@@ -69,8 +71,19 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::patch('/bookings/{booking}/status', [AdminBookingController::class, 'updateStatus'])->name('bookings.status');
         Route::delete('/bookings/{booking}', [AdminBookingController::class, 'destroy'])->name('bookings.destroy');
 
-        //About
-        Route::get('/about', [\App\Http\Controllers\Admin\AboutPageController::class, 'edit'])->name('about.edit');
-        Route::put('/about', [\App\Http\Controllers\Admin\AboutPageController::class, 'update'])->name('about.update');
+        // About
+        Route::get('/about', [AboutPageController::class, 'edit'])->name('about.edit');
+        Route::put('/about', [AboutPageController::class, 'update'])->name('about.update');
+
+        // Admin-only Team / Manager OTP & Account Controls
+        Route::middleware('super_admin')->group(function () {
+            Route::get('/team', [TeamController::class, 'index'])->name('team.index');
+            Route::post('/team/send-otp', [TeamController::class, 'sendOtp'])->name('team.send-otp');
+            Route::post('/team/verify-otp', [TeamController::class, 'verifyAndCreate'])->name('team.verify-otp');
+            Route::patch('/team/{user}/role', [TeamController::class, 'updateRole'])->name('team.role');
+            Route::patch('/team/{user}/password', [TeamController::class, 'updatePassword'])->name('team.password');
+            Route::patch('/team/{user}/status', [TeamController::class, 'toggleStatus'])->name('team.status');
+            Route::delete('/team/{user}', [TeamController::class, 'destroy'])->name('team.destroy');
+        });
     });
 });

@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\NewBookingMail;
 use App\Models\Booking;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 
 class BookingController extends Controller
 {
@@ -20,7 +22,16 @@ class BookingController extends Controller
             'message' => ['nullable', 'string', 'max:1000'],
         ]);
 
-        Booking::create($validated);
+        $booking = Booking::create($validated);
+
+        $notifyEmail = config('mail.notify_to') ?? env('ADMIN_NOTIFICATION_EMAIL') ?? config('mail.from.address');
+        if ($notifyEmail) {
+            try {
+                Mail::to($notifyEmail)->send(new NewBookingMail($booking));
+            } catch (\Throwable $e) {
+                report($e);
+            }
+        }
 
         return back()->with('booking_success', 'Thank you! Your booking inquiry has been received. Our team will connect with you shortly.');
     }

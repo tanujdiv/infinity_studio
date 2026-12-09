@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -10,7 +11,10 @@ class AuthController extends Controller
 {
     public function showLoginForm()
     {
-        if (Auth::check() && Auth::user()->is_admin) {
+        /** @var User|null $authUser */
+        $authUser = Auth::user();
+
+        if (Auth::check() && $authUser instanceof User && $authUser->hasPanelAccess()) {
             return redirect()->route('admin.dashboard');
         }
 
@@ -27,14 +31,27 @@ class AuthController extends Controller
         $remember = $request->boolean('remember');
 
         if (Auth::attempt($credentials, $remember)) {
-            if (!Auth::user()->is_admin) {
+            /** @var User|null $user */
+            $user = Auth::user();
+
+            if (!$user instanceof User || !$user->is_active) {
                 Auth::logout();
                 $request->session()->invalidate();
                 $request->session()->regenerateToken();
 
                 return back()
                     ->withInput($request->only('email', 'remember'))
-                    ->withErrors(['email' => 'This account does not have admin privileges.']);
+                    ->withErrors(['email' => 'This account is deactivated. Contact Admin.']);
+            }
+
+            if (!$user->hasPanelAccess()) {
+                Auth::logout();
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
+
+                return back()
+                    ->withInput($request->only('email', 'remember'))
+                    ->withErrors(['email' => 'This account does not have panel privileges.']);
             }
 
             $request->session()->regenerate();

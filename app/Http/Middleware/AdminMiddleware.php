@@ -2,24 +2,20 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\User;
 use Closure;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
 
 class AdminMiddleware
 {
     public function handle(Request $request, Closure $next): Response
     {
-        if (!Auth::check() || !Auth::user()->is_admin) {
-            if (Auth::check()) {
-                Auth::logout();
-                $request->session()->invalidate();
-                $request->session()->regenerateToken();
-            }
+        /** @var User|null $user */
+        $user = $request->user();
 
-            return redirect()->route('admin.login')
-                ->withErrors(['email' => 'Only authorized administrators can access this area.']);
+        if (!$user instanceof User || !$user->hasPanelAccess()) {
+            abort(403, 'Unauthorized access.');
         }
 
         return $next($request);

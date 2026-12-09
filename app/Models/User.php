@@ -14,6 +14,8 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
+        'is_active',
         'is_admin',
     ];
 
@@ -27,7 +29,23 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'is_active' => 'boolean',
             'is_admin' => 'boolean',
         ];
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin' || (bool) $this->is_admin;
+    }
+
+    public function isManager(): bool
+    {
+        return !$this->isAdmin() && $this->role === 'manager';
+    }
+
+    public function hasPanelAccess(): bool
+    {
+        return (bool) $this->is_active && ($this->isAdmin() || $this->isManager());
     }
 }
