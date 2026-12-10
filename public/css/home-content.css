@@ -62,17 +62,24 @@
     pointer-events: auto;
 }
 
-/* Hero Layout: Text Group, Raised Action Buttons & Bottom Dots */
+/* Hero Layout: Centered Text Group, Raised Action Buttons & Bottom Dots */
 #home-content .home-content-hero-inner {
-    justify-content: flex-start;
-    padding-top: 1.45rem;
-    padding-bottom: 5.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-top: 0.5rem;
+    padding-bottom: 3.75rem;
 }
 
 #home-content .home-content-hero-text-group {
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin: auto 0;
 }
 
 #home-content .home-content-hero-badge {
@@ -83,12 +90,14 @@
 #home-content .home-content-hero-title {
     line-height: 1.18;
     margin-bottom: 0.65rem;
+    text-align: center;
 }
 
 #home-content .home-content-hero-desc {
     line-height: 1.55;
     max-width: 34rem;
     margin-bottom: 0;
+    text-align: center;
 }
 
 #home-content #home-content-hero-actions {
@@ -141,7 +150,7 @@
     flex-direction: column;
     align-items: flex-start;
     text-align: left;
-    padding-right: 4.35rem;
+    padding-right: 4.5rem;
 }
 
 #home-content .home-content-privilege-block .home-content-privilege-title {
@@ -159,6 +168,8 @@
 }
 
 #home-content .home-content-privilege-block .home-content-offer-badge {
+    width: 58px;
+    height: 58px;
     transform: rotate(12deg);
 }
 
@@ -180,7 +191,7 @@
 /* Media Queries */
 @media (max-width: 390px) {
     #home-content .home-content-privilege-block .home-content-privilege-inner {
-        padding-right: 4rem;
+        padding-right: 4.15rem;
     }
 
     #home-content .home-content-privilege-block .home-content-privilege-title {
@@ -194,8 +205,8 @@
     }
 
     #home-content .home-content-hero-inner {
-        padding-top: 1.65rem;
-        padding-bottom: 5.85rem;
+        padding-top: 0.5rem;
+        padding-bottom: 4.25rem;
     }
 
     #home-content .home-content-hero-badge {
@@ -239,7 +250,12 @@
     }
 
     #home-content .home-content-privilege-block .home-content-privilege-inner {
-        padding-right: 7.5rem;
+        padding-right: 7.75rem;
+    }
+
+    #home-content .home-content-privilege-block .home-content-offer-badge {
+        width: 98px;
+        height: 98px;
     }
 
     #home-content .home-content-privilege-block .home-content-privilege-copy {
@@ -259,8 +275,8 @@
     }
 
     #home-content .home-content-hero-inner {
-        padding-top: 1.85rem;
-        padding-bottom: 6.2rem;
+        padding-top: 0.5rem;
+        padding-bottom: 4.6rem;
     }
 
     #home-content .home-content-hero-badge {
@@ -301,7 +317,12 @@
     }
 
     #home-content .home-content-privilege-block .home-content-privilege-inner {
-        padding-right: 8rem;
+        padding-right: 8.25rem;
+    }
+
+    #home-content .home-content-privilege-block .home-content-offer-badge {
+        width: 98px;
+        height: 98px;
     }
 
     #home-content .home-content-privilege-block .home-content-privilege-actions {

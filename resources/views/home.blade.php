@@ -67,7 +67,7 @@
                     <img src="{{ $slideImg }}" alt="{{ $slide->heading_highlight ?? $slide->badge_text ?? 'Hero Slide' }}"
                         class="home-content-slide-img absolute inset-0 w-full h-full object-cover object-center">
                     <div class="absolute inset-0 bg-gradient-to-t from-black via-black/65 to-black/35"></div>
-                    <div class="home-content-hero-inner relative z-10 w-full h-full flex flex-col items-center max-w-4xl mx-auto px-4 text-center">
+                    <div class="home-content-hero-inner relative z-10 w-full h-full flex flex-col items-center justify-center max-w-4xl mx-auto px-4 text-center">
                         <div class="home-content-hero-text-group">
                             @if ($slide->badge_text)
                                 <span
@@ -116,7 +116,7 @@
                     <img src="{{ asset('slider/image_1.png') }}" alt="Timeless Royal Celebrations"
                         class="home-content-slide-img absolute inset-0 w-full h-full object-cover object-center">
                     <div class="absolute inset-0 bg-gradient-to-t from-black via-black/65 to-black/35"></div>
-                    <div class="home-content-hero-inner relative z-10 w-full h-full flex flex-col items-center max-w-4xl mx-auto px-4 text-center">
+                    <div class="home-content-hero-inner relative z-10 w-full h-full flex flex-col items-center justify-center max-w-4xl mx-auto px-4 text-center">
                         <div class="home-content-hero-text-group">
                             <span
                                 class="home-content-hero-badge inline-block text-brand-gold uppercase text-[9px] sm:text-[11px] tracking-[0.25em] font-semibold border border-brand-gold/30 px-3.5 py-1 rounded-full bg-black/40 backdrop-blur-sm">
@@ -276,7 +276,7 @@
                     <!-- Floating Offer Badge -->
                     <div class="absolute top-3 right-3 sm:top-6 sm:right-8 z-10">
                         <div
-                            class="home-content-offer-badge relative flex items-center justify-center w-14 h-14 sm:w-24 sm:h-24 rounded-full home-content-gold-btn text-black shadow-lg shadow-brand-gold/40">
+                            class="home-content-offer-badge relative flex items-center justify-center rounded-full home-content-gold-btn text-black shadow-lg shadow-brand-gold/40">
                             <div class="text-center">
                                 <span class="block text-sm sm:text-2xl font-extrabold leading-none">{{ $discountPercent }}</span>
                                 <span class="block text-[7px] sm:text-[10px] font-black uppercase tracking-wider">OFF</span>
