@@ -17,7 +17,7 @@
 }
 
 #about-content .about-content-gold-btn:hover {
-    background: linear-gradient(135deg, #F6E3B4 0%, #ECC880 60%, #D4A359 100%);
+    background: linear-gradient(135deg, #F6E3B4 0%, #ECC880 60%, #9A6D2C 100%);
 }
 
 /* Hero Banner Block */
@@ -91,7 +91,7 @@
     flex-direction: column;
     align-items: flex-start;
     text-align: left;
-    padding-right: 4.35rem;
+    padding-right: 4.8rem;
 }
 
 #about-content .about-content-privilege-block .about-content-privilege-title {
@@ -109,13 +109,15 @@
 }
 
 #about-content .about-content-privilege-block .about-content-offer-badge {
+    width: 63px;
+    height: 63px;
     transform: rotate(12deg);
 }
 
 /* Media Queries */
 @media (max-width: 390px) {
     #about-content .about-content-privilege-block .about-content-privilege-inner {
-        padding-right: 4rem;
+        padding-right: 4.5rem;
     }
 
     #about-content .about-content-privilege-block .about-content-privilege-title {
@@ -145,7 +147,12 @@
     }
 
     #about-content .about-content-privilege-block .about-content-privilege-inner {
-        padding-right: 7.5rem;
+        padding-right: 7.2rem;
+    }
+
+    #about-content .about-content-privilege-block .about-content-offer-badge {
+        width: 87px;
+        height: 87px;
     }
 
     #about-content .about-content-privilege-block .about-content-privilege-copy {
@@ -166,7 +173,12 @@
     }
 
     #about-content .about-content-privilege-block .about-content-privilege-inner {
-        padding-right: 8rem;
+        padding-right: 7.7rem;
+    }
+
+    #about-content .about-content-privilege-block .about-content-offer-badge {
+        width: 87px;
+        height: 87px;
     }
 
     #about-content .about-content-privilege-block .about-content-privilege-actions {

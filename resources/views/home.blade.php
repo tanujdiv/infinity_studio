@@ -276,10 +276,10 @@
                     <!-- Floating Offer Badge -->
                     <div class="absolute top-3 right-3 sm:top-6 sm:right-8 z-10">
                         <div
-                            class="home-content-offer-badge relative flex items-center justify-center rounded-full home-content-gold-btn text-black shadow-lg shadow-brand-gold/40">
+                            class="home-content-offer-badge relative flex items-center justify-center p-2 rounded-full home-content-gold-btn text-black shadow-lg shadow-brand-gold/40">
                             <div class="text-center">
-                                <span class="block text-sm sm:text-2xl font-extrabold leading-none">{{ $discountPercent }}</span>
-                                <span class="block text-[7px] sm:text-[10px] font-black uppercase tracking-wider">OFF</span>
+                                <span class="block text-sm sm:text-xl font-extrabold leading-none">{{ $discountPercent }}</span>
+                                <span class="block text-[7px] sm:text-[9px] font-black uppercase tracking-wider">OFF</span>
                             </div>
                         </div>
                     </div>

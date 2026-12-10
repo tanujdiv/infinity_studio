@@ -328,7 +328,8 @@
                     <span
                         class="text-brand-goldDark text-[10px] sm:text-xs uppercase tracking-[0.25em] font-bold">{{ $pillarsBadge }}</span>
                     <h2 class="font-serif text-2xl sm:text-5xl text-neutral-900 font-bold mt-1 sm:mt-2">
-                        {{ $pillarsHeading }}</h2>
+                        {{ $pillarsHeading }}
+                    </h2>
                     <div class="w-12 sm:w-16 h-1 bg-brand-gold mx-auto mt-2 sm:mt-4 rounded-full"></div>
                 </div>
 
@@ -388,11 +389,11 @@
 
                     <div class="absolute top-3 right-3 sm:top-6 sm:right-8 z-10">
                         <div
-                            class="about-content-offer-badge relative flex items-center justify-center w-14 h-14 sm:w-24 sm:h-24 rounded-full about-content-gold-btn text-black shadow-lg shadow-brand-gold/40">
+                            class="about-content-offer-badge relative flex items-center justify-center p-2 rounded-full about-content-gold-btn text-black shadow-lg shadow-brand-gold/40">
                             <div class="text-center">
                                 <span
-                                    class="block text-sm sm:text-2xl font-extrabold leading-none">{{ $discountPercent }}</span>
-                                <span class="block text-[7px] sm:text-[10px] font-black uppercase tracking-wider">OFF</span>
+                                    class="block text-sm sm:text-xl font-extrabold leading-none">{{ $discountPercent }}</span>
+                                <span class="block text-[7px] sm:text-[9px] font-black uppercase tracking-wider">OFF</span>
                             </div>
                         </div>
                     </div>

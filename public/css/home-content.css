@@ -150,7 +150,7 @@
     flex-direction: column;
     align-items: flex-start;
     text-align: left;
-    padding-right: 4.5rem;
+    padding-right: 4.8rem;
 }
 
 #home-content .home-content-privilege-block .home-content-privilege-title {
@@ -168,8 +168,8 @@
 }
 
 #home-content .home-content-privilege-block .home-content-offer-badge {
-    width: 58px;
-    height: 58px;
+    width: 63px;
+    height: 63px;
     transform: rotate(12deg);
 }
 
@@ -191,7 +191,7 @@
 /* Media Queries */
 @media (max-width: 390px) {
     #home-content .home-content-privilege-block .home-content-privilege-inner {
-        padding-right: 4.15rem;
+        padding-right: 4.5rem;
     }
 
     #home-content .home-content-privilege-block .home-content-privilege-title {
@@ -250,12 +250,12 @@
     }
 
     #home-content .home-content-privilege-block .home-content-privilege-inner {
-        padding-right: 7.75rem;
+        padding-right: 7.2rem;
     }
 
     #home-content .home-content-privilege-block .home-content-offer-badge {
-        width: 98px;
-        height: 98px;
+        width: 87px;
+        height: 87px;
     }
 
     #home-content .home-content-privilege-block .home-content-privilege-copy {
@@ -317,12 +317,12 @@
     }
 
     #home-content .home-content-privilege-block .home-content-privilege-inner {
-        padding-right: 8.25rem;
+        padding-right: 7.7rem;
     }
 
     #home-content .home-content-privilege-block .home-content-offer-badge {
-        width: 98px;
-        height: 98px;
+        width: 87px;
+        height: 87px;
     }
 
     #home-content .home-content-privilege-block .home-content-privilege-actions {
