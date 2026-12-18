@@ -53,100 +53,105 @@
         </section>
 
         <!-- COMPLETE UNBROKEN GALLERY BLOCK -->
-            <section id="gallery-content-grid-section" class="gallery-content-grid-block py-12 sm:py-20 bg-brand-dark relative">
-                <div class="max-w-[1400px] mx-auto px-5 sm:px-10 lg:px-16">
+        <section id="gallery-content-grid-section" class="gallery-content-grid-block py-12 sm:py-20 bg-brand-dark relative">
+            <div class="max-w-[1400px] mx-auto px-5 sm:px-10 lg:px-16">
 
-                    <div id="galleryContainer" class="gallery-content-masonry-grid">
-                        @foreach ($galleries as $photo)
-                            @php $imgUrl = asset($photo->image_path); @endphp
-                            <div class="gallery-content-masonry-card group relative overflow-hidden rounded-xl border border-white/10 bg-brand-cardDark cursor-pointer"
-                                data-category="{{ $photo->category }}"
-                                onclick="openPhotoModal('{{ $imgUrl }}', '{{ addslashes($photo->title) }}', '{{ addslashes($photo->category_label ?? ucfirst($photo->category)) }}')">
-                                <img src="{{ $imgUrl }}" alt="{{ $photo->alt_text ?? $photo->title }}"
-                                    class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105">
-                                <div
-                                    class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-between p-3 sm:p-4">
-                                    <div class="flex justify-end">
-                                        <span
-                                            class="w-7 h-7 rounded-full bg-brand-gold/30 backdrop-blur-sm border border-brand-gold/60 text-brand-gold flex items-center justify-center text-xs">
-                                            <i class="fa-solid fa-magnifying-glass-plus"></i>
-                                        </span>
-                                    </div>
-                                    <div>
-                                        <span
-                                            class="text-[9px] sm:text-xs uppercase tracking-widest text-brand-gold font-semibold block mb-0.5">{{ $photo->category_label ?? ucfirst($photo->category) }}</span>
-                                        <h4 class="font-serif text-xs sm:text-base text-white font-bold leading-tight">{{ $photo->title }}</h4>
-                                    </div>
+                <div id="galleryContainer" class="gallery-content-masonry-grid">
+                    @foreach ($galleries as $photo)
+                        @php $imgUrl = asset($photo->image_path); @endphp
+                        <div class="gallery-content-masonry-card group relative overflow-hidden rounded-xl border border-white/10 bg-brand-cardDark cursor-pointer"
+                            data-category="{{ $photo->category }}"
+                            onclick="openPhotoModal('{{ $imgUrl }}', '{{ addslashes($photo->title) }}', '{{ addslashes($photo->category_label ?? ucfirst($photo->category)) }}')">
+                            <img src="{{ $imgUrl }}" alt="{{ $photo->alt_text ?? $photo->title }}"
+                                class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-between p-3 sm:p-4">
+                                <div class="flex justify-end">
+                                    <span
+                                        class="w-7 h-7 rounded-full bg-brand-gold/30 backdrop-blur-sm border border-brand-gold/60 text-brand-gold flex items-center justify-center text-xs">
+                                        <i class="fa-solid fa-magnifying-glass-plus"></i>
+                                    </span>
+                                </div>
+                                <div>
+                                    <span
+                                        class="text-[9px] sm:text-xs uppercase tracking-widest text-brand-gold font-semibold block mb-0.5">{{ $photo->category_label ?? ucfirst($photo->category) }}</span>
+                                    <h4 class="font-serif text-xs sm:text-base text-white font-bold leading-tight">
+                                        {{ $photo->title }}</h4>
                                 </div>
                             </div>
-                        @endforeach
-                    </div>
-
+                        </div>
+                    @endforeach
                 </div>
-            </section>
 
-            <!-- EYE-BREAK SECTION BLOCK -->
-            <section id="gallery-content-eyebreak-section"
-                class="gallery-content-eyebreak-block py-14 sm:py-24 bg-[#F8F9FA] relative border-y border-neutral-300">
-                <div class="max-w-6xl mx-auto px-4 sm:px-8">
+            </div>
+        </section>
 
-                    <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
-                        <span
-                            class="text-brand-goldDark text-[10px] sm:text-xs uppercase tracking-[0.25em] font-bold block">Behind
-                            The Art</span>
-                        <h2 class="font-serif text-2xl sm:text-4xl text-neutral-900 font-bold mt-1">Light, Emotion & Legacy</h2>
-                        <div class="w-12 h-1 bg-brand-gold mx-auto mt-2 rounded-full"></div>
-                        <p class="text-neutral-600 text-xs sm:text-sm mt-3 leading-relaxed">
-                            Every still in our gallery is treated as a fine-art canvas, balanced for lifelike skin tones,
-                            authentic ambient shadows, and heirloom permanence.
+        <!-- EYE-BREAK SECTION BLOCK -->
+        <section id="gallery-content-eyebreak-section"
+            class="gallery-content-eyebreak-block py-14 sm:py-24 bg-[#F8F9FA] relative border-y border-neutral-300">
+            <div class="max-w-6xl mx-auto px-4 sm:px-8">
+
+                <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+                    <span
+                        class="text-brand-goldDark text-[10px] sm:text-xs uppercase tracking-[0.25em] font-bold block">Behind
+                        The Art</span>
+                    <h2 class="font-serif text-2xl sm:text-4xl text-neutral-900 font-bold mt-1">Light, Emotion & Legacy</h2>
+                    <div class="w-12 h-1 bg-brand-gold mx-auto mt-2 rounded-full"></div>
+                    <p class="text-neutral-600 text-xs sm:text-sm mt-3 leading-relaxed">
+                        Every frame holds a feeling, every moment carries a story. We transform your once-in-a-lifetime
+                        celebrations into timeless pieces of art.
+                    </p>
+                </div>
+
+                <div id="gallery-content-pillars-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
+                    <div
+                        class="gallery-content-pillar-card bg-brand-cardDeep border border-brand-gold/30 rounded-xl p-4 sm:p-6 shadow-lg">
+                        <span class="text-brand-gold text-lg mb-2 block"><i class="fa-solid fa-palette"></i></span>
+                        <h4 class="font-serif text-sm sm:text-lg text-white font-bold">Beyond the Ordinary</h4>
+                        <p class="text-[#E5E0D8] text-[11px] sm:text-xs mt-1.5 leading-relaxed font-light">
+                            Photography with a distinctive artistic touch.
                         </p>
                     </div>
 
-                    <div id="gallery-content-pillars-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
-                        <div class="gallery-content-pillar-card bg-brand-cardDeep border border-brand-gold/30 rounded-xl p-4 sm:p-6 shadow-lg">
-                            <span class="text-brand-gold text-lg mb-2 block"><i class="fa-solid fa-palette"></i></span>
-                            <h4 class="font-serif text-sm sm:text-lg text-white font-bold">Artistic Direction</h4>
-                            <p class="text-[#E5E0D8] text-[11px] sm:text-xs mt-1.5 leading-relaxed font-light">
-                                Moodboards and lighting tailored to your ceremony aesthetic.
-                            </p>
-                        </div>
-
-                        <div class="gallery-content-pillar-card bg-brand-cardDeep border border-brand-gold/30 rounded-xl p-4 sm:p-6 shadow-lg">
-                            <span class="text-brand-gold text-lg mb-2 block"><i class="fa-solid fa-camera"></i></span>
-                            <h4 class="font-serif text-sm sm:text-lg text-white font-bold">4K Cinema Glass</h4>
-                            <p class="text-[#E5E0D8] text-[11px] sm:text-xs mt-1.5 leading-relaxed font-light">
-                                Shot with high-end prime lenses for organic depth and bokeh.
-                            </p>
-                        </div>
-
-                        <div class="gallery-content-pillar-card bg-brand-cardDeep border border-brand-gold/30 rounded-xl p-4 sm:p-6 shadow-lg">
-                            <span class="text-brand-gold text-lg mb-2 block"><i class="fa-solid fa-heart-pulse"></i></span>
-                            <h4 class="font-serif text-sm sm:text-lg text-white font-bold">Unfiltered Soul</h4>
-                            <p class="text-[#E5E0D8] text-[11px] sm:text-xs mt-1.5 leading-relaxed font-light">
-                                Raw candid reactions captured without awkward directions.
-                            </p>
-                        </div>
-
-                        <div class="gallery-content-pillar-card bg-brand-cardDeep border border-brand-gold/30 rounded-xl p-4 sm:p-6 shadow-lg">
-                            <span class="text-brand-gold text-lg mb-2 block"><i class="fa-solid fa-gem"></i></span>
-                            <h4 class="font-serif text-sm sm:text-lg text-white font-bold">Italian Leather</h4>
-                            <p class="text-[#E5E0D8] text-[11px] sm:text-xs mt-1.5 leading-relaxed font-light">
-                                Hand-bound archival albums designed to last for lifetimes.
-                            </p>
-                        </div>
+                    <div
+                        class="gallery-content-pillar-card bg-brand-cardDeep border border-brand-gold/30 rounded-xl p-4 sm:p-6 shadow-lg">
+                        <span class="text-brand-gold text-lg mb-2 block"><i class="fa-solid fa-camera"></i></span>
+                        <h4 class="font-serif text-sm sm:text-lg text-white font-bold">Moments That Matter</h4>
+                        <p class="text-[#E5E0D8] text-[11px] sm:text-xs mt-1.5 leading-relaxed font-light">
+                            Capturing the little things that mean everything.
+                        </p>
                     </div>
 
-                    <div id="gallery-content-cta-box" class="text-center mt-10">
-                        <button onclick="toggleModal(true)"
-                            class="gallery-content-gold-btn text-black font-semibold text-xs sm:text-sm uppercase tracking-wider px-8 py-3.5 rounded-full shadow-lg hover:scale-105 transition transform">
-                            <i class="fa-solid fa-calendar-check mr-2"></i> Plan Your Shoot With Us
-                        </button>
+                    <div
+                        class="gallery-content-pillar-card bg-brand-cardDeep border border-brand-gold/30 rounded-xl p-4 sm:p-6 shadow-lg">
+                        <span class="text-brand-gold text-lg mb-2 block"><i class="fa-solid fa-heart-pulse"></i></span>
+                        <h4 class="font-serif text-sm sm:text-lg text-white font-bold">Stories in Motion  </h4>
+                        <p class="text-[#E5E0D8] text-[11px] sm:text-xs mt-1.5 leading-relaxed font-light">
+                            Cinematic films filled with emotions.
+                        </p>
                     </div>
 
+                    <div
+                        class="gallery-content-pillar-card bg-brand-cardDeep border border-brand-gold/30 rounded-xl p-4 sm:p-6 shadow-lg">
+                        <span class="text-brand-gold text-lg mb-2 block"><i class="fa-solid fa-gem"></i></span>
+                        <h4 class="font-serif text-sm sm:text-lg text-white font-bold">Made to Last </h4>
+                        <p class="text-[#E5E0D8] text-[11px] sm:text-xs mt-1.5 leading-relaxed font-light">
+                            Memories preserved for generations.
+                        </p>
+                    </div>
                 </div>
-            </section>
 
-        </div>
+                <div id="gallery-content-cta-box" class="text-center mt-10">
+                    <button onclick="toggleModal(true)"
+                        class="gallery-content-gold-btn text-black font-semibold text-xs sm:text-sm uppercase tracking-wider px-8 py-3.5 rounded-full shadow-lg hover:scale-105 transition transform">
+                        <i class="fa-solid fa-calendar-check mr-2"></i> Plan Your Shoot With Us
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
 @endsection
 
 @push('scripts')
